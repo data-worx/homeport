@@ -10,13 +10,13 @@ public static class InvoiceRules
 {
     /// <summary>Every rule the module implements, by its identifier: it returns the JSON path of every place it is broken.</summary>
     public static IReadOnlyDictionary<string, Func<RuleInput, IEnumerable<string>>> Implementations { get; } =
-        CoreRules.All.Concat(CalculationRules.All).Concat(DecimalRules.All).Concat(CodeListRules.All).ToDictionary(StringComparer.Ordinal);
+        CoreRules.All.Concat(CalculationRules.All).Concat(DecimalRules.All).Concat(CodeListRules.All).Concat(VatCategoryRules.All).ToDictionary(StringComparer.Ordinal);
 
     /// <summary>The findings of <paramref name="input"/> against every rule of <paramref name="catalog"/> its rule set is checked against.</summary>
     /// <remarks>
     /// Only an invoice that fits its XML schema is checked, as the KoSIT
     /// validator does: the rules assume the structure and the data types the
-    /// schema guarantees. A finding carries the rule's message, its severity
+    /// schema guarantees. A finding carries the rule's message in the syntax of the invoice, its severity
     /// in the syntax and rule set of the invoice and the JSON path of the place in the
     /// semantic model; the location in the document is left out.
     /// </remarks>
@@ -38,7 +38,7 @@ public static class InvoiceRules
             findings.AddRange(check(input).Select(path => new Finding(
                 rule.SeverityIn(input.Syntax, ruleSet),
                 rule.Id,
-                rule.Message,
+                rule.MessageIn(input.Syntax),
                 Location: null,
                 Path: path,
                 BusinessTerm: rule.BusinessTerm)));

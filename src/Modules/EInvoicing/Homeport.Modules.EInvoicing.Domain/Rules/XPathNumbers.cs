@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
+using System.Numerics;
 using System.Xml.Linq;
 
 namespace Homeport.Modules.EInvoicing.Domain.Rules;
@@ -19,6 +20,13 @@ namespace Homeport.Modules.EInvoicing.Domain.Rules;
 /// </remarks>
 internal static class XPathNumbers
 {
+    // The layout of an IEEE 754 double: 52 bits of mantissa below 11 bits of
+    // exponent, biased so that the mantissa reads as an integer.
+    private const int MantissaBits = 52;
+    private const long MantissaMask = (1L << MantissaBits) - 1;
+    private const int ExponentMask = 0x7FF;
+    private const int ExponentBias = 1023 + MantissaBits;
+
     // The four characters XPath counts as whitespace; .NET counts more.
     private static readonly char[] XPathWhitespace = [' ', '\t', '\r', '\n'];
 
@@ -88,6 +96,29 @@ internal static class XPathNumbers
         && elements.Any(element => double.TryParse(element.Value.Trim(XPathWhitespace), NumberStyles.Float, CultureInfo.InvariantCulture, out var text)
             && text == (double)number);
 
+    /// <summary>The value of the element as untyped text takes part in arithmetic, cast to xs:double; none for no element or a value that is no number.</summary>
+    /// <param name="element">The element, if the document carries it.</param>
+    public static double? Double(XElement? element) =>
+        element is not null && double.TryParse(element.Value.Trim(XPathWhitespace), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            ? value
+            : null;
+
+    /// <summary>Whether both values exist and the double, cast to xs:decimal, is less than the decimal, as <c>xs:decimal(x - 1) &lt; y</c> compares them.</summary>
+    /// <remarks>Saxon casts a double to the decimal of its exact binary value, so the comparison is exact.</remarks>
+    /// <param name="first">The double.</param>
+    /// <param name="second">The decimal.</param>
+    public static bool IsLessExactly(double? first, decimal? second) => first is { } a && second is { } b && double.IsFinite(a) && CompareExactly(a, b) < 0;
+
+    /// <summary>Whether both values exist and the double, cast to xs:decimal, is greater than the decimal, as <c>xs:decimal(x + 1) &gt; y</c> compares them.</summary>
+    /// <param name="first">The double.</param>
+    /// <param name="second">The decimal.</param>
+    public static bool IsGreaterExactly(double? first, decimal? second) => first is { } a && second is { } b && double.IsFinite(a) && CompareExactly(a, b) > 0;
+
+    /// <summary>Whether both values exist and the double is greater than the decimal promoted to xs:double, as <c>x + 1 &gt; y</c> compares untyped text plus a number with a decimal.</summary>
+    /// <param name="first">The double.</param>
+    /// <param name="second">The decimal.</param>
+    public static bool IsGreaterAsDouble(double? first, decimal? second) => first is { } a && second is { } b && a > (double)b;
+
     /// <summary>The number of characters after the first point of the element's text, as <c>string-length(substring-after(x, '.'))</c> counts them: 0 for no element.</summary>
     /// <param name="element">The element, if the document carries it.</param>
     public static int FractionLength(XElement? element)
@@ -96,6 +127,45 @@ internal static class XPathNumbers
         var point = text.IndexOf('.', StringComparison.Ordinal);
 
         return point < 0 ? 0 : RuleXml.StringLength(text[(point + 1)..]);
+    }
+
+    /// <summary>The sign of the exact difference of a finite double and a decimal: the double's binary value against the decimal's, both scaled to integers.</summary>
+    private static int CompareExactly(double first, decimal second)
+    {
+        var bits = BitConverter.DoubleToInt64Bits(first);
+        var exponent = (int)((bits >> MantissaBits) & ExponentMask);
+        var mantissa = new BigInteger(bits & MantissaMask);
+        if (exponent == 0)
+        {
+            exponent = 1;
+        }
+        else
+        {
+            mantissa += BigInteger.One << MantissaBits;
+        }
+
+        // first = ±mantissa · 2^exponent, second = unscaled / 10^scale.
+        exponent -= ExponentBias;
+        if (bits < 0)
+        {
+            mantissa = -mantissa;
+        }
+
+        // The decimal times 10^scale is the integer of its digits, which a decimal always holds exactly.
+        var tenToScale = BigInteger.Pow(10, second.Scale);
+        var unscaled = new BigInteger(second * (decimal)tenToScale);
+        var left = mantissa * tenToScale;
+        var right = unscaled;
+        if (exponent >= 0)
+        {
+            left <<= exponent;
+        }
+        else
+        {
+            right <<= -exponent;
+        }
+
+        return left.CompareTo(right);
     }
 
     /// <summary>The result of <paramref name="operation"/> on two values; none when one is missing or the result leaves the range of <see cref="decimal"/>.</summary>

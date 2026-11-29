@@ -23,6 +23,12 @@ public sealed class InvoiceRulesTests
                 Assert.Single(InvoiceRules.Validate(RuleDocuments.Ubl().Without("Invoice/ID").Input(), RuleSet.En16931, Catalog)));
 
         [Fact]
+        public void Reports_The_Message_Of_The_Syntax_Of_The_Invoice() =>
+            Assert.Equal(
+                "The VAT rate (BT-152) of an invoice line of the VAT category IGIC (L) is not greater than 0.",
+                Assert.Single(InvoiceRules.Validate(RuleDocuments.Cii().Set("SpecifiedLineTradeSettlement/ApplicableTradeTax/CategoryCode", "L").Set("SpecifiedLineTradeSettlement/ApplicableTradeTax/RateApplicablePercent", "0").Input(), RuleSet.En16931, Catalog), finding => finding.Rule == "BR-IP-05").Message);
+
+        [Fact]
         public void Weighs_A_Finding_As_The_Syntax_Of_The_Invoice_Asks() =>
             Assert.Equal(
                 FindingSeverity.Warning,

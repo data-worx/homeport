@@ -57,6 +57,44 @@ internal static class RuleContexts
             RulePaths.Line(index) + list));
     }
 
+    /// <summary>Every allowance or, with <paramref name="isCharge"/>, charge in the document, as <c>//cac:AllowanceCharge[cbc:ChargeIndicator = true()]</c> matches them.</summary>
+    /// <remarks>
+    /// The indicator counts as an XML Schema boolean in both syntaxes, as a
+    /// comparison with <c>true()</c> or <c>false()</c> casts it. An entry of
+    /// the document level or of an invoice line points at the entry the
+    /// model holds; one anywhere else, such as in a UBL price, at the
+    /// invoice line it lies in.
+    /// </remarks>
+    /// <param name="input">The invoice.</param>
+    /// <param name="isCharge">Whether charges rather than allowances are meant.</param>
+    public static IEnumerable<RuleContext> AllowancesOrChargesAnywhere(RuleInput input, bool isCharge)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        var name = input.IsCii ? Ram + "SpecifiedTradeAllowanceCharge" : Cac + "AllowanceCharge";
+        var documentLevel = input.IsCii ? HeaderSettlement(input) : input.Root;
+        var lineLevel = input.IsCii
+            ? input.Lines.Select(line => line.Element(Ram + "SpecifiedLineTradeSettlement")).ToList()
+            : input.Lines.ToList<XElement?>();
+
+        return input.Root.Descendants(name)
+            .Where(entry => (input.IsCii ? entry.Elements(Ram + "ChargeIndicator").Elements(Udt + "Indicator") : entry.Elements(Cbc + "ChargeIndicator"))
+                .Any(indicator => IsBoolean(indicator, isCharge)))
+            .Select(entry =>
+            {
+                var siblings = entry.Parent!.Elements(name).Where(sibling => IsModelCharge(input, sibling) == isCharge).ToList();
+                var list = entry.Parent == documentLevel
+                    ? (isCharge ? "$.documentLevelCharges" : "$.documentLevelAllowances")
+                    : lineLevel.IndexOf(entry.Parent) is var line and >= 0
+                        ? RulePaths.Line(line) + (isCharge ? ".charges" : ".allowances")
+                        : null;
+
+                return list is not null && IndexOf(siblings, entry) is var index and >= 0
+                    ? new RuleContext(entry, RulePaths.Item(list, index), InModel: true)
+                    : new RuleContext(entry, list ?? input.LinePathOf(entry), InModel: false);
+            });
+    }
+
     /// <summary>The VAT breakdowns (BG-23).</summary>
     /// <remarks>
     /// UBL checks every <c>cac:TaxSubtotal</c> of a tax total, a line's

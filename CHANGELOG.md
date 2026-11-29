@@ -68,6 +68,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   warning, and under XRechnung with extension the schemes and media types
   the extension allows are information, as the KoSIT validator weighs them.
   See the [rules page](docs/reference/modules/e-invoicing/rules.md).
+- The e-invoicing module also checks the 98 VAT category rules of EN 16931,
+  BR-S, BR-Z, BR-E, BR-AE, BR-IC, BR-IG, BR-IP, BR-G, BR-O and BR-B: a
+  category used on a line, an allowance or a charge needs its VAT
+  breakdown, the rate and the tax amount the category demands, the tax
+  identifiers of seller and buyer it requires, and an exemption reason
+  where it is exempt. As in the EN 16931 validation artefacts 1.3.17, CII
+  reports the rules of IGIC (L) as BR-IP and those of IPSI (M) as BR-IG,
+  the other way round from UBL; the message of a finding names the category
+  it checked. See the [rules page](docs/reference/modules/e-invoicing/rules.md).
 
 ### Changed
 

@@ -87,6 +87,11 @@ internal static class RuleXml
     public static bool AnyIsNotNegative(IEnumerable<XElement> elements) =>
         elements.Any(element => decimal.TryParse(element.Value.Trim(XPathWhitespace), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && number >= 0);
 
+    /// <summary>Whether any of the elements holds a number greater than 0, as a general comparison <c>&gt; 0</c> tests it.</summary>
+    /// <param name="elements">The elements; none makes the comparison false.</param>
+    public static bool AnyIsPositive(IEnumerable<XElement> elements) =>
+        elements.Any(element => decimal.TryParse(element.Value.Trim(XPathWhitespace), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && number > 0);
+
     /// <summary>Whether any end date lies on or after any start date, the dates as xs:date compares them.</summary>
     /// <param name="ends">The end dates.</param>
     /// <param name="starts">The start dates.</param>
