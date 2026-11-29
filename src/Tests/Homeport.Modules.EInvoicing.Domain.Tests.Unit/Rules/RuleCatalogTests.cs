@@ -152,6 +152,21 @@ public sealed class RuleCatalogTests
             Assert.Equal((severity, severity), (rule.SeverityIn(InvoiceSyntax.UblInvoice, RuleSet.XRechnungExtension), rule.SeverityIn(InvoiceSyntax.Cii, RuleSet.XRechnungExtension)));
         }
 
+        [Theory]
+        [InlineData("BR-CL-13", FindingSeverity.Information)]
+        [InlineData("BR-CL-21", FindingSeverity.Warning)]
+        [InlineData("BR-CL-23", FindingSeverity.Warning)]
+        public void Weighs_A_Code_List_Rule_As_The_XRechnung_CVD_Configuration_Does(string id, FindingSeverity severity) =>
+            Assert.All(
+                Enum.GetValues<InvoiceSyntax>(),
+                syntax => Assert.Equal(severity, Catalog.Rules.Single(rule => rule.Id == id).SeverityIn(syntax, RuleSet.XRechnungCvd)));
+
+        [Fact]
+        public void Weighs_BR_CL_13_As_Fatal_Under_XRechnung() =>
+            Assert.All(
+                Enum.GetValues<InvoiceSyntax>(),
+                syntax => Assert.Equal(FindingSeverity.Fatal, Catalog.Rules.Single(rule => rule.Id == "BR-CL-13").SeverityIn(syntax, RuleSet.XRechnung)));
+
         [Fact]
         public void Weighs_The_Code_List_Rules_As_Fatal_Under_EN_16931() =>
             Assert.All(

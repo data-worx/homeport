@@ -4,7 +4,7 @@
     {
       "name": "EN 16931 core rules",
       "standard": "EN 16931 validation artefacts",
-      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "factur-x-basic", "factur-x-extended"],
+      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "xrechnung-cvd", "factur-x-basic", "factur-x-extended"],
       "rules": [
         { "id": "BR-01", "businessTerm": "BT-24", "severity": "fatal", "message": "The invoice carries no specification identifier (BT-24)." },
         { "id": "BR-02", "businessTerm": "BT-1", "severity": "fatal", "message": "The invoice carries no invoice number (BT-1)." },
@@ -69,7 +69,7 @@
     {
       "name": "EN 16931 calculation rules",
       "standard": "EN 16931 validation artefacts",
-      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "factur-x-basic", "factur-x-extended"],
+      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "xrechnung-cvd", "factur-x-basic", "factur-x-extended"],
       "rules": [
         { "id": "BR-CO-03", "businessTerm": "BT-7", "severity": "fatal", "message": "The invoice carries both a VAT point date (BT-7) and a VAT point date code (BT-8); it may carry only one of them." },
         { "id": "BR-CO-04", "businessTerm": "BT-151", "severity": "fatal", "message": "The invoice line carries no VAT category code of the invoiced item (BT-151)." },
@@ -104,7 +104,7 @@
     {
       "name": "EN 16931 decimal rules",
       "standard": "EN 16931 validation artefacts",
-      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "factur-x-basic", "factur-x-extended"],
+      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "xrechnung-cvd", "factur-x-basic", "factur-x-extended"],
       "rules": [
         { "id": "BR-DEC-01", "businessTerm": "BT-92", "severity": "fatal", "message": "The document level allowance amount (BT-92) carries more than two decimals." },
         { "id": "BR-DEC-02", "businessTerm": "BT-93", "severity": "fatal", "message": "The document level allowance base amount (BT-93) carries more than two decimals." },
@@ -132,7 +132,7 @@
     {
       "name": "EN 16931 code-list rules",
       "standard": "EN 16931 validation artefacts",
-      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "factur-x-basic", "factur-x-extended"],
+      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "xrechnung-cvd", "factur-x-basic", "factur-x-extended"],
       "rules": [
         { "id": "BR-CL-01", "businessTerm": "BT-3", "severity": "fatal", "message": "The invoice type code (BT-3) is not a code of UNTDID 1001 for an invoice or a credit note." },
         { "id": "BR-CL-03", "businessTerm": "BT-5", "severity": "fatal", "message": "The currency of an amount is not a code of ISO 4217 alpha-3." },
@@ -155,7 +155,12 @@
             { "ruleSet": "xrechnung-extension", "syntax": "cii", "severity": "information", "reason": "The XRechnung validator configuration weighs it so, as an extension invoice may use the identifier schemes of DiGA (BR-DEX-05)." }
           ]
         },
-        { "id": "BR-CL-13", "businessTerm": "BT-158", "severity": "fatal", "message": "The scheme of an item classification identifier (BT-158) is not a code of UNTDID 7143." },
+        {
+          "id": "BR-CL-13", "businessTerm": "BT-158", "severity": "fatal", "message": "The scheme of an item classification identifier (BT-158) is not a code of UNTDID 7143.",
+          "overrides": [
+            { "ruleSet": "xrechnung-cvd", "severity": "information", "reason": "The XRechnung validator configuration weighs it so, as XRechnung CVD extends UNTDID 7143 by the scheme CVD for vehicle categories until UNTDID registers it." }
+          ]
+        },
         { "id": "BR-CL-14", "businessTerm": "BT-40", "severity": "fatal", "message": "A country code of an address (BT-40, BT-55, BT-69, BT-80) is not a code of ISO 3166-1 alpha-2." },
         { "id": "BR-CL-15", "businessTerm": "BT-159", "severity": "fatal", "message": "The item country of origin (BT-159) is not a code of ISO 3166-1 alpha-2." },
         { "id": "BR-CL-16", "businessTerm": "BT-81", "severity": "fatal", "message": "The payment means type code (BT-81) is not a code of UNTDID 4461." },
@@ -168,7 +173,8 @@
           "overrides": [
             { "ruleSet": "xrechnung", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." },
             { "ruleSet": "xrechnung-extension", "syntax": "ubl-invoice", "severity": "information", "reason": "The XRechnung validator configuration weighs it so, as an extension invoice may use the identifier schemes of DiGA (BR-DEX-06)." },
-            { "ruleSet": "xrechnung-extension", "syntax": "cii", "severity": "information", "reason": "The XRechnung validator configuration weighs it so, as an extension invoice may use the identifier schemes of DiGA (BR-DEX-06)." }
+            { "ruleSet": "xrechnung-extension", "syntax": "cii", "severity": "information", "reason": "The XRechnung validator configuration weighs it so, as an extension invoice may use the identifier schemes of DiGA (BR-DEX-06)." },
+            { "ruleSet": "xrechnung-cvd", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." }
           ]
         },
         { "id": "BR-CL-22", "businessTerm": "BT-121", "severity": "fatal", "message": "A VAT exemption reason code (BT-121) is not a code of the VATEX list." },
@@ -176,7 +182,8 @@
           "id": "BR-CL-23", "businessTerm": "BT-130", "severity": "fatal", "message": "The unit of a quantity (BT-130, BT-150) is not a code of UNECE Recommendations 20 and 21.",
           "overrides": [
             { "ruleSet": "xrechnung", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." },
-            { "ruleSet": "xrechnung-extension", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." }
+            { "ruleSet": "xrechnung-extension", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." },
+            { "ruleSet": "xrechnung-cvd", "severity": "warning", "reason": "The XRechnung validator configuration weighs it so for every XRechnung invoice." }
           ]
         },
         {
@@ -205,7 +212,7 @@
     {
       "name": "EN 16931 VAT category rules",
       "standard": "EN 16931 validation artefacts",
-      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "factur-x-basic", "factur-x-extended"],
+      "ruleSets": ["en16931", "xrechnung", "xrechnung-extension", "xrechnung-cvd", "factur-x-basic", "factur-x-extended"],
       "rules": [
         { "id": "BR-S-01", "businessTerm": "BT-118", "severity": "fatal", "message": "The VAT breakdowns (BG-23) do not match the use of the VAT category standard rated (S): an invoice that uses it on a line, an allowance or a charge carries a VAT breakdown of it, and one that does not carries none." },
         { "id": "BR-S-02", "businessTerm": "BT-151", "severity": "fatal", "message": "An invoice line whose VAT category (BT-151) is standard rated (S) requires the seller VAT identifier (BT-31), the seller tax registration identifier (BT-32) or the seller tax representative VAT identifier (BT-63)." },

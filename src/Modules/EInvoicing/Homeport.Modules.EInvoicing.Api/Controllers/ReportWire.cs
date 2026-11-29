@@ -60,6 +60,7 @@ internal static class ReportWire
         Domain.RuleSets.RuleSet.En16931 => WireRuleSet.En16931,
         Domain.RuleSets.RuleSet.XRechnung => WireRuleSet.XRechnung,
         Domain.RuleSets.RuleSet.XRechnungExtension => WireRuleSet.XRechnungExtension,
+        Domain.RuleSets.RuleSet.XRechnungCvd => WireRuleSet.XRechnungCvd,
         Domain.RuleSets.RuleSet.FacturXBasic => WireRuleSet.FacturXBasic,
         Domain.RuleSets.RuleSet.FacturXExtended => WireRuleSet.FacturXExtended,
         _ => throw new ArgumentOutOfRangeException(nameof(ruleSet), ruleSet, "Every rule set has a wire value."),

@@ -31,6 +31,7 @@ public sealed class RuleSetCatalog
         ["en16931"] = RuleSet.En16931,
         ["xrechnung"] = RuleSet.XRechnung,
         ["xrechnung-extension"] = RuleSet.XRechnungExtension,
+        ["xrechnung-cvd"] = RuleSet.XRechnungCvd,
         ["factur-x-basic"] = RuleSet.FacturXBasic,
         ["factur-x-extended"] = RuleSet.FacturXExtended,
     };

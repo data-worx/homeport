@@ -49,12 +49,8 @@ public sealed class ValidationControllerKositTests
             Assert.Empty(fired.Intersect(NotYetImplementedRules.All));
         }
 
-        public static TheoryData<string> AgreedVerdicts => new(TestSuiteInvoices.Names.Except(KnownVerdictDifferences.All));
-
-        public static TheoryData<string> KnownDifferences => new(KnownVerdictDifferences.All);
-
         [Theory]
-        [MemberData(nameof(AgreedVerdicts))]
+        [MemberData(nameof(TestSuite))]
         public async Task Reaches_The_Verdict_KoSIT_Reaches(string name)
         {
             var document = TestSuiteInvoices.Bytes(name);
@@ -63,18 +59,6 @@ public sealed class ValidationControllerKositTests
             var verdict = (await ReportAsync(document)).RootElement.GetProperty("verdict").GetString();
 
             Assert.Equal(accepted, verdict == Valid);
-        }
-
-        [Theory]
-        [MemberData(nameof(KnownDifferences))]
-        public async Task Reaches_Another_Verdict_Than_KoSIT_Where_The_Difference_Is_Known(string name)
-        {
-            var document = TestSuiteInvoices.Bytes(name);
-
-            var accepted = (await kosit.ValidateAsync(document)).Accepted;
-            var verdict = (await ReportAsync(document)).RootElement.GetProperty("verdict").GetString();
-
-            Assert.NotEqual(accepted, verdict == Valid);
         }
 
         [Fact]

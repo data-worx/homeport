@@ -9,6 +9,7 @@ public sealed class RuleSetRulesTests
 {
     private const string XRechnung30 = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0";
     private const string XRechnung23 = "urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3";
+    private const string XRechnungCvd09 = XRechnung30 + "#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9";
     private const string Minimum = "urn:factur-x.eu:1p0:minimum";
 
     private static readonly RuleSetCatalog Catalog = RuleSetCatalog.LoadEmbedded();
@@ -21,6 +22,15 @@ public sealed class RuleSetRulesTests
             var match = RuleSetRules.Identify(Catalog, XRechnung30, new DateOnly(2026, 11, 23));
 
             Assert.Equal((RuleSet.XRechnung, "3.0"), (match.Value.RuleSet!.RuleSet, match.Value.RuleSet.Version));
+            Assert.Empty(match.Value.Findings);
+        }
+
+        [Fact]
+        public void Returns_XRechnung_CVD_Without_Findings_For_Its_Identifier()
+        {
+            var match = RuleSetRules.Identify(Catalog, XRechnungCvd09, new DateOnly(2026, 11, 29));
+
+            Assert.Equal((RuleSet.XRechnungCvd, "0.9"), (match.Value.RuleSet!.RuleSet, match.Value.RuleSet.Version));
             Assert.Empty(match.Value.Findings);
         }
 
@@ -65,7 +75,7 @@ public sealed class RuleSetRulesTests
         [Fact]
         public void Checks_An_Unknown_Specification_Of_En16931_Against_En16931_Alone_With_A_Warning()
         {
-            const string Unknown = XRechnung30 + "#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9";
+            const string Unknown = RuleSetRules.En16931Identifier + "#compliant#urn:example";
 
             var match = RuleSetRules.Identify(Catalog, Unknown, new DateOnly(2026, 11, 23));
 
