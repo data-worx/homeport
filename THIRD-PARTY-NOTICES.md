@@ -71,7 +71,7 @@ asset change; the `notices` gate fails while it is stale.
 | MudBlazor | 9.14.0 | MIT | Copyright 2026 MudBlazor |
 | NewId | 4.0.1 | Apache-2.0 | Copyright 2007-2019 Chris Patterson |
 | Newtonsoft.Json | 13.0.3 | MIT | Copyright © James Newton-King 2008 |
-| Npgsql | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
+| Npgsql | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.DependencyInjection | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.OpenTelemetry | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
@@ -104,10 +104,10 @@ asset change; the `notices` gate fails while it is stale.
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IO.Hashing | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.Linq.Dynamic.Core | 1.7.4 | Apache-2.0 | Copyright © ZZZ Projects |
-| WolverineFx | 6.65.1 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.Newtonsoft | 6.65.1 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RabbitMQ | 6.65.1 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RuntimeCompilation | 6.65.1 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.Newtonsoft | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RabbitMQ | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RuntimeCompilation | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
 | Yarp.ReverseProxy | 2.3.0 | MIT | © Microsoft Corporation. All rights reserved. |
 
 A copyright reading "— not declared by the package" is declared neither in that package's own
