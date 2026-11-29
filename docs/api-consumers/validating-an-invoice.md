@@ -74,6 +74,7 @@ EN 16931 and XRechnung, so a PDF of either reports `en16931` or `xrechnung`.
 | `xrechnung` | `2.3` | `urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3` | 2023-08-01 to 2024-01-31 |
 | `xrechnung-extension` | `3.0` | `…xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0` | from 2023-08-01 |
 | `xrechnung-extension` | `2.3` | `…xrechnung_2.3#conformant#urn:xoev-de:kosit:extension:xrechnung_2.3` | 2023-08-01 to 2024-01-31 |
+| `xrechnung-cvd` | `0.9` | `…xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9` | any |
 | `factur-x-basic` | `1.0` | `urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic` | any |
 | `factur-x-extended` | `1.0` | `urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended` | any |
 

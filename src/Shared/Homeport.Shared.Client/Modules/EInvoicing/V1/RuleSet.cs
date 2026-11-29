@@ -7,7 +7,7 @@ namespace Homeport.Shared.Client.Modules.EInvoicing.V1;
 /// <summary>
 /// The rule set an invoice claims with its specification identifier (BT-24);
 /// on the wire <c>en16931</c>, <c>xrechnung</c>, <c>xrechnung-extension</c>,
-/// <c>factur-x-basic</c> or <c>factur-x-extended</c>.
+/// <c>xrechnung-cvd</c>, <c>factur-x-basic</c> or <c>factur-x-extended</c>.
 /// </summary>
 /// <remarks>
 /// The ZUGFeRD / Factur-X profiles EN 16931 and XRECHNUNG carry the
@@ -27,6 +27,10 @@ public enum RuleSet
     /// <summary>The XRechnung extension.</summary>
     [JsonStringEnumMemberName("xrechnung-extension")]
     XRechnungExtension,
+
+    /// <summary>XRechnung CVD, for the reporting of the Clean Vehicles Directive.</summary>
+    [JsonStringEnumMemberName("xrechnung-cvd")]
+    XRechnungCvd,
 
     /// <summary>The ZUGFeRD / Factur-X profile BASIC.</summary>
     [JsonStringEnumMemberName("factur-x-basic")]

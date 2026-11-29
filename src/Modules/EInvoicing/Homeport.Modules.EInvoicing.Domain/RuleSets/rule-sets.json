@@ -42,6 +42,12 @@
       "standard": "XRechnung"
     },
     {
+      "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+      "ruleSet": "xrechnung-cvd",
+      "version": "0.9",
+      "standard": "XRechnung CVD"
+    },
+    {
       "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic",
       "ruleSet": "factur-x-basic",
       "version": "1.0",

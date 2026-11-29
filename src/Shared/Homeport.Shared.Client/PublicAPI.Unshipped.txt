@@ -1363,10 +1363,11 @@ Homeport.Shared.Client.Modules.EInvoicing.V1.FindingSeverity.Fatal = 1 -> Homepo
 Homeport.Shared.Client.Modules.EInvoicing.V1.FindingSeverity.Information = 2 -> Homeport.Shared.Client.Modules.EInvoicing.V1.FindingSeverity
 Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
 Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.En16931 = 0 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
-Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.FacturXBasic = 3 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
-Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.FacturXExtended = 4 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
+Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.FacturXBasic = 4 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
+Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.FacturXExtended = 5 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
 Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.XRechnung = 1 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
 Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.XRechnungExtension = 2 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
+Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet.XRechnungCvd = 3 -> Homeport.Shared.Client.Modules.EInvoicing.V1.RuleSet
 Homeport.Shared.Client.Modules.EInvoicing.V1.ValidationFinding
 Homeport.Shared.Client.Modules.EInvoicing.V1.ValidationFinding.<Clone>$() -> Homeport.Shared.Client.Modules.EInvoicing.V1.ValidationFinding!
 Homeport.Shared.Client.Modules.EInvoicing.V1.ValidationFinding.Deconstruct(out Homeport.Shared.Client.Modules.EInvoicing.V1.FindingSeverity Severity, out string! Rule, out string! Message, out string? Location, out string? Path, out string? BusinessTerm) -> void

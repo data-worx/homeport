@@ -21,6 +21,7 @@ public sealed class DocumentInspectionTests
         private const string XRechnung23 = "urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3";
         private const string XRechnungExtension30 = XRechnung30 + "#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0";
         private const string XRechnungExtension23 = XRechnung23 + "#conformant#urn:xoev-de:kosit:extension:xrechnung_2.3";
+        private const string XRechnungCvd09 = XRechnung30 + "#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9";
         private const string Basic = "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic";
         private const string Extended = "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended";
         private const string Minimum = "urn:factur-x.eu:1p0:minimum";
@@ -35,6 +36,7 @@ public sealed class DocumentInspectionTests
         [InlineData(En16931, RuleSet.En16931, "2017")]
         [InlineData(XRechnung30, RuleSet.XRechnung, "3.0")]
         [InlineData(XRechnungExtension30, RuleSet.XRechnungExtension, "3.0")]
+        [InlineData(XRechnungCvd09, RuleSet.XRechnungCvd, "0.9")]
         public async Task Detects_The_Rule_Set_Of_A_Ubl_Invoice(string customizationId, RuleSet ruleSet, string version)
         {
             var inspected = await Inspect(Ubl(customizationId, Today), DocumentContainer.Xml);
@@ -47,6 +49,7 @@ public sealed class DocumentInspectionTests
         [InlineData(En16931, RuleSet.En16931, "2017")]
         [InlineData(XRechnung30, RuleSet.XRechnung, "3.0")]
         [InlineData(XRechnungExtension30, RuleSet.XRechnungExtension, "3.0")]
+        [InlineData(XRechnungCvd09, RuleSet.XRechnungCvd, "0.9")]
         [InlineData(Basic, RuleSet.FacturXBasic, "1.0")]
         [InlineData(Extended, RuleSet.FacturXExtended, "1.0")]
         public async Task Detects_The_Rule_Set_Of_A_Cii_Invoice(string customizationId, RuleSet ruleSet, string version)
@@ -233,7 +236,7 @@ public sealed class DocumentInspectionTests
         [Fact]
         public async Task Checks_An_Unknown_Specification_Of_En16931_Against_En16931_With_A_Warning()
         {
-            var inspected = await Inspect(Ubl(XRechnung30 + "#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9", Today), DocumentContainer.Xml);
+            var inspected = await Inspect(Ubl(En16931 + "#compliant#urn:example", Today), DocumentContainer.Xml);
 
             Assert.Equal(RuleSet.En16931, inspected.Value.Match!.RuleSet!.RuleSet);
             Assert.Equal([RuleSetRules.UnknownSpecificationRule], inspected.Value.Findings.Select(finding => finding.Rule));
@@ -347,9 +350,7 @@ public sealed class DocumentInspectionTests
             Assert.Equal(DocumentRules.UnreadableCode, inspected.Error.Code);
         }
 
-        public static TheoryData<string> TestSuite => new(TestSuiteInvoices.Names.Except(KnownVerdictDifferences.All));
-
-        public static TheoryData<string> KnownDifferences => new(KnownVerdictDifferences.All);
+        public static TheoryData<string> TestSuite => new(TestSuiteInvoices.Names);
 
         // Upstream publishes every instance of the KoSIT test suite as a valid
         // XRechnung, so that is the verdict each one is expected to get.
@@ -360,15 +361,6 @@ public sealed class DocumentInspectionTests
             var inspected = await Inspect(TestSuiteInvoices.Bytes(name), DocumentContainer.Xml);
 
             Assert.Equal(Verdict.Valid, inspected.Value.Verdict);
-        }
-
-        [Theory]
-        [MemberData(nameof(KnownDifferences))]
-        public async Task Judges_An_Instance_Whose_Difference_From_KoSIT_Is_Known_Invalid(string name)
-        {
-            var inspected = await Inspect(TestSuiteInvoices.Bytes(name), DocumentContainer.Xml);
-
-            Assert.Equal(Verdict.Invalid, inspected.Value.Verdict);
         }
 
         private static string Ubl(string customizationId, string issueDate) => MinimalInvoices.Ubl(customizationId, issueDate);

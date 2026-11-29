@@ -18,6 +18,9 @@ public enum RuleSet
     /// <summary>The XRechnung extension, conformant to EN 16931 rather than compliant.</summary>
     XRechnungExtension,
 
+    /// <summary>XRechnung CVD, the CIUS of XRechnung for the reporting of the Clean Vehicles Directive.</summary>
+    XRechnungCvd,
+
     /// <summary>The ZUGFeRD / Factur-X profile BASIC.</summary>
     FacturXBasic,
 

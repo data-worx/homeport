@@ -12,6 +12,15 @@
       "lastReviewed": "2026-11-23"
     },
     {
+      "name": "XRechnung CVD",
+      "version": "0.9",
+      "urls": [
+        "https://xeinkauf.de/xrechnung/cvd/"
+      ],
+      "reviewEveryMonths": 3,
+      "lastReviewed": "2026-11-29"
+    },
+    {
       "name": "XRechnung Schematron",
       "github": "itplr-kosit/xrechnung-schematron",
       "version": "v2.6.0",

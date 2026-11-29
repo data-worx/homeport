@@ -77,6 +77,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reports the rules of IGIC (L) as BR-IP and those of IPSI (M) as BR-IG,
   the other way round from UBL; the message of a finding names the category
   it checked. See the [rules page](docs/reference/modules/e-invoicing/rules.md).
+- The e-invoicing module knows XRechnung CVD 0.9, the XRechnung variant for
+  the reporting of the Clean Vehicles Directive, and reports it as the rule
+  set `xrechnung-cvd` instead of checking it against EN 16931 alone with a
+  warning. As in the KoSIT validator, an item classification scheme outside
+  UNTDID 7143, such as the scheme `CVD` for vehicle categories, is
+  information, and an unknown unit or item identifier scheme a warning. See
+  [validating an invoice](docs/api-consumers/validating-an-invoice.md#rule-sets).
 
 ### Changed
 
