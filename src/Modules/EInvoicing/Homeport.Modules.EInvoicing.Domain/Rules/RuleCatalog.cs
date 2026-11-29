@@ -82,6 +82,7 @@ public sealed class RuleCatalog
                 ruleSets)
             {
                 Overrides = [.. (rule.Overrides ?? []).Select(entry => OverrideOf(rule.Id, entry, ruleSets))],
+                MessageInCii = rule.MessageInCii,
             });
         }));
     }
@@ -133,6 +134,7 @@ public sealed class RuleCatalog
     /// <param name="SeverityInUbl">See <see cref="RuleDefinition.SeverityInUbl"/>.</param>
     /// <param name="SeverityInCii">See <see cref="RuleDefinition.SeverityInCii"/>.</param>
     /// <param name="Message">See <see cref="RuleDefinition.Message"/>.</param>
+    /// <param name="MessageInCii">See <see cref="RuleDefinition.MessageInCii"/>.</param>
     /// <param name="Overrides">See <see cref="RuleDefinition.Overrides"/>.</param>
     private sealed record RuleEntry(
         string Id,
@@ -141,6 +143,7 @@ public sealed class RuleCatalog
         string? SeverityInUbl,
         string? SeverityInCii,
         string Message,
+        string? MessageInCii,
         IReadOnlyList<OverrideEntry>? Overrides);
 
     /// <summary>An override in <c>rules.json</c>; the members are those of <see cref="SeverityOverride"/>, by name.</summary>

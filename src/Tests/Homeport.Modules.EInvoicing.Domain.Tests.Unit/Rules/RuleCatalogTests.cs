@@ -47,6 +47,21 @@ public sealed class RuleCatalogTests
             "BR-CL-20", "BR-CL-21", "BR-CL-22", "BR-CL-23", "BR-CL-24", "BR-CL-25", "BR-CL-26",
         ];
 
+        // The rule IDs of the VAT categories, `BR-S-` to `BR-B-`, of the same artefacts.
+        private static readonly string[] VatCategoryRuleIds =
+        [
+            "BR-S-01", "BR-S-02", "BR-S-03", "BR-S-04", "BR-S-05", "BR-S-06", "BR-S-07", "BR-S-08", "BR-S-09", "BR-S-10",
+            "BR-Z-01", "BR-Z-02", "BR-Z-03", "BR-Z-04", "BR-Z-05", "BR-Z-06", "BR-Z-07", "BR-Z-08", "BR-Z-09", "BR-Z-10",
+            "BR-E-01", "BR-E-02", "BR-E-03", "BR-E-04", "BR-E-05", "BR-E-06", "BR-E-07", "BR-E-08", "BR-E-09", "BR-E-10",
+            "BR-AE-01", "BR-AE-02", "BR-AE-03", "BR-AE-04", "BR-AE-05", "BR-AE-06", "BR-AE-07", "BR-AE-08", "BR-AE-09", "BR-AE-10",
+            "BR-IC-01", "BR-IC-02", "BR-IC-03", "BR-IC-04", "BR-IC-05", "BR-IC-06", "BR-IC-07", "BR-IC-08", "BR-IC-09", "BR-IC-10",
+            "BR-IC-11", "BR-IC-12", "BR-IG-01", "BR-IG-02", "BR-IG-03", "BR-IG-04", "BR-IG-05", "BR-IG-06", "BR-IG-07", "BR-IG-08",
+            "BR-IG-09", "BR-IG-10", "BR-IP-01", "BR-IP-02", "BR-IP-03", "BR-IP-04", "BR-IP-05", "BR-IP-06", "BR-IP-07", "BR-IP-08",
+            "BR-IP-09", "BR-IP-10", "BR-G-01", "BR-G-02", "BR-G-03", "BR-G-04", "BR-G-05", "BR-G-06", "BR-G-07", "BR-G-08",
+            "BR-G-09", "BR-G-10", "BR-O-01", "BR-O-02", "BR-O-03", "BR-O-04", "BR-O-05", "BR-O-06", "BR-O-07", "BR-O-08",
+            "BR-O-09", "BR-O-10", "BR-O-11", "BR-O-12", "BR-O-13", "BR-O-14", "BR-B-01", "BR-B-02",
+        ];
+
         private static readonly RuleCatalog Catalog = RuleCatalog.LoadEmbedded();
 
         [Fact]
@@ -64,6 +79,16 @@ public sealed class RuleCatalogTests
         [Fact]
         public void Lists_The_Code_List_Rules_Of_The_Validation_Artefacts() =>
             Assert.Equal(CodeListRuleIds, Catalog.Rules.Where(rule => rule.Group == "EN 16931 code-list rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Lists_The_Vat_Category_Rules_Of_The_Validation_Artefacts() =>
+            Assert.Equal(VatCategoryRuleIds, Catalog.Rules.Where(rule => rule.Group == "EN 16931 VAT category rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Words_The_Cii_Message_Only_Of_The_Rules_Of_Igic_And_Ipsi() =>
+            Assert.Equal(
+                VatCategoryRuleIds.Where(id => id.StartsWith("BR-IG-", StringComparison.Ordinal) || id.StartsWith("BR-IP-", StringComparison.Ordinal)),
+                Catalog.Rules.Where(rule => rule.MessageInCii is not null).Select(rule => rule.Id));
 
         [Fact]
         public void Lists_Only_Rules_The_Module_Implements() =>
@@ -151,6 +176,24 @@ public sealed class RuleCatalogTests
 
             Assert.Throws<ArgumentException>(() => new RuleCatalog([rule, rule]));
         }
+    }
+
+    public sealed class MessageIn
+    {
+        private static readonly RuleDefinition Rule = new("BR-99", "Group", "Standard", null, FindingSeverity.Fatal, null, null, "Message", new HashSet<RuleSet>())
+        {
+            MessageInCii = "Message in CII",
+        };
+
+        [Fact]
+        public void Gives_The_Message_Of_Cii_In_Cii() => Assert.Equal("Message in CII", Rule.MessageIn(InvoiceSyntax.Cii));
+
+        [Fact]
+        public void Gives_The_Rule_s_Own_Message_In_Ubl() => Assert.Equal("Message", Rule.MessageIn(InvoiceSyntax.UblCreditNote));
+
+        [Fact]
+        public void Falls_Back_To_The_Rule_s_Own_Message_Without_One_Of_Cii() =>
+            Assert.Equal("Message", (Rule with { MessageInCii = null }).MessageIn(InvoiceSyntax.Cii));
     }
 
     public sealed class SeverityIn

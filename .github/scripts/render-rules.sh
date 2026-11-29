@@ -23,7 +23,7 @@ query() { jq -r "$2" <<< "$1" | tr -d '\r'; }
 
 # One section per group and one row per rule, written by a single jq call;
 # the severity names the one of a syntax, and of a rule set, that weighs the
-# rule otherwise. The reason of each rule set's override follows the table.
+# rule otherwise, and the message the one of CII where it differs. The reason of each rule set's override follows the table.
 sections='.groups[]
   | "\n## \(.name)\n\nTaken from \(.standard) and checked under the rule sets "
     + ([.ruleSets[] | "`" + . + "`"] | join(", ")) + ".\n\n"
@@ -34,7 +34,9 @@ sections='.groups[]
         + (if .severityInUbl then ", in UBL " + .severityInUbl else "" end)
         + (if .severityInCii then ", in CII " + .severityInCii else "" end)
         + ([(.overrides // [])[] | ", under `\(.ruleSet)`" + (if .syntax then " in `\(.syntax)`" else "" end) + " " + .severity] | join(""))
-        + " | \(.message) |"),
+        + " | \(.message)"
+        + (if .messageInCii then " In CII: \(.messageInCii)" else "" end)
+        + " |"),
     (if any(.rules[]; .overrides) then
       "\nA rule set weighs a rule otherwise where its validator configuration does:\n",
       (.rules[] | .id as $id | (.overrides // [])[]

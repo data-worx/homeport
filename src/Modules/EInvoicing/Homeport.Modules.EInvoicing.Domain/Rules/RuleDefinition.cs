@@ -30,6 +30,13 @@ public sealed record RuleDefinition(
     /// <summary>How much the rule weighs under a rule set whose validator configuration weighs it otherwise; none where none does.</summary>
     public IReadOnlyList<SeverityOverride> Overrides { get; init; } = [];
 
+    /// <summary>The message in CII, where the source gives the rule's identifier there to another case; none where it does not.</summary>
+    public string? MessageInCii { get; init; }
+
+    /// <summary>The message of a finding of the rule in an invoice written in <paramref name="syntax"/>.</summary>
+    /// <param name="syntax">The syntax of the invoice.</param>
+    public string MessageIn(InvoiceSyntax syntax) => syntax == InvoiceSyntax.Cii ? MessageInCii ?? Message : Message;
+
     /// <summary>How much a finding of the rule weighs in an invoice written in <paramref name="syntax"/> and checked under <paramref name="ruleSet"/>.</summary>
     /// <remarks>An override of the rule set wins over the severity of the syntax, which wins over the rule's own.</remarks>
     /// <param name="syntax">The syntax of the invoice.</param>
