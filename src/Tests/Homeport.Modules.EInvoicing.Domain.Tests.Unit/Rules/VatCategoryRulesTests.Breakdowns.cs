@@ -187,28 +187,28 @@ public sealed partial class VatCategoryRulesTests
         public void Holds_Without_A_Breakdown_Of_Intra_Community_Supply() => Assert.Empty(VatCategoryRules.BrIc11(RuleDocuments.Ubl().Input()));
 
         [Fact]
-        public void Breaks_For_A_Ubl_Invoice_Without_A_Delivery_Date_Or_Period() => Assert.Equal([Path], VatCategoryRules.BrIc11(Ubl("K").Input()));
+        public void Breaks_For_A_Ubl_Invoice_Without_A_Delivery_Date_Or_Period() => Assert.Equal([Path], VatCategoryRules.BrIc11(Ubl("K").Without("Delivery").Input()));
 
         [Fact]
         public void Holds_For_A_Ubl_Actual_Delivery_Date() =>
-            Assert.Empty(VatCategoryRules.BrIc11(Ubl("K").With("Invoice", "<cac:Delivery><cbc:ActualDeliveryDate>2026-11-20</cbc:ActualDeliveryDate></cac:Delivery>").Input()));
+            Assert.Empty(VatCategoryRules.BrIc11(Ubl("K").Without("Delivery").With("Invoice", "<cac:Delivery><cbc:ActualDeliveryDate>2026-11-20</cbc:ActualDeliveryDate></cac:Delivery>").Input()));
 
         [Fact]
         public void Holds_For_A_Ubl_Invoicing_Period() =>
-            Assert.Empty(VatCategoryRules.BrIc11(Ubl("K").With("Invoice", "<cac:InvoicePeriod><cbc:StartDate>2026-11-01</cbc:StartDate></cac:InvoicePeriod>").Input()));
+            Assert.Empty(VatCategoryRules.BrIc11(Ubl("K").Without("Delivery").With("Invoice", "<cac:InvoicePeriod><cbc:StartDate>2026-11-01</cbc:StartDate></cac:InvoicePeriod>").Input()));
 
         [Fact]
-        public void Breaks_For_A_Cii_Invoice_Without_A_Delivery_Date_Or_Period() => Assert.Equal([Path], VatCategoryRules.BrIc11(Cii("K").Input()));
+        public void Breaks_For_A_Cii_Invoice_Without_A_Delivery_Date_Or_Period() => Assert.Equal([Path], VatCategoryRules.BrIc11(Cii("K").Without("ActualDeliverySupplyChainEvent").Input()));
 
         [Fact]
         public void Holds_For_A_Cii_Actual_Delivery_Date() =>
-            Assert.Empty(VatCategoryRules.BrIc11(Cii("K").With(
+            Assert.Empty(VatCategoryRules.BrIc11(Cii("K").Without("ActualDeliverySupplyChainEvent").With(
                 "ApplicableHeaderTradeDelivery",
                 "<ram:ActualDeliverySupplyChainEvent><ram:OccurrenceDateTime><udt:DateTimeString format=\"102\">20261120</udt:DateTimeString></ram:OccurrenceDateTime></ram:ActualDeliverySupplyChainEvent>").Input()));
 
         [Fact]
         public void Holds_For_A_Cii_Start_Of_The_Invoicing_Period() =>
-            Assert.Empty(VatCategoryRules.BrIc11(Cii("K").With(
+            Assert.Empty(VatCategoryRules.BrIc11(Cii("K").Without("ActualDeliverySupplyChainEvent").With(
                 CiiHeaderSettlement,
                 "<ram:BillingSpecifiedPeriod><ram:StartDateTime><udt:DateTimeString format=\"102\">20261101</udt:DateTimeString></ram:StartDateTime></ram:BillingSpecifiedPeriod>").Input()));
     }

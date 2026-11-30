@@ -5,13 +5,14 @@ using System.Text.Json.Serialization;
 
 namespace Homeport.Modules.EInvoicing.Domain.Rules;
 
-/// <summary>The code lists the code-list rules of EN 16931 (BR-CL-nn) check a code against.</summary>
+/// <summary>The code lists the code-list rules of EN 16931 (BR-CL-nn) and the rules of XRechnung check a code against.</summary>
 /// <remarks>
-/// The lists are data embedded in the module, <c>code-lists.json</c>, taken
-/// unchanged from the schematron of the EN 16931 validation artefacts and
-/// versioned with the module; an operator cannot override them. Where the
-/// schematron of UBL and of CII test a rule against different lists, each
-/// syntax has a list of its own.
+/// The lists are data embedded in the module, taken unchanged from the
+/// schematron that tests them and versioned with the module; an operator
+/// cannot override them. <c>code-lists.json</c> holds those of the EN 16931
+/// validation artefacts, <c>xrechnung-code-lists.json</c> those of the
+/// XRechnung schematron. Where the schematron of UBL and of CII test a rule
+/// against different lists, each syntax has a list of its own.
 /// </remarks>
 public static class CodeLists
 {
@@ -72,7 +73,21 @@ public static class CodeLists
     /// <summary>The electronic address schemes of the EAS list (BR-CL-25).</summary>
     public const string Eas = "EAS";
 
-    private const string ResourceName = "Homeport.Modules.EInvoicing.Domain.Rules.code-lists.json";
+    /// <summary>The identification schemes of ISO 6523 ICD with the codes XR01, XR02 and XR03 of XRechnung Extension (BR-DEX-04, BR-DEX-05, BR-DEX-06, BR-DEX-08).</summary>
+    public const string Iso6523IcdXRechnungExtension = "ISO 6523 ICD (XRechnung Extension)";
+
+    /// <summary>The electronic address schemes of the EAS list with the codes XR01, XR02 and XR03 of XRechnung Extension (BR-DEX-07).</summary>
+    public const string EasXRechnungExtension = "EAS (XRechnung Extension)";
+
+    /// <summary>The item type identification codes of UNTDID 7143 with the code CVD of XRechnung CVD (BR-TMP-CVD-01).</summary>
+    public const string Untdid7143XRechnungCvd = "UNTDID 7143 (XRechnung CVD)";
+
+    // The embedded files, one per schematron the lists are taken from.
+    private static readonly string[] ResourceNames =
+    [
+        "Homeport.Modules.EInvoicing.Domain.Rules.code-lists.json",
+        "Homeport.Modules.EInvoicing.Domain.Rules.xrechnung-code-lists.json",
+    ];
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -88,35 +103,38 @@ public static class CodeLists
     public static CodeList Named(string name) => All[name];
 
     /// <summary>The lists embedded in the module.</summary>
-    /// <exception cref="InvalidOperationException">The embedded lists are missing or empty, or a name occurs twice, a defect of the build.</exception>
+    /// <exception cref="InvalidOperationException">An embedded file is missing or empty, or a name occurs twice, a defect of the build.</exception>
     private static Dictionary<string, CodeList> LoadEmbedded()
     {
-        using var stream = typeof(CodeLists).Assembly.GetManifestResourceStream(ResourceName)
-            ?? throw new InvalidOperationException($"The module carries no embedded resource '{ResourceName}'.");
-        var file = JsonSerializer.Deserialize<CodeListFile>(stream, JsonOptions);
-        if (file is not { Lists.Count: > 0 } || file.Lists.Any(list => list.Codes.Count == 0))
-        {
-            throw new InvalidOperationException("The embedded code lists are empty.");
-        }
-
         var lists = new Dictionary<string, CodeList>(StringComparer.Ordinal);
-        foreach (var entry in file.Lists)
+        foreach (var resourceName in ResourceNames)
         {
-            if (!lists.TryAdd(entry.Name, new CodeList(entry.Name, entry.Codes)))
+            using var stream = typeof(CodeLists).Assembly.GetManifestResourceStream(resourceName)
+                ?? throw new InvalidOperationException($"The module carries no embedded resource '{resourceName}'.");
+            var file = JsonSerializer.Deserialize<CodeListFile>(stream, JsonOptions);
+            if (file is not { Lists.Count: > 0 } || file.Lists.Any(list => list.Codes.Count == 0))
             {
-                throw new InvalidOperationException($"The embedded code list '{entry.Name}' occurs twice.");
+                throw new InvalidOperationException($"The embedded code lists of '{resourceName}' are empty.");
+            }
+
+            foreach (var entry in file.Lists)
+            {
+                if (!lists.TryAdd(entry.Name, new CodeList(entry.Name, entry.Codes)))
+                {
+                    throw new InvalidOperationException($"The embedded code list '{entry.Name}' occurs twice.");
+                }
             }
         }
 
         return lists;
     }
 
-    /// <summary>The shape of <c>code-lists.json</c>.</summary>
+    /// <summary>The shape of an embedded file of code lists.</summary>
     /// <param name="Source">Where the lists are taken from; the module itself does not read it.</param>
     /// <param name="Lists">The lists.</param>
     private sealed record CodeListFile(string Source, IReadOnlyList<CodeListEntry> Lists);
 
-    /// <summary>A list in <c>code-lists.json</c>.</summary>
+    /// <summary>A list in an embedded file of code lists.</summary>
     /// <param name="Name">See <see cref="CodeList.Name"/>.</param>
     /// <param name="Rules">The rules that check against the list; the module itself does not read it.</param>
     /// <param name="Codes">The codes, in the order the schematron lists them.</param>

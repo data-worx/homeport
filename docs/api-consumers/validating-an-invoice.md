@@ -5,10 +5,11 @@ invoices you receive. It tells which container, syntax and rule set a
 document claims, including the invoice a ZUGFeRD or Factur-X PDF carries,
 and validates the invoice in two stages: against the XML schema of its
 syntax, UBL 2.1 or CII D16B, and, when it fits the schema, against the core,
-calculation, decimal, code-list and VAT category rules of EN 16931. The
-further rules of EN 16931 and those of XRechnung follow in the next releases
-of M3, as the [roadmap](../../ROADMAP.md) lists; until then, `valid` means
-valid against the schema and these rules.
+calculation, decimal, code-list and VAT category rules of EN 16931 and, for
+XRechnung, the rules of XRechnung. The syntax rules of EN 16931 (UBL-CR and
+CII-SR) follow in the next releases of M3, as the
+[roadmap](../../ROADMAP.md) lists; until then, `valid` means valid against
+the schema and these rules.
 
 To get the content of the invoice as well, in the semantic model of
 EN 16931, send it to `read` instead: see
@@ -166,6 +167,11 @@ a UBL invoice, `path` names the nearest one that does.
 The rules are those of the EN 16931 validation artefacts, for UBL and CII
 as they test each syntax: where the two test a rule differently, the
 module follows each, and BR-51 is a `warning` in UBL and `fatal` in CII.
+An invoice of XRechnung is checked against the rules of the XRechnung
+schematron as well: BR-DE and BR-TMP under every rule set of XRechnung,
+BR-DEX under `xrechnung-extension` only and BR-DE-CVD under `xrechnung-cvd`
+only. Some of them exist in one syntax only, such as BR-TMP-6 on UBL dates
+and BR-TMP-7 on CII dates.
 Every rule, its business term, its severity and its message are listed on
 the module's [rules page](../reference/modules/e-invoicing/rules.md).
 

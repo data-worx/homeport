@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text;
+using System.Text.RegularExpressions;
 using Homeport.Modules.EInvoicing.Application.Documents;
 using Homeport.Modules.EInvoicing.Domain.Documents;
 using Homeport.Modules.EInvoicing.Domain.Findings;
@@ -21,7 +22,6 @@ public sealed class DocumentInspectionTests
         private const string XRechnung23 = "urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3";
         private const string XRechnungExtension30 = XRechnung30 + "#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0";
         private const string XRechnungExtension23 = XRechnung23 + "#conformant#urn:xoev-de:kosit:extension:xrechnung_2.3";
-        private const string XRechnungCvd09 = XRechnung30 + "#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9";
         private const string Basic = "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic";
         private const string Extended = "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended";
         private const string Minimum = "urn:factur-x.eu:1p0:minimum";
@@ -36,7 +36,6 @@ public sealed class DocumentInspectionTests
         [InlineData(En16931, RuleSet.En16931, "2017")]
         [InlineData(XRechnung30, RuleSet.XRechnung, "3.0")]
         [InlineData(XRechnungExtension30, RuleSet.XRechnungExtension, "3.0")]
-        [InlineData(XRechnungCvd09, RuleSet.XRechnungCvd, "0.9")]
         public async Task Detects_The_Rule_Set_Of_A_Ubl_Invoice(string customizationId, RuleSet ruleSet, string version)
         {
             var inspected = await Inspect(Ubl(customizationId, Today), DocumentContainer.Xml);
@@ -49,7 +48,6 @@ public sealed class DocumentInspectionTests
         [InlineData(En16931, RuleSet.En16931, "2017")]
         [InlineData(XRechnung30, RuleSet.XRechnung, "3.0")]
         [InlineData(XRechnungExtension30, RuleSet.XRechnungExtension, "3.0")]
-        [InlineData(XRechnungCvd09, RuleSet.XRechnungCvd, "0.9")]
         [InlineData(Basic, RuleSet.FacturXBasic, "1.0")]
         [InlineData(Extended, RuleSet.FacturXExtended, "1.0")]
         public async Task Detects_The_Rule_Set_Of_A_Cii_Invoice(string customizationId, RuleSet ruleSet, string version)
@@ -60,6 +58,25 @@ public sealed class DocumentInspectionTests
             Assert.Empty(inspected.Value.Findings);
         }
 
+        [Fact]
+        public async Task Detects_Xrechnung_Cvd_In_Ubl()
+        {
+            var inspected = await Inspect(MinimalInvoices.UblCvd(Today), DocumentContainer.Xml);
+
+            Assert.Equal((RuleSet.XRechnungCvd, "0.9"), (inspected.Value.Match!.RuleSet!.RuleSet, inspected.Value.Match.RuleSet.Version));
+            // The scheme CVD is no code of UNTDID 7143, which XRechnung CVD weighs as information.
+            Assert.Equal([(FindingSeverity.Information, "BR-CL-13")], inspected.Value.Findings.Select(finding => (finding.Severity, finding.Rule)));
+        }
+
+        [Fact]
+        public async Task Detects_Xrechnung_Cvd_In_Cii()
+        {
+            var inspected = await Inspect(MinimalInvoices.CiiCvd("20261123"), DocumentContainer.Xml);
+
+            Assert.Equal((RuleSet.XRechnungCvd, "0.9"), (inspected.Value.Match!.RuleSet!.RuleSet, inspected.Value.Match.RuleSet.Version));
+            Assert.Equal([(FindingSeverity.Information, "BR-CL-13")], inspected.Value.Findings.Select(finding => (finding.Severity, finding.Rule)));
+        }
+
         [Theory]
         [InlineData(XRechnung23, RuleSet.XRechnung)]
         [InlineData(XRechnungExtension23, RuleSet.XRechnungExtension)]
@@ -68,7 +85,8 @@ public sealed class DocumentInspectionTests
             var inspected = await Inspect(Ubl(customizationId, "2023-12-01"), DocumentContainer.Xml);
 
             Assert.Equal((ruleSet, "2.3"), (inspected.Value.Match!.RuleSet!.RuleSet, inspected.Value.Match.RuleSet.Version));
-            Assert.Empty(inspected.Value.Findings);
+            // The XRechnung schematron expects the identifier of 3.0 (BR-DE-21).
+            Assert.Equal(["BR-DE-21"], inspected.Value.Findings.Select(finding => finding.Rule));
         }
 
         [Fact]
@@ -196,7 +214,7 @@ public sealed class DocumentInspectionTests
         [Fact]
         public async Task Returns_Invalid_With_A_Fatal_Finding_For_An_E_Invoice_That_Breaks_Its_Schema()
         {
-            var broken = Cii(XRechnung30, "20261123").Replace("<ram:ApplicableHeaderTradeDelivery/>", string.Empty, StringComparison.Ordinal);
+            var broken = WithoutHeaderDelivery(Cii(XRechnung30, "20261123"));
 
             var inspected = await Inspect(broken, DocumentContainer.Xml);
 
@@ -208,7 +226,7 @@ public sealed class DocumentInspectionTests
         [Fact]
         public async Task Validates_The_Invoice_A_Pdf_Carries()
         {
-            var broken = Cii(XRechnung30, "20261123").Replace("<ram:ApplicableHeaderTradeDelivery/>", string.Empty, StringComparison.Ordinal);
+            var broken = WithoutHeaderDelivery(Cii(XRechnung30, "20261123"));
 
             var inspected = await Inspect(HybridPdf.Carrying("factur-x.xml", broken), DocumentContainer.Pdf);
 
@@ -218,7 +236,7 @@ public sealed class DocumentInspectionTests
         [Fact]
         public async Task Does_Not_Validate_A_Document_That_Is_No_E_Invoice()
         {
-            var broken = Cii(Minimum, "20261123").Replace("<ram:ApplicableHeaderTradeDelivery/>", string.Empty, StringComparison.Ordinal);
+            var broken = WithoutHeaderDelivery(Cii(Minimum, "20261123"));
 
             var inspected = await Inspect(broken, DocumentContainer.Xml);
 
@@ -230,7 +248,7 @@ public sealed class DocumentInspectionTests
         {
             var inspected = await Inspect(Ubl(XRechnung23, Today), DocumentContainer.Xml);
 
-            Assert.Equal([RuleSetRules.WindowRule], inspected.Value.Findings.Select(finding => finding.Rule));
+            Assert.Equal([RuleSetRules.WindowRule, "BR-DE-21"], inspected.Value.Findings.Select(finding => finding.Rule));
         }
 
         [Fact]
@@ -366,6 +384,10 @@ public sealed class DocumentInspectionTests
         private static string Ubl(string customizationId, string issueDate) => MinimalInvoices.Ubl(customizationId, issueDate);
 
         private static string Cii(string customizationId, string issueDate) => MinimalInvoices.Cii(customizationId, issueDate);
+
+        // The header trade delivery CII requires; without it the invoice no longer fits its schema.
+        private static string WithoutHeaderDelivery(string cii) =>
+            Regex.Replace(cii, "<ram:ApplicableHeaderTradeDelivery>.*?</ram:ApplicableHeaderTradeDelivery>", string.Empty, RegexOptions.None, TimeSpan.FromSeconds(1));
 
         private Task<Result<InspectedDocument>> Inspect(string document, DocumentContainer container) =>
             Inspect(Encoding.UTF8.GetBytes(document), container);
