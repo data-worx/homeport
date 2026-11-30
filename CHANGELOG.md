@@ -93,6 +93,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   XRechnung CVD its rules on contract and tender references, vehicle
   categories and the clean vehicle attribute. See the
   [rules page](docs/reference/modules/e-invoicing/rules.md).
+- The e-invoicing module also checks the 758 syntax rules of EN 16931 for
+  UBL (UBL-CR, UBL-SR, UBL-DT): an element or attribute of UBL that
+  EN 16931 does not use is reported, mostly as a warning, and an element
+  that EN 16931 allows once must not repeat. XRechnung refuses sub invoice
+  lines (UBL-CR-646) as an error, as the KoSIT validator does, and
+  XRechnung Extension accepts them and third party payments as information.
+  See the [rules page](docs/reference/modules/e-invoicing/rules.md).
 
 ### Changed
 
