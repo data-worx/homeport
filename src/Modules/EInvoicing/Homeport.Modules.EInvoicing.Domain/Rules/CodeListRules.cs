@@ -68,11 +68,11 @@ public static partial class CodeListRules
         elements.Where(element => !CodeLists.Named(list).Contains(element.Attribute(attribute)?.Value)).Select(pathOf);
 
     /// <summary>The path of the invoice line the element lies in, or <paramref name="headerPath"/> when it lies in none.</summary>
-    private static string LineOr(RuleInput input, XElement element, string headerPath) =>
+    internal static string LineOr(RuleInput input, XElement element, string headerPath) =>
         input.LinePathOf(element) is var line && line == RulePaths.Invoice ? headerPath : line;
 
     /// <summary>The path of the party the element belongs to; of the invoice line or the invoice when it belongs to none the model holds.</summary>
-    private static string PartyPathOf(RuleInput input, XElement element)
+    internal static string PartyPathOf(RuleInput input, XElement element)
     {
         foreach (var ancestor in element.Ancestors())
         {

@@ -292,3 +292,85 @@ Taken from EN 16931 validation artefacts and checked under the rule sets `en1693
 | BR-O-14 | BT-102 | fatal | An invoice with a VAT breakdown not subject to VAT (O) carries a document level charge of another VAT category (BT-102). |
 | BR-B-01 | BT-118 | fatal | An invoice with the VAT category split payment (B) is not a domestic Italian invoice: a country code is not IT. |
 | BR-B-02 | BT-118 | fatal | An invoice with the VAT category split payment (B) also uses the VAT category standard rated (S). |
+
+## XRechnung rules
+
+Taken from XRechnung Schematron and checked under the rule sets `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| BR-DE-1 | BG-16 | fatal | The invoice carries no payment instructions (BG-16). |
+| BR-DE-2 | BG-6 | fatal | The seller carries no contact (BG-6). |
+| BR-DE-3 | BT-37 | fatal | The postal address of the seller carries no city (BT-37). |
+| BR-DE-4 | BT-38 | fatal | The postal address of the seller carries no post code (BT-38). |
+| BR-DE-5 | BT-41 | fatal | The contact of the seller carries no contact point (BT-41). |
+| BR-DE-6 | BT-42 | fatal | The contact of the seller carries no telephone number (BT-42). |
+| BR-DE-7 | BT-43 | fatal | The contact of the seller carries no email address (BT-43). |
+| BR-DE-8 | BT-52 | fatal | The postal address of the buyer carries no city (BT-52). |
+| BR-DE-9 | BT-53 | fatal | The postal address of the buyer carries no post code (BT-53). |
+| BR-DE-10 | BT-77 | fatal | The deliver to address (BG-15) carries no city (BT-77). |
+| BR-DE-11 | BT-78 | fatal | The deliver to address (BG-15) carries no post code (BT-78). |
+| BR-DE-14 | BT-119 | fatal | The VAT breakdown carries no VAT category rate (BT-119). |
+| BR-DE-15 | BT-10 | fatal | The invoice carries no buyer reference (BT-10). |
+| BR-DE-16 | BT-31 | fatal | An invoice with the VAT category S, Z, E, AE, K, G, L or M names neither the VAT identifier (BT-31) nor the tax registration identifier (BT-32) of the seller, nor a tax representative (BG-11). |
+| BR-DE-17 | BT-3 | warning | The invoice type code (BT-3) is none of 326, 380, 384, 389, 381, 875, 876 and 877. |
+| BR-DE-18 | BT-20 | fatal | A cash discount line of the payment terms (BT-20) does not read #SKONTO#TAGE=n#PROZENT=n.nn#, optionally followed by BASISBETRAG=n.nn#, in capitals, without extra whitespace, and ended by a line break. |
+| BR-DE-19 | BT-84 | warning | The payment account identifier (BT-84) of a SEPA credit transfer (58) is no correct IBAN. |
+| BR-DE-20 | BT-91 | warning | The debited account identifier (BT-91) of a SEPA direct debit (59) is no correct IBAN. |
+| BR-DE-21 | BT-24 | warning | The specification identifier (BT-24) is not that of XRechnung. |
+| BR-DE-22 | BT-125 | fatal | Two attached documents (BT-125) carry the same file name. |
+| BR-DE-23-a | BG-17 | fatal | A payment means of a credit transfer (30, 58) carries no credit transfer (BG-17). |
+| BR-DE-23-b | BG-17 | fatal | A payment means of a credit transfer (30, 58) carries a payment card (BG-18) or a direct debit (BG-19). |
+| BR-DE-24-a | BG-18 | fatal | A payment means of a card payment (48, 54, 55) carries no payment card information (BG-18). |
+| BR-DE-24-b | BG-18 | fatal | A payment means of a card payment (48, 54, 55) carries a credit transfer (BG-17) or a direct debit (BG-19). |
+| BR-DE-25-a | BG-19 | fatal | A payment means of a direct debit (59) carries no direct debit (BG-19). |
+| BR-DE-25-b | BG-19 | fatal | A payment means of a direct debit (59) carries a credit transfer (BG-17) or a payment card (BG-18). |
+| BR-DE-26 | BG-3 | warning | A corrected invoice (384) names no preceding invoice (BG-3). |
+| BR-DE-27 | BT-42 | warning | The telephone number of the contact of the seller (BT-42) holds fewer than three digits. |
+| BR-DE-28 | BT-43 | warning | The email address of the contact of the seller (BT-43) does not have the form of an email address: one @, with no whitespace, @ or point next to it, and a point in the domain. |
+| BR-DE-30 | BT-90 | fatal | The direct debit (BG-19) carries no bank assigned creditor identifier (BT-90). |
+| BR-DE-31 | BT-91 | fatal | The direct debit (BG-19) carries no debited account identifier (BT-91). |
+| BR-DE-TMP-32 | BT-72 | information | The invoice names neither an actual delivery date (BT-72), nor an invoicing period (BG-14), nor a period in every invoice line (BG-26). |
+| BR-TMP-2 | BT-124 | fatal | The external document location (BT-124) is no absolute URL with a scheme. |
+| BR-TMP-3 | BT-149 | fatal | The gross and the net price of an invoice line carry different item price base quantities (BT-149) or units (BT-150). |
+| BR-TMP-4 | BT-123 | warning | An additional supporting document (BG-24) carries more than one description (BT-123). |
+| BR-TMP-5 | BT-125 | warning | An additional supporting document (BG-24) carries more than one attached document (BT-125). |
+| BR-TMP-6 | — | warning | A date of a UBL document does not read YYYY-MM-DD. |
+| BR-TMP-7 | — | warning | A date of a CII document does not carry the format 102 or does not read YYYYMMDD. |
+
+## XRechnung Extension rules
+
+Taken from XRechnung Schematron and checked under the rule sets `xrechnung-extension`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| BR-DEX-01 | BT-125 | fatal | An attached document (BT-125) carries a MIME code XRechnung Extension does not allow; besides those of EN 16931 it allows application/xml. |
+| BR-DEX-02 | BT-131 | warning | The net amount (BT-131) of an invoice line or sub invoice line is not the sum of the net amounts of its sub invoice lines. |
+| BR-DEX-03 | — | fatal | A sub invoice line does not carry exactly one VAT information (BG-DEX-06). |
+| BR-DEX-04 | BT-29 | fatal | The scheme of a party identifier (BT-29, BT-46, BT-60) is no code of ISO 6523 ICD, XR01, XR02 or XR03. |
+| BR-DEX-05 | BT-30 | fatal | The scheme of a legal registration identifier (BT-30, BT-47, BT-61) is no code of ISO 6523 ICD, XR01, XR02 or XR03. |
+| BR-DEX-06 | BT-157 | fatal | The scheme of an item standard identifier (BT-157) is no code of ISO 6523 ICD, XR01, XR02 or XR03. |
+| BR-DEX-07 | BT-34 | fatal | The scheme of an electronic address (BT-34, BT-49) is no code of the EAS list, XR01, XR02 or XR03. |
+| BR-DEX-08 | BT-71 | fatal | The scheme of the deliver to location identifier (BT-71) is no code of ISO 6523 ICD, XR01, XR02 or XR03. |
+| BR-DEX-09 | BT-115 | fatal | The amount due for payment (BT-115) is not the total with VAT (BT-112) less the paid amount (BT-113) plus the rounding amount (BT-114) plus the third party payments (BT-DEX-002). |
+| BR-DEX-10 | — | fatal | A third party payment (BG-DEX-09) carries no payment type (BT-DEX-001). |
+| BR-DEX-11 | — | fatal | A third party payment (BG-DEX-09) carries no payment amount (BT-DEX-002). |
+| BR-DEX-12 | — | fatal | A third party payment (BG-DEX-09) carries no payment description (BT-DEX-003). |
+| BR-DEX-13 | — | fatal | The amount of a third party payment (BT-DEX-002) carries more than two decimals. |
+| BR-DEX-14 | BT-5 | fatal | The amount of a third party payment (BT-DEX-002) is not in the invoice currency (BT-5). |
+| BR-DEX-15 | BG-25 | warning | The CII invoice names a parent line, the concept of sub invoice lines, which XRechnung does not support. |
+
+## XRechnung CVD rules
+
+Taken from XRechnung Schematron and checked under the rule sets `xrechnung-cvd`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| BR-DE-CVD-01 | BT-12 | fatal | The invoice carries no contract reference (BT-12). |
+| BR-DE-CVD-02 | BT-17 | fatal | The invoice carries no tender or lot reference (BT-17). |
+| BR-DE-CVD-03 | BG-25 | fatal | No invoice line names a vehicle category, an item classification identifier (BT-158) of the scheme CVD, together with the item attribute cva (BT-160). |
+| BR-DE-CVD-04 | BT-158 | fatal | An item classification identifier (BT-158) of the scheme CVD is none of the vehicle categories M1, M2, M3, N1, N2 and N3. |
+| BR-DE-CVD-05 | BT-161 | fatal | The value (BT-161) of the item attribute cva is none of clean, zero-emission and other. |
+| BR-DE-CVD-06-a | BT-160 | fatal | An item with a vehicle category (BT-158 of the scheme CVD) does not carry exactly one item attribute cva (BT-160). |
+| BR-DE-CVD-06-b | BT-158 | fatal | An item with the item attribute cva (BT-160) does not carry exactly one vehicle category (BT-158 of the scheme CVD). |
+| BR-TMP-CVD-01 | BT-158 | fatal | The scheme of an item classification identifier (BT-158) is no code of UNTDID 7143 or CVD. |

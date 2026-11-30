@@ -31,11 +31,17 @@ public sealed class CodeListsTests
             { CodeLists.UnitsOfMeasure, 2162 },
             { CodeLists.MimeMediaTypes, 6 },
             { CodeLists.Eas, 103 },
+
+            // The number of codes of each list the XRechnung schematron, tag
+            // v2.6.0, joins in common.sch.
+            { CodeLists.Iso6523IcdXRechnungExtension, 246 },
+            { CodeLists.EasXRechnungExtension, 107 },
+            { CodeLists.Untdid7143XRechnungCvd, 186 },
         };
 
         [Theory]
         [MemberData(nameof(Counts))]
-        public void Holds_Every_Code_Of_The_Validation_Artefacts(string name, int count) => Assert.Equal(count, CodeLists.Named(name).Codes.Count);
+        public void Holds_Every_Code_Of_Its_Schematron(string name, int count) => Assert.Equal(count, CodeLists.Named(name).Codes.Count);
 
         [Fact]
         public void Holds_No_List_The_Rules_Do_Not_Name() => Assert.Equal(Counts.Count, CodeLists.All.Count);

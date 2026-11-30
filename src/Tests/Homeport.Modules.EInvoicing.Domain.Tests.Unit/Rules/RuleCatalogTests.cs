@@ -62,7 +62,32 @@ public sealed class RuleCatalogTests
             "BR-O-09", "BR-O-10", "BR-O-11", "BR-O-12", "BR-O-13", "BR-O-14", "BR-B-01", "BR-B-02",
         ];
 
+        // The rule IDs `BR-DE-`, `BR-DE-TMP-` and `BR-TMP-` but BR-TMP-CVD-01 of the
+        // XRechnung schematron, tag v2.6.0, in its schematron of UBL or of CII.
+        private static readonly string[] XRechnungRuleIds =
+        [
+            "BR-DE-1", "BR-DE-2", "BR-DE-3", "BR-DE-4", "BR-DE-5", "BR-DE-6", "BR-DE-7", "BR-DE-8", "BR-DE-9", "BR-DE-10",
+            "BR-DE-11", "BR-DE-14", "BR-DE-15", "BR-DE-16", "BR-DE-17", "BR-DE-18", "BR-DE-19", "BR-DE-20", "BR-DE-21", "BR-DE-22",
+            "BR-DE-23-a", "BR-DE-23-b", "BR-DE-24-a", "BR-DE-24-b", "BR-DE-25-a", "BR-DE-25-b", "BR-DE-26", "BR-DE-27", "BR-DE-28", "BR-DE-30",
+            "BR-DE-31", "BR-DE-TMP-32", "BR-TMP-2", "BR-TMP-3", "BR-TMP-4", "BR-TMP-5", "BR-TMP-6", "BR-TMP-7",
+        ];
+
+        // The rule IDs `BR-DEX-` of the same schematron.
+        private static readonly string[] XRechnungExtensionRuleIds =
+        [
+            "BR-DEX-01", "BR-DEX-02", "BR-DEX-03", "BR-DEX-04", "BR-DEX-05", "BR-DEX-06", "BR-DEX-07", "BR-DEX-08",
+            "BR-DEX-09", "BR-DEX-10", "BR-DEX-11", "BR-DEX-12", "BR-DEX-13", "BR-DEX-14", "BR-DEX-15",
+        ];
+
+        // The rule IDs `BR-DE-CVD-` and BR-TMP-CVD-01 of the same schematron.
+        private static readonly string[] XRechnungCvdRuleIds =
+        [
+            "BR-DE-CVD-01", "BR-DE-CVD-02", "BR-DE-CVD-03", "BR-DE-CVD-04", "BR-DE-CVD-05", "BR-DE-CVD-06-a", "BR-DE-CVD-06-b", "BR-TMP-CVD-01",
+        ];
+
         private static readonly RuleCatalog Catalog = RuleCatalog.LoadEmbedded();
+
+        private static IEnumerable<RuleDefinition> En16931Rules => Catalog.Rules.Where(rule => rule.Standard == "EN 16931 validation artefacts");
 
         [Fact]
         public void Lists_The_Core_Rules_Of_The_Validation_Artefacts() =>
@@ -85,6 +110,42 @@ public sealed class RuleCatalogTests
             Assert.Equal(VatCategoryRuleIds, Catalog.Rules.Where(rule => rule.Group == "EN 16931 VAT category rules").Select(rule => rule.Id));
 
         [Fact]
+        public void Lists_The_Rules_Of_The_XRechnung_Schematron() =>
+            Assert.Equal(XRechnungRuleIds, Catalog.Rules.Where(rule => rule.Group == "XRechnung rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Lists_The_Extension_Rules_Of_The_XRechnung_Schematron() =>
+            Assert.Equal(XRechnungExtensionRuleIds, Catalog.Rules.Where(rule => rule.Group == "XRechnung Extension rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Lists_The_Cvd_Rules_Of_The_XRechnung_Schematron() =>
+            Assert.Equal(XRechnungCvdRuleIds, Catalog.Rules.Where(rule => rule.Group == "XRechnung CVD rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Checks_The_XRechnung_Rules_Under_Every_Rule_Set_Of_XRechnung() =>
+            Assert.All(
+                Catalog.Rules.Where(rule => rule.Group == "XRechnung rules"),
+                rule => Assert.Equal(new HashSet<RuleSet> { RuleSet.XRechnung, RuleSet.XRechnungExtension, RuleSet.XRechnungCvd }, rule.RuleSets));
+
+        [Fact]
+        public void Checks_The_Extension_Rules_Only_Under_XRechnung_Extension() =>
+            Assert.All(
+                Catalog.Rules.Where(rule => rule.Group == "XRechnung Extension rules"),
+                rule => Assert.Equal(new HashSet<RuleSet> { RuleSet.XRechnungExtension }, rule.RuleSets));
+
+        [Fact]
+        public void Checks_The_Cvd_Rules_Only_Under_XRechnung_CVD() =>
+            Assert.All(
+                Catalog.Rules.Where(rule => rule.Group == "XRechnung CVD rules"),
+                rule => Assert.Equal(new HashSet<RuleSet> { RuleSet.XRechnungCvd }, rule.RuleSets));
+
+        [Fact]
+        public void Takes_The_XRechnung_Rules_From_The_XRechnung_Schematron() =>
+            Assert.All(
+                Catalog.Rules.Where(rule => rule.Group.StartsWith("XRechnung ", StringComparison.Ordinal)),
+                rule => Assert.Equal("XRechnung Schematron", rule.Standard));
+
+        [Fact]
         public void Words_The_Cii_Message_Only_Of_The_Rules_Of_Igic_And_Ipsi() =>
             Assert.Equal(
                 VatCategoryRuleIds.Where(id => id.StartsWith("BR-IG-", StringComparison.Ordinal) || id.StartsWith("BR-IP-", StringComparison.Ordinal)),
@@ -99,12 +160,12 @@ public sealed class RuleCatalogTests
             Assert.Empty(InvoiceRules.Implementations.Keys.Except(Catalog.Rules.Select(rule => rule.Id)));
 
         [Fact]
-        public void Checks_The_Core_Rules_Under_Every_Rule_Set() =>
-            Assert.All(Catalog.Rules, rule => Assert.Equal(Enum.GetValues<RuleSet>().ToHashSet(), rule.RuleSets));
+        public void Checks_The_Rules_Of_EN_16931_Under_Every_Rule_Set() =>
+            Assert.All(En16931Rules, rule => Assert.Equal(Enum.GetValues<RuleSet>().ToHashSet(), rule.RuleSets));
 
         [Fact]
-        public void Takes_The_Core_Rules_From_A_Standard_The_Module_Declares() =>
-            Assert.All(Catalog.Rules, rule => Assert.Equal("EN 16931 validation artefacts", rule.Standard));
+        public void Takes_Every_Rule_From_A_Standard_The_Module_Declares() =>
+            Assert.All(Catalog.Rules, rule => Assert.Contains(rule.Standard, new[] { "EN 16931 validation artefacts", "XRechnung Schematron" }));
 
         [Fact]
         public void Weighs_BR_51_As_A_Warning_In_Ubl_And_Fatal_In_Cii()
@@ -178,8 +239,12 @@ public sealed class RuleCatalogTests
             Assert.All(Catalog.Rules.SelectMany(rule => rule.Overrides), entry => Assert.False(string.IsNullOrWhiteSpace(entry.Reason)));
 
         [Fact]
-        public void Names_A_Business_Term_For_Every_Core_Rule() =>
-            Assert.All(Catalog.Rules, rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
+        public void Names_A_Business_Term_For_Every_Rule_Of_EN_16931() =>
+            Assert.All(En16931Rules, rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
+
+        [Fact]
+        public void Names_Only_Business_Terms_Of_EN_16931() =>
+            Assert.All(Catalog.Rules.Where(rule => rule.BusinessTerm is not null), rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
     }
 
     public sealed class Constructor

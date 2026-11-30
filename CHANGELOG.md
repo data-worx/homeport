@@ -84,6 +84,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   UNTDID 7143, such as the scheme `CVD` for vehicle categories, is
   information, and an unknown unit or item identifier scheme a warning. See
   [validating an invoice](docs/api-consumers/validating-an-invoice.md#rule-sets).
+- The e-invoicing module also checks the 61 rules of XRechnung, as the
+  XRechnung schematron 2.6.0 tests them: an XRechnung needs payment
+  instructions, a buyer reference, a seller contact with telephone and email,
+  cities and post codes, and correctly written cash discount terms; a SEPA
+  payment should carry a correct IBAN. XRechnung Extension adds its rules on
+  sub invoice lines, third party payments and the schemes XR01 to XR03, and
+  XRechnung CVD its rules on contract and tender references, vehicle
+  categories and the clean vehicle attribute. See the
+  [rules page](docs/reference/modules/e-invoicing/rules.md).
 
 ### Changed
 

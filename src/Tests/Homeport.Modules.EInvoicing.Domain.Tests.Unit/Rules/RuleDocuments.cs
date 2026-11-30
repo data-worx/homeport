@@ -15,7 +15,8 @@ namespace Homeport.Modules.EInvoicing.Domain.Tests.Unit.Rules;
 /// </summary>
 internal static class RuleDocuments
 {
-    private const string En16931 = "urn:cen.eu:en16931:2017";
+    // XRechnung 3.0, so the minimal invoices also meet BR-DE-21.
+    private const string XRechnung30 = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0";
 
     private const string Prefixes =
         "xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" "
@@ -25,10 +26,10 @@ internal static class RuleDocuments
         + "xmlns:udt=\"urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100\"";
 
     /// <summary>The minimal UBL Invoice.</summary>
-    public static XElement Ubl() => XElement.Parse(MinimalInvoices.Ubl(En16931, "2026-11-25"));
+    public static XElement Ubl() => XElement.Parse(MinimalInvoices.Ubl(XRechnung30, "2026-11-25"));
 
     /// <summary>The minimal CII CrossIndustryInvoice.</summary>
-    public static XElement Cii() => XElement.Parse(MinimalInvoices.Cii(En16931, "20261125"));
+    public static XElement Cii() => XElement.Parse(MinimalInvoices.Cii(XRechnung30, "20261125"));
 
     /// <summary>Adds <paramref name="fragment"/>, written with the prefixes cac, cbc, rsm, ram and udt, as the last children of the element at <paramref name="path"/>.</summary>
     /// <param name="root">The document.</param>
