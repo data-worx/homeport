@@ -293,6 +293,78 @@ Taken from EN 16931 validation artefacts and checked under the rule sets `en1693
 | BR-B-01 | BT-118 | fatal | An invoice with the VAT category split payment (B) is not a domestic Italian invoice: a country code is not IT. |
 | BR-B-02 | BT-118 | fatal | An invoice with the VAT category split payment (B) also uses the VAT category standard rated (S). |
 
+## EN 16931 UBL syntax rules
+
+Taken from EN 16931 validation artefacts and checked under the rule sets `en16931`, `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`, `factur-x-basic`, `factur-x-extended`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| UBL-CR-002 | — | warning | The UBL version identifier is not 2.1. |
+| UBL-CR-412 | BT-9 | warning | The UBL Invoice states a due date in its payment means; it states the payment due date (BT-9) in cbc:DueDate. |
+| UBL-CR-665 | — | warning | The identifier of an additional document reference that is no invoiced object carries a scheme. |
+| UBL-CR-666 | BT-18 | fatal | The reference of the invoiced object identifier (BT-18) carries an attachment. |
+| UBL-CR-673 | BT-18 | fatal | The reference of the invoiced object identifier (BT-18) carries a document description. |
+| UBL-DT-01 | — | fatal | An amount has more than two fraction digits. |
+| UBL-DT-06 | BT-125 | fatal | A binary object carries no MIME code. |
+| UBL-DT-07 | BT-125 | fatal | A binary object carries no file name. |
+| UBL-DT-18 | — | warning | An element other than the payment means code carries the attribute name. |
+| UBL-SR-01 | BT-12 | fatal | The contract reference (BT-12) occurs more than once. |
+| UBL-SR-02 | BT-15 | fatal | The receiving advice reference (BT-15) occurs more than once. |
+| UBL-SR-03 | BT-16 | fatal | The despatch advice reference (BT-16) occurs more than once. |
+| UBL-SR-04 | BT-18 | fatal | The invoiced object identifier (BT-18) occurs more than once. |
+| UBL-SR-05 | BT-20 | fatal | The payment terms (BT-20) occur more than once. |
+| UBL-SR-06 | BG-3 | fatal | A billing reference holds more than one preceding invoice reference (BG-3). |
+| UBL-SR-07 | BT-25 | fatal | A billing reference holds no preceding invoice reference with its number (BT-25). |
+| UBL-SR-08 | BG-14 | fatal | The invoicing period (BG-14) occurs more than once. |
+| UBL-SR-09 | BT-27 | fatal | The seller name (BT-27) occurs more than once. |
+| UBL-SR-10 | BT-28 | fatal | The seller trading name (BT-28) occurs more than once. |
+| UBL-SR-11 | BT-30 | fatal | The seller legal registration identifier (BT-30) occurs more than once. |
+| UBL-SR-12 | BT-31 | fatal | The seller VAT identifier (BT-31) occurs more than once. |
+| UBL-SR-13 | BT-32 | fatal | The seller tax registration identifier (BT-32) occurs more than once. |
+| UBL-SR-14 | BT-33 | fatal | The seller additional legal information (BT-33) occurs more than once. |
+| UBL-SR-15 | BT-44 | fatal | The buyer name (BT-44) occurs more than once. |
+| UBL-SR-16 | BT-46 | fatal | The buyer identifier (BT-46) occurs more than once. |
+| UBL-SR-17 | BT-47 | fatal | The buyer legal registration identifier (BT-47) occurs more than once. |
+| UBL-SR-18 | BT-48 | fatal | The buyer VAT identifier (BT-48) occurs more than once. |
+| UBL-SR-19 | BT-59 | fatal | The payee name (BT-59) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-20 | BT-60 | fatal | The payee identifier (BT-60) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-21 | BT-61 | fatal | The payee legal registration identifier (BT-61) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-22 | BT-62 | fatal | The seller tax representative name (BT-62) occurs more than once. |
+| UBL-SR-23 | BT-63 | fatal | The seller tax representative VAT identifier (BT-63) occurs more than once. |
+| UBL-SR-24 | BG-13 | fatal | The delivery information (BG-13) occurs more than once. |
+| UBL-SR-25 | BT-70 | fatal | A deliver to party does not carry exactly one name (BT-70). |
+| UBL-SR-26 | BT-83 | fatal | A payment means carries more than one remittance information (BT-83). |
+| UBL-SR-27 | BT-81 | fatal | A payment means carries more than one payment means type code (BT-81). |
+| UBL-SR-28 | BT-89 | fatal | A payment means carries more than one mandate reference identifier (BT-89). |
+| UBL-SR-29 | BT-90 | fatal | The bank assigned creditor identifier (BT-90) occurs more than once. |
+| UBL-SR-30 | BT-97 | fatal | An allowance carries more than one reason (BT-97). |
+| UBL-SR-31 | BT-104 | fatal | A charge carries more than one reason (BT-104). |
+| UBL-SR-32 | BT-120 | fatal | A VAT breakdown carries more than one VAT exemption reason text (BT-120). |
+| UBL-SR-33 | BT-123 | fatal | An additional document reference carries more than one document description. |
+| UBL-SR-34 | BT-127 | fatal | An invoice line note (BT-127) occurs more than once. |
+| UBL-SR-35 | BT-132 | fatal | The referenced purchase order line reference (BT-132) of an invoice line occurs more than once. |
+| UBL-SR-36 | BG-26 | fatal | The invoice line period (BG-26) occurs more than once. |
+| UBL-SR-37 | BT-147 | fatal | The item price discount (BT-147) of an invoice line occurs more than once. |
+| UBL-SR-39 | BT-11 | fatal | The project reference (BT-11) occurs more than once. |
+| UBL-SR-40 | BT-45 | fatal | The buyer trading name (BT-45) occurs more than once. |
+| UBL-SR-42 | BG-4 | fatal | The seller carries more than two party tax schemes. |
+| UBL-SR-43 | BT-18 | fatal | An additional document reference other than the invoiced object (BT-18), or a credit note's project (BT-11), carries a document type code or a scheme of its identifier. |
+| UBL-SR-44 | BT-83 | fatal | The invoice carries more than one distinct remittance information (BT-83). |
+| UBL-SR-45 | BT-9 | fatal | The payment due date (BT-9) occurs more than once in the payment means. |
+| UBL-SR-46 | BT-82 | fatal | The payment means text (BT-82) occurs more than once. |
+| UBL-SR-47 | BT-81 | fatal | The invoice carries more than one distinct payment means type code (BT-81). |
+| UBL-SR-48 | BG-30 | fatal | An invoice line does not carry exactly one line VAT information (BG-30). |
+| UBL-SR-49 | BT-8 | fatal | The value added tax point date code (BT-8) occurs more than once. |
+| UBL-SR-50 | BT-154 | fatal | The item description (BT-154) of an invoice line occurs more than once. |
+| UBL-SR-51 | — | fatal | An address carries more than one address line, the third line. |
+| UBL-SR-52 | BT-128 | fatal | An invoice line carries more than one document reference. |
+| UBL-SR-53 | — | fatal | A party tax scheme names no tax scheme or carries no company identifier. |
+| UBL-SR-54 | BG-18 | fatal | The payment card information (BG-18) occurs more than once. |
+| UBL-SR-55 | BG-19 | fatal | The direct debit (BG-19) occurs more than once. |
+| UBL-SR-56 | BT-17 | fatal | The tender or lot reference (BT-17) occurs more than once. |
+| UBL-SR-57 | — | fatal | A party carries more than one legal entity. |
+| UBL-SR-58 | BT-86 | fatal | A financial institution branch does not carry exactly one payment service provider identifier (BT-86). |
+
 ## XRechnung rules
 
 Taken from XRechnung Schematron and checked under the rule sets `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`.

@@ -239,8 +239,8 @@ public sealed class RuleCatalogTests
             Assert.All(Catalog.Rules.SelectMany(rule => rule.Overrides), entry => Assert.False(string.IsNullOrWhiteSpace(entry.Reason)));
 
         [Fact]
-        public void Names_A_Business_Term_For_Every_Rule_Of_EN_16931() =>
-            Assert.All(En16931Rules, rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
+        public void Names_A_Business_Term_For_Every_Semantic_Rule_Of_EN_16931() =>
+            Assert.All(En16931Rules.Where(rule => rule.Group != "EN 16931 UBL syntax rules"), rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
 
         [Fact]
         public void Names_Only_Business_Terms_Of_EN_16931() =>

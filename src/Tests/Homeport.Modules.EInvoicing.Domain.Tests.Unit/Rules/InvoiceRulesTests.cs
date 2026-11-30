@@ -35,7 +35,8 @@ public sealed class InvoiceRulesTests
                 Assert.Single(InvoiceRules.Validate(
                     RuleDocuments.Ubl().With("Invoice", "<cac:PaymentMeans><cbc:PaymentMeansCode>48</cbc:PaymentMeansCode><cac:CardAccount><cbc:PrimaryAccountNumberID>4111111111111111</cbc:PrimaryAccountNumberID></cac:CardAccount></cac:PaymentMeans>").Input(),
                     RuleSet.En16931,
-                    Catalog)).Severity);
+                    Catalog),
+                    finding => finding.Rule == "BR-51").Severity);
 
         [Fact]
         public void Weighs_A_Finding_As_The_Rule_Set_Of_The_Invoice_Asks() =>
