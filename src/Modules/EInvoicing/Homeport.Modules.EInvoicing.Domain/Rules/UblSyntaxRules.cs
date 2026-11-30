@@ -13,15 +13,21 @@ namespace Homeport.Modules.EInvoicing.Domain.Rules;
 /// <remarks>
 /// The rules are checked in the document, since they concern the UBL
 /// elements rather than the semantic model, and return nothing for a CII
-/// invoice. Each rule follows the context and the test of its schematron. A
-/// rule whose schematron context is the root element reports once, at the
-/// place of its first occurrence; a rule with another context reports once
-/// per element it is broken on.
+/// invoice. The rules that forbid an element or an attribute EN 16931 does
+/// not use are a table of element paths, checked alike; every other rule is
+/// a method of its own, following the context and the test of its
+/// schematron. A rule whose schematron context is the root element reports
+/// once, at the place of its first occurrence; a rule with another context
+/// reports once per element it is broken on.
 /// </remarks>
 public static partial class UblSyntaxRules
 {
+    /// <summary>The namespace of UBL's extension components.</summary>
+    private static readonly XNamespace Ext = "urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2";
+
     /// <summary>Every syntax-bound rule of UBL, by its identifier.</summary>
-    public static IReadOnlyDictionary<string, Func<RuleInput, IEnumerable<string>>> All { get; } = Structural;
+    public static IReadOnlyDictionary<string, Func<RuleInput, IEnumerable<string>>> All { get; } =
+        Structural.Concat(Forbidden).ToDictionary(StringComparer.Ordinal);
 
     /// <summary>The invoice lines or credit note lines of the document, as <c>cac:InvoiceLine | cac:CreditNoteLine</c> selects them below the root.</summary>
     private static IEnumerable<XElement> LineElements(RuleInput input) =>

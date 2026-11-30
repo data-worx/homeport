@@ -13,9 +13,6 @@ internal static class NotYetImplementedRules
 {
     internal static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
     {
-        // #281 — UBL syntax
-        "UBL-CR-470",
-        "UBL-CR-646",
 
         // #282 — CII syntax
         "CII-SR-475",
