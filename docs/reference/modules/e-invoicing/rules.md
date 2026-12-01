@@ -293,6 +293,779 @@ Taken from EN 16931 validation artefacts and checked under the rule sets `en1693
 | BR-B-01 | BT-118 | fatal | An invoice with the VAT category split payment (B) is not a domestic Italian invoice: a country code is not IT. |
 | BR-B-02 | BT-118 | fatal | An invoice with the VAT category split payment (B) also uses the VAT category standard rated (S). |
 
+## EN 16931 UBL syntax rules
+
+Taken from EN 16931 validation artefacts and checked under the rule sets `en16931`, `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`, `factur-x-basic`, `factur-x-extended`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| UBL-CR-001 | — | warning | The invoice carries ext:UBLExtensions, which EN 16931 does not use. |
+| UBL-CR-002 | — | warning | The UBL version identifier is not 2.1. |
+| UBL-CR-003 | — | warning | The invoice carries cbc:ProfileExecutionID, which EN 16931 does not use. |
+| UBL-CR-004 | — | warning | The invoice carries cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-005 | — | warning | The invoice carries cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-006 | — | warning | The invoice carries cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-007 | — | warning | The invoice carries cbc:PricingCurrencyCode, which EN 16931 does not use. |
+| UBL-CR-008 | — | warning | The invoice carries cbc:PaymentCurrencyCode, which EN 16931 does not use. |
+| UBL-CR-009 | — | warning | The invoice carries cbc:PaymentAlternativeCurrencyCode, which EN 16931 does not use. |
+| UBL-CR-010 | — | warning | The invoice carries cbc:AccountingCostCode, which EN 16931 does not use. |
+| UBL-CR-011 | — | warning | The invoice carries cbc:LineCountNumeric, which EN 16931 does not use. |
+| UBL-CR-012 | — | warning | The invoice carries cac:InvoicePeriod/cbc:StartTime, which EN 16931 does not use. |
+| UBL-CR-013 | — | warning | The invoice carries cac:InvoicePeriod/cbc:EndTime, which EN 16931 does not use. |
+| UBL-CR-014 | — | warning | The invoice carries cac:InvoicePeriod/cbc:DurationMeasure, which EN 16931 does not use. |
+| UBL-CR-015 | — | warning | The invoice carries cac:InvoicePeriod/cbc:Description, which EN 16931 does not use. |
+| UBL-CR-016 | — | warning | The invoice carries cac:OrderReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-017 | — | warning | The invoice carries cac:OrderReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-018 | — | warning | The invoice carries cac:OrderReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-019 | — | warning | The invoice carries cac:OrderReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-020 | — | warning | The invoice carries cac:OrderReference/cbc:CustomerReference, which EN 16931 does not use. |
+| UBL-CR-021 | — | warning | The invoice carries cac:OrderReference/cbc:OrderTypeCode, which EN 16931 does not use. |
+| UBL-CR-022 | — | warning | The invoice carries cac:OrderReference/cac:DocumentReference, which EN 16931 does not use. |
+| UBL-CR-023 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-024 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-025 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-026 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-027 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-028 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-029 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-030 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-031 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-032 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-033 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-034 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-035 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-036 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-037 | — | warning | The invoice carries cac:BillingReference/cac:InvoiceDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-038 | — | warning | The invoice carries cac:BillingReference/cac:SelfBilledInvoiceDocumentReference, which EN 16931 does not use. |
+| UBL-CR-039 | — | warning | The invoice carries cac:BillingReference/cac:CreditNoteDocumentReference, which EN 16931 does not use. |
+| UBL-CR-040 | — | warning | The invoice carries cac:BillingReference/cac:SelfBilledCreditNoteDocumentReference, which EN 16931 does not use. |
+| UBL-CR-041 | — | warning | The invoice carries cac:BillingReference/cac:DebitNoteDocumentReference, which EN 16931 does not use. |
+| UBL-CR-042 | — | warning | The invoice carries cac:BillingReference/cac:ReminderDocumentReference, which EN 16931 does not use. |
+| UBL-CR-043 | — | warning | The invoice carries cac:BillingReference/cac:AdditionalDocumentReference, which EN 16931 does not use. |
+| UBL-CR-044 | — | warning | The invoice carries cac:BillingReference/cac:BillingReferenceLine, which EN 16931 does not use. |
+| UBL-CR-045 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-046 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-047 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-048 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-049 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-050 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-051 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-052 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-053 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-054 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-055 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-056 | — | warning | The invoice carries cac:DespatchDocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-057 | — | warning | The invoice carries cac:DespatchDocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-058 | — | warning | The invoice carries cac:DespatchDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-059 | — | warning | The invoice carries cac:DespatchDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-060 | — | warning | The invoice carries cac:DespatchDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-061 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-062 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-063 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-064 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-065 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-066 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-067 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-068 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-069 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-070 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-071 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-072 | — | warning | The invoice carries cac:ReceiptDocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-073 | — | warning | The invoice carries cac:ReceiptDocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-074 | — | warning | The invoice carries cac:ReceiptDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-075 | — | warning | The invoice carries cac:ReceiptDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-076 | — | warning | The invoice carries cac:ReceiptDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-077 | — | warning | The invoice carries cac:StatementDocumentReference, which EN 16931 does not use. |
+| UBL-CR-078 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-079 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-080 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-081 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-082 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-083 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-084 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-085 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-086 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-087 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-088 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-089 | — | warning | The invoice carries cac:OriginatorDocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-090 | — | warning | The invoice carries cac:OriginatorDocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-091 | — | warning | The invoice carries cac:OriginatorDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-092 | — | warning | The invoice carries cac:OriginatorDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-093 | — | warning | The invoice carries cac:OriginatorDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-094 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-095 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-096 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-097 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-098 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-099 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-100 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-101 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-102 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-103 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-104 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-105 | — | warning | The invoice carries cac:ContractDocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-106 | — | warning | The invoice carries cac:ContractDocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-107 | — | warning | The invoice carries cac:ContractDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-108 | — | warning | The invoice carries cac:ContractDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-109 | — | warning | The invoice carries cac:ContractDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-110 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-111 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-112 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-113 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-114 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-115 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-116 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-117 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-118 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-119 | — | warning | The invoice carries cac:AdditionalDocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-121 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:DocumentHash, which EN 16931 does not use. |
+| UBL-CR-122 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:HashAlgorithmMethod, which EN 16931 does not use. |
+| UBL-CR-123 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:ExpiryDate, which EN 16931 does not use. |
+| UBL-CR-124 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:ExpiryTime, which EN 16931 does not use. |
+| UBL-CR-125 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:MimeCode, which EN 16931 does not use. |
+| UBL-CR-126 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:FormatCode, which EN 16931 does not use. |
+| UBL-CR-127 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:EncodingCode, which EN 16931 does not use. |
+| UBL-CR-128 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:CharacterSetCode, which EN 16931 does not use. |
+| UBL-CR-129 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:FileName, which EN 16931 does not use. |
+| UBL-CR-130 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:Description, which EN 16931 does not use. |
+| UBL-CR-131 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-132 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-133 | — | warning | The invoice carries cac:AdditionalDocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-134 | — | warning | The invoice carries cac:ProjectReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-135 | — | warning | The invoice carries cac:ProjectReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-136 | — | warning | The invoice carries cac:ProjectReference/cac:WorkPhaseReference, which EN 16931 does not use. |
+| UBL-CR-137 | — | warning | The invoice carries cac:Signature, which EN 16931 does not use. |
+| UBL-CR-138 | — | warning | The invoice carries cac:AccountingSupplierParty/cbc:CustomerAssignedAccountID, which EN 16931 does not use. |
+| UBL-CR-139 | — | warning | The invoice carries cac:AccountingSupplierParty/cbc:AdditionalAccountID, which EN 16931 does not use. |
+| UBL-CR-140 | — | warning | The invoice carries cac:AccountingSupplierParty/cbc:DataSendingCapability, which EN 16931 does not use. |
+| UBL-CR-141 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cbc:MarkCareIndicator, which EN 16931 does not use. |
+| UBL-CR-142 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cbc:MarkAttentionIndicator, which EN 16931 does not use. |
+| UBL-CR-143 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cbc:WebsiteURI, which EN 16931 does not use. |
+| UBL-CR-144 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cbc:LogoReferenceID, which EN 16931 does not use. |
+| UBL-CR-145 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cbc:IndustryClassificationCode, which EN 16931 does not use. |
+| UBL-CR-146 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Language, which EN 16931 does not use. |
+| UBL-CR-147 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-148 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressTypeCode, which EN 16931 does not use. |
+| UBL-CR-149 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressFormatCode, which EN 16931 does not use. |
+| UBL-CR-150 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Postbox, which EN 16931 does not use. |
+| UBL-CR-151 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Floor, which EN 16931 does not use. |
+| UBL-CR-152 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Room, which EN 16931 does not use. |
+| UBL-CR-153 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BlockName, which EN 16931 does not use. |
+| UBL-CR-154 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingName, which EN 16931 does not use. |
+| UBL-CR-155 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber, which EN 16931 does not use. |
+| UBL-CR-156 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:InhouseMail, which EN 16931 does not use. |
+| UBL-CR-157 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Department, which EN 16931 does not use. |
+| UBL-CR-158 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:MarkAttention, which EN 16931 does not use. |
+| UBL-CR-159 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:MarkCare, which EN 16931 does not use. |
+| UBL-CR-160 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, which EN 16931 does not use. |
+| UBL-CR-161 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName, which EN 16931 does not use. |
+| UBL-CR-162 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentityCode, which EN 16931 does not use. |
+| UBL-CR-163 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:Region, which EN 16931 does not use. |
+| UBL-CR-164 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:District, which EN 16931 does not use. |
+| UBL-CR-165 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:TimezoneOffset, which EN 16931 does not use. |
+| UBL-CR-166 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-167 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:LocationCoordinate, which EN 16931 does not use. |
+| UBL-CR-168 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PhysicalLocation, which EN 16931 does not use. |
+| UBL-CR-169 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName, which EN 16931 does not use. |
+| UBL-CR-170 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:TaxLevelCode, which EN 16931 does not use. |
+| UBL-CR-171 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReasonCode, which EN 16931 does not use. |
+| UBL-CR-172 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReason, which EN 16931 does not use. |
+| UBL-CR-173 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-174 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-175 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-176 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-177 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-178 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationDate, which EN 16931 does not use. |
+| UBL-CR-179 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationExpirationDate, which EN 16931 does not use. |
+| UBL-CR-180 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalFormCode, which EN 16931 does not use. |
+| UBL-CR-181 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator, which EN 16931 does not use. |
+| UBL-CR-182 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode, which EN 16931 does not use. |
+| UBL-CR-183 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CorporateStockAmount, which EN 16931 does not use. |
+| UBL-CR-184 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator, which EN 16931 does not use. |
+| UBL-CR-185 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-186 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:CorporateRegistrationScheme, which EN 16931 does not use. |
+| UBL-CR-187 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:HeadOfficeParty, which EN 16931 does not use. |
+| UBL-CR-188 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty, which EN 16931 does not use. |
+| UBL-CR-189 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-190 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telefax, which EN 16931 does not use. |
+| UBL-CR-191 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Note, which EN 16931 does not use. |
+| UBL-CR-192 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Contact/cac:OtherCommunication, which EN 16931 does not use. |
+| UBL-CR-193 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:Person, which EN 16931 does not use. |
+| UBL-CR-194 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:AgentParty, which EN 16931 does not use. |
+| UBL-CR-195 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:ServiceProviderParty, which EN 16931 does not use. |
+| UBL-CR-196 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:PowerOfAttorney, which EN 16931 does not use. |
+| UBL-CR-197 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:Party/cac:FinancialAccount, which EN 16931 does not use. |
+| UBL-CR-198 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:DespatchContact, which EN 16931 does not use. |
+| UBL-CR-199 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:AccountingContact, which EN 16931 does not use. |
+| UBL-CR-200 | — | warning | The invoice carries cac:AccountingSupplierParty/cac:SellerContact, which EN 16931 does not use. |
+| UBL-CR-201 | — | warning | The invoice carries cac:AccountingCustomerParty/cbc:CustomerAssignedAccountID, which EN 16931 does not use. |
+| UBL-CR-202 | — | warning | The invoice carries cac:AccountingCustomerParty/cbc:SupplierAssignedAccountID, which EN 16931 does not use. |
+| UBL-CR-203 | — | warning | The invoice carries cac:AccountingCustomerParty/cbc:AdditionalAccountID, which EN 16931 does not use. |
+| UBL-CR-204 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cbc:MarkCareIndicator, which EN 16931 does not use. |
+| UBL-CR-205 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cbc:MarkAttentionIndicator, which EN 16931 does not use. |
+| UBL-CR-206 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cbc:WebsiteURI, which EN 16931 does not use. |
+| UBL-CR-207 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cbc:LogoReferenceID, which EN 16931 does not use. |
+| UBL-CR-208 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cbc:IndustryClassificationCode, which EN 16931 does not use. |
+| UBL-CR-209 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Language, which EN 16931 does not use. |
+| UBL-CR-210 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-211 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressTypeCode, which EN 16931 does not use. |
+| UBL-CR-212 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressFormatCode, which EN 16931 does not use. |
+| UBL-CR-213 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Postbox, which EN 16931 does not use. |
+| UBL-CR-214 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Floor, which EN 16931 does not use. |
+| UBL-CR-215 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Room, which EN 16931 does not use. |
+| UBL-CR-216 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BlockName, which EN 16931 does not use. |
+| UBL-CR-217 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingName, which EN 16931 does not use. |
+| UBL-CR-218 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber, which EN 16931 does not use. |
+| UBL-CR-219 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:InhouseMail, which EN 16931 does not use. |
+| UBL-CR-220 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Department, which EN 16931 does not use. |
+| UBL-CR-221 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:MarkAttention, which EN 16931 does not use. |
+| UBL-CR-222 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:MarkCare, which EN 16931 does not use. |
+| UBL-CR-223 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, which EN 16931 does not use. |
+| UBL-CR-224 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName, which EN 16931 does not use. |
+| UBL-CR-225 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentityCode, which EN 16931 does not use. |
+| UBL-CR-226 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:Region, which EN 16931 does not use. |
+| UBL-CR-227 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:District, which EN 16931 does not use. |
+| UBL-CR-228 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:TimezoneOffset, which EN 16931 does not use. |
+| UBL-CR-229 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-230 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:LocationCoordinate, which EN 16931 does not use. |
+| UBL-CR-231 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PhysicalLocation, which EN 16931 does not use. |
+| UBL-CR-232 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName, which EN 16931 does not use. |
+| UBL-CR-233 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:TaxLevelCode, which EN 16931 does not use. |
+| UBL-CR-234 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReasonCode, which EN 16931 does not use. |
+| UBL-CR-235 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:ExemptionReason, which EN 16931 does not use. |
+| UBL-CR-236 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-237 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-238 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-239 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-240 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-241 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationDate, which EN 16931 does not use. |
+| UBL-CR-242 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationExpirationDate, which EN 16931 does not use. |
+| UBL-CR-243 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalFormCode, which EN 16931 does not use. |
+| UBL-CR-244 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm, which EN 16931 does not use. |
+| UBL-CR-245 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator, which EN 16931 does not use. |
+| UBL-CR-246 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode, which EN 16931 does not use. |
+| UBL-CR-247 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CorporateStockAmount, which EN 16931 does not use. |
+| UBL-CR-248 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator, which EN 16931 does not use. |
+| UBL-CR-249 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-250 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:CorporateRegistrationScheme, which EN 16931 does not use. |
+| UBL-CR-251 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:HeadOfficeParty, which EN 16931 does not use. |
+| UBL-CR-252 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty, which EN 16931 does not use. |
+| UBL-CR-253 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-254 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telefax, which EN 16931 does not use. |
+| UBL-CR-255 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Note, which EN 16931 does not use. |
+| UBL-CR-256 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Contact/cac:OtherCommunication, which EN 16931 does not use. |
+| UBL-CR-257 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:Person, which EN 16931 does not use. |
+| UBL-CR-258 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:AgentParty, which EN 16931 does not use. |
+| UBL-CR-259 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:ServiceProviderParty, which EN 16931 does not use. |
+| UBL-CR-260 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:PowerOfAttorney, which EN 16931 does not use. |
+| UBL-CR-261 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:Party/cac:FinancialAccount, which EN 16931 does not use. |
+| UBL-CR-262 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:DeliveryContact, which EN 16931 does not use. |
+| UBL-CR-263 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:AccountingContact, which EN 16931 does not use. |
+| UBL-CR-264 | — | warning | The invoice carries cac:AccountingCustomerParty/cac:BuyerContact, which EN 16931 does not use. |
+| UBL-CR-265 | — | warning | The invoice carries cac:PayeeParty/cbc:MarkCareIndicator, which EN 16931 does not use. |
+| UBL-CR-266 | — | warning | The invoice carries cac:PayeeParty/cbc:MarkAttentionIndicator, which EN 16931 does not use. |
+| UBL-CR-267 | — | warning | The invoice carries cac:PayeeParty/cbc:WebsiteURI, which EN 16931 does not use. |
+| UBL-CR-268 | — | warning | The invoice carries cac:PayeeParty/cbc:LogoReferenceID, which EN 16931 does not use. |
+| UBL-CR-269 | — | warning | The invoice carries cac:PayeeParty/cbc:EndpointID, which EN 16931 does not use. |
+| UBL-CR-270 | — | warning | The invoice carries cac:PayeeParty/cbc:IndustryClassificationCode, which EN 16931 does not use. |
+| UBL-CR-271 | — | warning | The invoice carries cac:PayeeParty/cac:Language, which EN 16931 does not use. |
+| UBL-CR-272 | — | warning | The invoice carries cac:PayeeParty/cac:PostalAddress, which EN 16931 does not use. |
+| UBL-CR-273 | — | warning | The invoice carries cac:PayeeParty/cac:PhysicalLocation, which EN 16931 does not use. |
+| UBL-CR-274 | — | warning | The invoice carries cac:PayeeParty/cac:PartyTaxScheme, which EN 16931 does not use. |
+| UBL-CR-275 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationName, which EN 16931 does not use. |
+| UBL-CR-276 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationDate, which EN 16931 does not use. |
+| UBL-CR-277 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:RegistrationExpirationDate, which EN 16931 does not use. |
+| UBL-CR-278 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLegalFormCode, which EN 16931 does not use. |
+| UBL-CR-279 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLegalForm, which EN 16931 does not use. |
+| UBL-CR-280 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:SoleProprietorshipIndicator, which EN 16931 does not use. |
+| UBL-CR-281 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyLiquidationStatusCode, which EN 16931 does not use. |
+| UBL-CR-282 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:CorporateStockAmount, which EN 16931 does not use. |
+| UBL-CR-283 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cbc:FullyPaidSharesIndicator, which EN 16931 does not use. |
+| UBL-CR-284 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-285 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cac:CorporateRegistrationScheme, which EN 16931 does not use. |
+| UBL-CR-286 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cac:HeadOfficeParty, which EN 16931 does not use. |
+| UBL-CR-287 | — | warning | The invoice carries cac:PayeeParty/cac:PartyLegalEntity/cac:ShareholderParty, which EN 16931 does not use. |
+| UBL-CR-288 | — | warning | The invoice carries cac:PayeeParty/cac:Contact, which EN 16931 does not use. |
+| UBL-CR-289 | — | warning | The invoice carries cac:PayeeParty/cac:Person, which EN 16931 does not use. |
+| UBL-CR-290 | — | warning | The invoice carries cac:PayeeParty/cac:AgentParty, which EN 16931 does not use. |
+| UBL-CR-291 | — | warning | The invoice carries cac:PayeeParty/cac:ServiceProviderParty, which EN 16931 does not use. |
+| UBL-CR-292 | — | warning | The invoice carries cac:PayeeParty/cac:PowerOfAttorney, which EN 16931 does not use. |
+| UBL-CR-293 | — | warning | The invoice carries cac:PayeeParty/cac:FinancialAccount, which EN 16931 does not use. |
+| UBL-CR-294 | — | warning | The invoice carries cac:BuyerCustomerParty, which EN 16931 does not use. |
+| UBL-CR-295 | — | warning | The invoice carries cac:SellerSupplierParty, which EN 16931 does not use. |
+| UBL-CR-296 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:MarkCareIndicator, which EN 16931 does not use. |
+| UBL-CR-297 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:MarkAttentionIndicator, which EN 16931 does not use. |
+| UBL-CR-298 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:WebsiteURI, which EN 16931 does not use. |
+| UBL-CR-299 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:LogoReferenceID, which EN 16931 does not use. |
+| UBL-CR-300 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:EndpointID, which EN 16931 does not use. |
+| UBL-CR-301 | — | warning | The invoice carries cac:TaxRepresentativeParty/cbc:IndustryClassificationCode, which EN 16931 does not use. |
+| UBL-CR-302 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyIdentification, which EN 16931 does not use. |
+| UBL-CR-303 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:Language, which EN 16931 does not use. |
+| UBL-CR-304 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-305 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AddressTypeCode, which EN 16931 does not use. |
+| UBL-CR-306 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AddressFormatCode, which EN 16931 does not use. |
+| UBL-CR-307 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Postbox, which EN 16931 does not use. |
+| UBL-CR-308 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Floor, which EN 16931 does not use. |
+| UBL-CR-309 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Room, which EN 16931 does not use. |
+| UBL-CR-310 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BlockName, which EN 16931 does not use. |
+| UBL-CR-311 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BuildingName, which EN 16931 does not use. |
+| UBL-CR-312 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:BuildingNumber, which EN 16931 does not use. |
+| UBL-CR-313 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:InhouseMail, which EN 16931 does not use. |
+| UBL-CR-314 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Department, which EN 16931 does not use. |
+| UBL-CR-315 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:MarkAttention, which EN 16931 does not use. |
+| UBL-CR-316 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:MarkCare, which EN 16931 does not use. |
+| UBL-CR-317 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PlotIdentification, which EN 16931 does not use. |
+| UBL-CR-318 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CitySubdivisionName, which EN 16931 does not use. |
+| UBL-CR-319 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentityCode, which EN 16931 does not use. |
+| UBL-CR-320 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:Region, which EN 16931 does not use. |
+| UBL-CR-321 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:District, which EN 16931 does not use. |
+| UBL-CR-322 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cbc:TimezoneOffset, which EN 16931 does not use. |
+| UBL-CR-323 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-324 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PostalAddress/cac:LocationCoordinate, which EN 16931 does not use. |
+| UBL-CR-325 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PhysicalLocation, which EN 16931 does not use. |
+| UBL-CR-326 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:RegistrationName, which EN 16931 does not use. |
+| UBL-CR-327 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:TaxLevelCode, which EN 16931 does not use. |
+| UBL-CR-328 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:ExemptionReasonCode, which EN 16931 does not use. |
+| UBL-CR-329 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:ExemptionReason, which EN 16931 does not use. |
+| UBL-CR-330 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:RegistrationAddress, which EN 16931 does not use. |
+| UBL-CR-331 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-332 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-333 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-334 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyTaxScheme/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-335 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PartyLegalEntity, which EN 16931 does not use. |
+| UBL-CR-336 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:Contact, which EN 16931 does not use. |
+| UBL-CR-337 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:Person, which EN 16931 does not use. |
+| UBL-CR-338 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:AgentParty, which EN 16931 does not use. |
+| UBL-CR-339 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:ServiceProviderParty, which EN 16931 does not use. |
+| UBL-CR-340 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:PowerOfAttorney, which EN 16931 does not use. |
+| UBL-CR-341 | — | warning | The invoice carries cac:TaxRepresentativeParty/cac:FinancialAccount, which EN 16931 does not use. |
+| UBL-CR-342 | — | warning | The invoice carries cac:Delivery/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-343 | — | warning | The invoice carries cac:Delivery/cbc:Quantity, which EN 16931 does not use. |
+| UBL-CR-344 | — | warning | The invoice carries cac:Delivery/cbc:MinimumQuantity, which EN 16931 does not use. |
+| UBL-CR-345 | — | warning | The invoice carries cac:Delivery/cbc:MaximumQuantity, which EN 16931 does not use. |
+| UBL-CR-346 | — | warning | The invoice carries cac:Delivery/cbc:ActualDeliveryTime, which EN 16931 does not use. |
+| UBL-CR-347 | — | warning | The invoice carries cac:Delivery/cbc:LatestDeliveryDate, which EN 16931 does not use. |
+| UBL-CR-348 | — | warning | The invoice carries cac:Delivery/cbc:LatestDeliveryTime, which EN 16931 does not use. |
+| UBL-CR-349 | — | warning | The invoice carries cac:Delivery/cbc:ReleaseID, which EN 16931 does not use. |
+| UBL-CR-350 | — | warning | The invoice carries cac:Delivery/cbc:TrackingID, which EN 16931 does not use. |
+| UBL-CR-351 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:Description, which EN 16931 does not use. |
+| UBL-CR-352 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:Conditions, which EN 16931 does not use. |
+| UBL-CR-353 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:CountrySubentity, which EN 16931 does not use. |
+| UBL-CR-354 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:CountrySubentityCode, which EN 16931 does not use. |
+| UBL-CR-355 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:LocationTypeCode, which EN 16931 does not use. |
+| UBL-CR-356 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:InformationURI, which EN 16931 does not use. |
+| UBL-CR-357 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-358 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-359 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-360 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AddressTypeCode, which EN 16931 does not use. |
+| UBL-CR-361 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AddressFormatCode, which EN 16931 does not use. |
+| UBL-CR-362 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Postbox, which EN 16931 does not use. |
+| UBL-CR-363 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Floor, which EN 16931 does not use. |
+| UBL-CR-364 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Room, which EN 16931 does not use. |
+| UBL-CR-365 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BlockName, which EN 16931 does not use. |
+| UBL-CR-366 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BuildingName, which EN 16931 does not use. |
+| UBL-CR-367 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:BuildingNumber, which EN 16931 does not use. |
+| UBL-CR-368 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:InhouseMail, which EN 16931 does not use. |
+| UBL-CR-369 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Department, which EN 16931 does not use. |
+| UBL-CR-370 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:MarkAttention, which EN 16931 does not use. |
+| UBL-CR-371 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:MarkCare, which EN 16931 does not use. |
+| UBL-CR-372 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PlotIdentification, which EN 16931 does not use. |
+| UBL-CR-373 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CitySubdivisionName, which EN 16931 does not use. |
+| UBL-CR-374 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentityCode, which EN 16931 does not use. |
+| UBL-CR-375 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:Region, which EN 16931 does not use. |
+| UBL-CR-376 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:District, which EN 16931 does not use. |
+| UBL-CR-377 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:TimezoneOffset, which EN 16931 does not use. |
+| UBL-CR-378 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-379 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:Address/cac:LocationCoordinate, which EN 16931 does not use. |
+| UBL-CR-380 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:SubsidiaryLocation, which EN 16931 does not use. |
+| UBL-CR-381 | — | warning | The invoice carries cac:Delivery/cac:DeliveryLocation/cac:LocationCoordinate, which EN 16931 does not use. |
+| UBL-CR-382 | — | warning | The invoice carries cac:Delivery/cac:AlternativeDeliveryLocation, which EN 16931 does not use. |
+| UBL-CR-383 | — | warning | The invoice carries cac:Delivery/cac:RequestedDeliveryPeriod, which EN 16931 does not use. |
+| UBL-CR-384 | — | warning | The invoice carries cac:Delivery/cac:EstimatedDeliveryPeriod, which EN 16931 does not use. |
+| UBL-CR-385 | — | warning | The invoice carries cac:Delivery/cac:CarrierParty, which EN 16931 does not use. |
+| UBL-CR-386 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:MarkCareIndicator, which EN 16931 does not use. |
+| UBL-CR-387 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:MarkAttentionIndicator, which EN 16931 does not use. |
+| UBL-CR-388 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:WebsiteURI, which EN 16931 does not use. |
+| UBL-CR-389 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:LogoReferenceID, which EN 16931 does not use. |
+| UBL-CR-390 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:EndpointID, which EN 16931 does not use. |
+| UBL-CR-391 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cbc:IndustryClassificationCode, which EN 16931 does not use. |
+| UBL-CR-392 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PartyIdentification, which EN 16931 does not use. |
+| UBL-CR-393 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:Language, which EN 16931 does not use. |
+| UBL-CR-394 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PostalAddress, which EN 16931 does not use. |
+| UBL-CR-395 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PhysicalLocation, which EN 16931 does not use. |
+| UBL-CR-396 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PartyTaxScheme, which EN 16931 does not use. |
+| UBL-CR-397 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PartyLegalEntity, which EN 16931 does not use. |
+| UBL-CR-398 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:Contact, which EN 16931 does not use. |
+| UBL-CR-399 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:Person, which EN 16931 does not use. |
+| UBL-CR-400 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:AgentParty, which EN 16931 does not use. |
+| UBL-CR-401 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:ServiceProviderParty, which EN 16931 does not use. |
+| UBL-CR-402 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:PowerOfAttorney, which EN 16931 does not use. |
+| UBL-CR-403 | — | warning | The invoice carries cac:Delivery/cac:DeliveryParty/cac:FinancialAccount, which EN 16931 does not use. |
+| UBL-CR-404 | — | warning | The invoice carries cac:Delivery/cac:NotifyParty, which EN 16931 does not use. |
+| UBL-CR-405 | — | warning | The invoice carries cac:Delivery/cac:Despatch, which EN 16931 does not use. |
+| UBL-CR-406 | — | warning | The invoice carries cac:Delivery/cac:DeliveryTerms, which EN 16931 does not use. |
+| UBL-CR-407 | — | warning | The invoice carries cac:Delivery/cac:MinimumDeliveryUnit, which EN 16931 does not use. |
+| UBL-CR-408 | — | warning | The invoice carries cac:Delivery/cac:MaximumDeliveryUnit, which EN 16931 does not use. |
+| UBL-CR-409 | — | warning | The invoice carries cac:Delivery/cac:Shipment, which EN 16931 does not use. |
+| UBL-CR-410 | — | warning | The invoice carries cac:DeliveryTerms, which EN 16931 does not use. |
+| UBL-CR-411 | — | warning | The invoice carries cac:PaymentMeans/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-412 | BT-9 | warning | The UBL Invoice states a due date in its payment means; it states the payment due date (BT-9) in cbc:DueDate. |
+| UBL-CR-413 | — | warning | The invoice carries cac:PaymentMeans/cbc:PaymentChannelCode, which EN 16931 does not use. |
+| UBL-CR-414 | — | warning | The invoice carries cac:PaymentMeans/cbc:InstructionID, which EN 16931 does not use. |
+| UBL-CR-415 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:CardTypeCode, which EN 16931 does not use. |
+| UBL-CR-416 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:ValidityStartDate, which EN 16931 does not use. |
+| UBL-CR-417 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:ExpiryDate, which EN 16931 does not use. |
+| UBL-CR-418 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:IssuerID, which EN 16931 does not use. |
+| UBL-CR-419 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:IssueNumberID, which EN 16931 does not use. |
+| UBL-CR-420 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:CV2ID, which EN 16931 does not use. |
+| UBL-CR-421 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:CardChipCode, which EN 16931 does not use. |
+| UBL-CR-422 | — | warning | The invoice carries cac:PaymentMeans/cac:CardAccount/cbc:ChipApplicationID, which EN 16931 does not use. |
+| UBL-CR-424 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AliasName, which EN 16931 does not use. |
+| UBL-CR-425 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AccountTypeCode, which EN 16931 does not use. |
+| UBL-CR-426 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:AccountFormatCode, which EN 16931 does not use. |
+| UBL-CR-427 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-428 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:PaymentNote, which EN 16931 does not use. |
+| UBL-CR-429 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-430 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:FinancialInstitution/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-431 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:FinancialInstitution/cac:Address, which EN 16931 does not use. |
+| UBL-CR-432 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cac:Address, which EN 16931 does not use. |
+| UBL-CR-433 | — | warning | The invoice carries cac:PaymentMeans/cac:PayeeFinancialAccount/cac:Country, which EN 16931 does not use. |
+| UBL-CR-434 | — | warning | The invoice carries cac:PaymentMeans/cac:CreditAccount, which EN 16931 does not use. |
+| UBL-CR-435 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cbc:MandateTypeCode, which EN 16931 does not use. |
+| UBL-CR-436 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cbc:MaximumPaymentInstructionsNumeric, which EN 16931 does not use. |
+| UBL-CR-437 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cbc:MaximumPaidAmount, which EN 16931 does not use. |
+| UBL-CR-438 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cbc:SignatureID, which EN 16931 does not use. |
+| UBL-CR-439 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerParty, which EN 16931 does not use. |
+| UBL-CR-440 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-441 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AliasName, which EN 16931 does not use. |
+| UBL-CR-442 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AccountTypeCode, which EN 16931 does not use. |
+| UBL-CR-443 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:AccountFormatCode, which EN 16931 does not use. |
+| UBL-CR-444 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-445 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:PaymentNote, which EN 16931 does not use. |
+| UBL-CR-446 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cac:FinancialInstitutionBranch, which EN 16931 does not use. |
+| UBL-CR-447 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cac:Country, which EN 16931 does not use. |
+| UBL-CR-448 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-449 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:PaymentReversalPeriod, which EN 16931 does not use. |
+| UBL-CR-450 | — | warning | The invoice carries cac:PaymentMeans/cac:PaymentMandate/cac:Clause, which EN 16931 does not use. |
+| UBL-CR-451 | — | warning | The invoice carries cac:PaymentMeans/cac:TradeFinancing, which EN 16931 does not use. |
+| UBL-CR-452 | — | warning | The invoice carries cac:PaymentTerms/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-453 | — | warning | The invoice carries cac:PaymentTerms/cbc:PaymentMeansID, which EN 16931 does not use. |
+| UBL-CR-454 | — | warning | The invoice carries cac:PaymentTerms/cbc:PrepaidPaymentReferenceID, which EN 16931 does not use. |
+| UBL-CR-455 | — | warning | The invoice carries cac:PaymentTerms/cbc:ReferenceEventCode, which EN 16931 does not use. |
+| UBL-CR-456 | — | warning | The invoice carries cac:PaymentTerms/cbc:SettlementDiscountPercent, which EN 16931 does not use. |
+| UBL-CR-457 | — | warning | The invoice carries cac:PaymentTerms/cbc:PenaltySurchargePercent, which EN 16931 does not use. |
+| UBL-CR-458 | — | warning | The invoice carries cac:PaymentTerms/cbc:PaymentPercent, which EN 16931 does not use. |
+| UBL-CR-459 | — | warning | The invoice carries cac:PaymentTerms/cbc:Amount, which EN 16931 does not use. |
+| UBL-CR-460 | — | warning | The invoice carries cac:PaymentTerms/cbc:SettlementDiscountAmount, which EN 16931 does not use. |
+| UBL-CR-461 | — | warning | The invoice carries cac:PaymentTerms/cbc:PenaltyAmount, which EN 16931 does not use. |
+| UBL-CR-462 | — | warning | The invoice carries cac:PaymentTerms/cbc:PaymentTermsDetailsURI, which EN 16931 does not use. |
+| UBL-CR-463 | — | warning | The invoice carries cac:PaymentTerms/cbc:PaymentDueDate, which EN 16931 does not use. |
+| UBL-CR-464 | — | warning | The invoice carries cac:PaymentTerms/cbc:InstallmentDueDate, which EN 16931 does not use. |
+| UBL-CR-465 | — | warning | The invoice carries cac:PaymentTerms/cbc:InvoicingPartyReference, which EN 16931 does not use. |
+| UBL-CR-466 | — | warning | The invoice carries cac:PaymentTerms/cac:SettlementPeriod, which EN 16931 does not use. |
+| UBL-CR-467 | — | warning | The invoice carries cac:PaymentTerms/cac:PenaltyPeriod, which EN 16931 does not use. |
+| UBL-CR-468 | — | warning | The invoice carries cac:PaymentTerms/cac:ExchangeRate, which EN 16931 does not use. |
+| UBL-CR-469 | — | warning | The invoice carries cac:PaymentTerms/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-470 | — | warning, under `xrechnung-extension` in `ubl-invoice` information | The invoice carries cac:PrepaidPayment, which EN 16931 does not use. |
+| UBL-CR-471 | — | warning | The invoice carries cac:AllowanceCharge/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-472 | — | warning | The invoice carries cac:AllowanceCharge/cbc:PrepaidIndicator, which EN 16931 does not use. |
+| UBL-CR-473 | — | warning | The invoice carries cac:AllowanceCharge/cbc:SequenceNumeric, which EN 16931 does not use. |
+| UBL-CR-474 | — | warning | The invoice carries cac:AllowanceCharge/cbc:AccountingCostCode, which EN 16931 does not use. |
+| UBL-CR-475 | — | warning | The invoice carries cac:AllowanceCharge/cbc:AccountingCost, which EN 16931 does not use. |
+| UBL-CR-476 | — | warning | The invoice carries cac:AllowanceCharge/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-477 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-478 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:BaseUnitMeasure, which EN 16931 does not use. |
+| UBL-CR-479 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-480 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:TaxExemptionReasonCode, which EN 16931 does not use. |
+| UBL-CR-481 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:TaxExemptionReason, which EN 16931 does not use. |
+| UBL-CR-482 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:TierRange, which EN 16931 does not use. |
+| UBL-CR-483 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cbc:TierRatePercent, which EN 16931 does not use. |
+| UBL-CR-484 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-485 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-486 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-487 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-488 | — | warning | The invoice carries cac:AllowanceCharge/cac:TaxTotal, which EN 16931 does not use. |
+| UBL-CR-489 | — | warning | The invoice carries cac:AllowanceCharge/cac:PaymentMeans, which EN 16931 does not use. |
+| UBL-CR-490 | — | warning | The invoice carries cac:TaxExchangeRate, which EN 16931 does not use. |
+| UBL-CR-491 | — | warning | The invoice carries cac:PricingExchangeRate, which EN 16931 does not use. |
+| UBL-CR-492 | — | warning | The invoice carries cac:PaymentExchangeRate, which EN 16931 does not use. |
+| UBL-CR-493 | — | warning | The invoice carries cac:PaymentAlternativeExchangeRate, which EN 16931 does not use. |
+| UBL-CR-494 | — | warning | The invoice carries cac:TaxTotal/cbc:RoundingAmount, which EN 16931 does not use. |
+| UBL-CR-495 | — | warning | The invoice carries cac:TaxTotal/cbc:TaxEvidenceIndicator, which EN 16931 does not use. |
+| UBL-CR-496 | — | warning | The invoice carries cac:TaxTotal/cbc:TaxIncludedIndicator, which EN 16931 does not use. |
+| UBL-CR-497 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:CalculationSequenceNumeric, which EN 16931 does not use. |
+| UBL-CR-498 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:TransactionCurrencyTaxAmount, which EN 16931 does not use. |
+| UBL-CR-499 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:Percent, which EN 16931 does not use. |
+| UBL-CR-500 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:BaseUnitMeasure, which EN 16931 does not use. |
+| UBL-CR-501 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-502 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:TierRange, which EN 16931 does not use. |
+| UBL-CR-503 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cbc:TierRatePercent, which EN 16931 does not use. |
+| UBL-CR-504 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-505 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:BaseUnitMeasure, which EN 16931 does not use. |
+| UBL-CR-506 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-507 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRange, which EN 16931 does not use. |
+| UBL-CR-508 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRatePercent, which EN 16931 does not use. |
+| UBL-CR-509 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-510 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-511 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-512 | — | warning | The invoice carries cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-513 | — | warning | The invoice carries cac:WithholdingTaxTotal, which EN 16931 does not use. |
+| UBL-CR-514 | — | warning | The invoice carries cac:LegalMonetaryTotal/cbc:PayableAlternativeAmount, which EN 16931 does not use. |
+| UBL-CR-515 | — | warning | An invoice line carries cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-516 | — | warning | An invoice line carries cbc:TaxPointDate, which EN 16931 does not use. |
+| UBL-CR-517 | — | warning | An invoice line carries cbc:AccountingCostCode, which EN 16931 does not use. |
+| UBL-CR-518 | — | warning | An invoice line carries cbc:PaymentPurposeCode, which EN 16931 does not use. |
+| UBL-CR-519 | — | warning | An invoice line carries cbc:FreeOfChargeIndicator, which EN 16931 does not use. |
+| UBL-CR-520 | — | warning | An invoice line carries cac:InvoicePeriod/cbc:StartTime, which EN 16931 does not use. |
+| UBL-CR-521 | — | warning | An invoice line carries cac:InvoicePeriod/cbc:EndTime, which EN 16931 does not use. |
+| UBL-CR-522 | — | warning | An invoice line carries cac:InvoicePeriod/cbc:DurationMeasure, which EN 16931 does not use. |
+| UBL-CR-523 | — | warning | An invoice line carries cac:InvoicePeriod/cbc:DescriptionCode, which EN 16931 does not use. |
+| UBL-CR-524 | — | warning | An invoice line carries cac:InvoicePeriod/cbc:Description, which EN 16931 does not use. |
+| UBL-CR-525 | — | warning | An invoice line carries cac:OrderLineReference/cbc:SalesOrderLineID, which EN 16931 does not use. |
+| UBL-CR-526 | — | warning | An invoice line carries cac:OrderLineReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-527 | — | warning | An invoice line carries cac:OrderLineReference/cbc:LineStatusCode, which EN 16931 does not use. |
+| UBL-CR-528 | — | warning | An invoice line carries cac:OrderLineReference/cac:OrderReference, which EN 16931 does not use. |
+| UBL-CR-529 | — | warning | An invoice line carries cac:DespatchLineReference, which EN 16931 does not use. |
+| UBL-CR-530 | — | warning | An invoice line carries cac:ReceiptLineReference, which EN 16931 does not use. |
+| UBL-CR-531 | — | warning | An invoice line carries cac:BillingReference, which EN 16931 does not use. |
+| UBL-CR-532 | — | warning | An invoice line carries cac:DocumentReference/cbc:CopyIndicator, which EN 16931 does not use. |
+| UBL-CR-533 | — | warning | An invoice line carries cac:DocumentReference/cbc:UUID, which EN 16931 does not use. |
+| UBL-CR-534 | — | warning | An invoice line carries cac:DocumentReference/cbc:IssueDate, which EN 16931 does not use. |
+| UBL-CR-535 | — | warning | An invoice line carries cac:DocumentReference/cbc:IssueTime, which EN 16931 does not use. |
+| UBL-CR-537 | — | warning | An invoice line carries cac:DocumentReference/cbc:DocumentType, which EN 16931 does not use. |
+| UBL-CR-538 | — | warning | An invoice line carries cac:DocumentReference/cbc:XPath, which EN 16931 does not use. |
+| UBL-CR-539 | — | warning | An invoice line carries cac:DocumentReference/cbc:LanguageID, which EN 16931 does not use. |
+| UBL-CR-540 | — | warning | An invoice line carries cac:DocumentReference/cbc:LocaleCode, which EN 16931 does not use. |
+| UBL-CR-541 | — | warning | An invoice line carries cac:DocumentReference/cbc:VersionID, which EN 16931 does not use. |
+| UBL-CR-542 | — | warning | An invoice line carries cac:DocumentReference/cbc:DocumentStatusCode, which EN 16931 does not use. |
+| UBL-CR-543 | — | warning | An invoice line carries cac:DocumentReference/cbc:DocumentDescription, which EN 16931 does not use. |
+| UBL-CR-544 | — | warning | An invoice line carries cac:DocumentReference/cac:Attachment, which EN 16931 does not use. |
+| UBL-CR-545 | — | warning | An invoice line carries cac:DocumentReference/cac:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-546 | — | warning | An invoice line carries cac:DocumentReference/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-547 | — | warning | An invoice line carries cac:DocumentReference/cac:ResultOfVerification, which EN 16931 does not use. |
+| UBL-CR-548 | — | warning | An invoice line carries cac:PricingReference, which EN 16931 does not use. |
+| UBL-CR-549 | — | warning | An invoice line carries cac:OriginatorParty, which EN 16931 does not use. |
+| UBL-CR-550 | — | warning | An invoice line carries cac:Delivery, which EN 16931 does not use. |
+| UBL-CR-551 | — | warning | An invoice line carries cac:PaymentTerms, which EN 16931 does not use. |
+| UBL-CR-552 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-553 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:PrepaidIndicator, which EN 16931 does not use. |
+| UBL-CR-554 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:SequenceNumeric, which EN 16931 does not use. |
+| UBL-CR-555 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:AccountingCostCode, which EN 16931 does not use. |
+| UBL-CR-556 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:AccountingCost, which EN 16931 does not use. |
+| UBL-CR-557 | — | warning | An invoice line carries cac:AllowanceCharge/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-558 | — | warning | An invoice line carries cac:AllowanceCharge/cac:TaxCategory, which EN 16931 does not use. |
+| UBL-CR-559 | — | warning | An invoice line carries cac:AllowanceCharge/cac:TaxTotal, which EN 16931 does not use. |
+| UBL-CR-560 | — | warning | An invoice line carries cac:AllowanceCharge/cac:PaymentMeans, which EN 16931 does not use. |
+| UBL-CR-561 | — | warning | An invoice line carries cac:TaxTotal, which EN 16931 does not use. |
+| UBL-CR-562 | — | warning | An invoice line carries cac:WithholdingTaxTotal, which EN 16931 does not use. |
+| UBL-CR-563 | — | warning | An invoice line carries cac:Item/cbc:PackQuantity, which EN 16931 does not use. |
+| UBL-CR-564 | — | warning | An invoice line carries cac:Item/cbc:PackSizeNumeric, which EN 16931 does not use. |
+| UBL-CR-565 | — | warning | An invoice line carries cac:Item/cbc:CatalogueIndicator, which EN 16931 does not use. |
+| UBL-CR-566 | — | warning | An invoice line carries cac:Item/cbc:HazardousRiskIndicator, which EN 16931 does not use. |
+| UBL-CR-567 | — | warning | An invoice line carries cac:Item/cbc:AdditionalInformation, which EN 16931 does not use. |
+| UBL-CR-568 | — | warning | An invoice line carries cac:Item/cbc:Keyword, which EN 16931 does not use. |
+| UBL-CR-569 | — | warning | An invoice line carries cac:Item/cbc:BrandName, which EN 16931 does not use. |
+| UBL-CR-570 | — | warning | An invoice line carries cac:Item/cbc:ModelName, which EN 16931 does not use. |
+| UBL-CR-571 | — | warning | An invoice line carries cac:Item/cac:BuyersItemIdentification/cbc:ExtendedID, which EN 16931 does not use. |
+| UBL-CR-572 | — | warning | An invoice line carries cac:Item/cac:BuyersItemIdentification/cbc:BarcodeSymbologyID, which EN 16931 does not use. |
+| UBL-CR-573 | — | warning | An invoice line carries cac:Item/cac:BuyersItemIdentification/cac:PhysicalAttribute, which EN 16931 does not use. |
+| UBL-CR-574 | — | warning | An invoice line carries cac:Item/cac:BuyersItemIdentification/cac:MeasurementDimension, which EN 16931 does not use. |
+| UBL-CR-575 | — | warning | An invoice line carries cac:Item/cac:BuyersItemIdentification/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-576 | — | warning | An invoice line carries cac:Item/cac:SellersItemIdentification/cbc:ExtendedID, which EN 16931 does not use. |
+| UBL-CR-577 | — | warning | An invoice line carries cac:Item/cac:SellersItemIdentification/cbc:BarcodeSymbologyID, which EN 16931 does not use. |
+| UBL-CR-578 | — | warning | An invoice line carries cac:Item/cac:SellersItemIdentification/cac:PhysicalAttribute, which EN 16931 does not use. |
+| UBL-CR-579 | — | warning | An invoice line carries cac:Item/cac:SellersItemIdentification/cac:MeasurementDimension, which EN 16931 does not use. |
+| UBL-CR-580 | — | warning | An invoice line carries cac:Item/cac:SellersItemIdentification/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-581 | — | warning | An invoice line carries cac:Item/cac:ManufacturersItemIdentification, which EN 16931 does not use. |
+| UBL-CR-582 | — | warning | An invoice line carries cac:Item/cac:StandardItemIdentification/cbc:ExtendedID, which EN 16931 does not use. |
+| UBL-CR-583 | — | warning | An invoice line carries cac:Item/cac:StandardItemIdentification/cbc:BarcodeSymbologyID, which EN 16931 does not use. |
+| UBL-CR-584 | — | warning | An invoice line carries cac:Item/cac:StandardItemIdentification/cac:PhysicalAttribute, which EN 16931 does not use. |
+| UBL-CR-585 | — | warning | An invoice line carries cac:Item/cac:StandardItemIdentification/cac:MeasurementDimension, which EN 16931 does not use. |
+| UBL-CR-586 | — | warning | An invoice line carries cac:Item/cac:StandardItemIdentification/cac:IssuerParty, which EN 16931 does not use. |
+| UBL-CR-587 | — | warning | An invoice line carries cac:Item/cac:CatalogueItemIdentification, which EN 16931 does not use. |
+| UBL-CR-588 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemIdentification, which EN 16931 does not use. |
+| UBL-CR-589 | — | warning | An invoice line carries cac:Item/cac:CatalogueDocumentReference, which EN 16931 does not use. |
+| UBL-CR-590 | — | warning | An invoice line carries cac:Item/cac:ItemSpecificationDocumentReference, which EN 16931 does not use. |
+| UBL-CR-591 | — | warning | An invoice line carries cac:Item/cac:OriginCountry/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-592 | — | warning | An invoice line carries cac:Item/cac:CommodityClassification/cbc:NatureCode, which EN 16931 does not use. |
+| UBL-CR-593 | — | warning | An invoice line carries cac:Item/cac:CommodityClassification/cbc:CargoTypeCode, which EN 16931 does not use. |
+| UBL-CR-594 | — | warning | An invoice line carries cac:Item/cac:CommodityClassification/cbc:CommodityCode, which EN 16931 does not use. |
+| UBL-CR-595 | — | warning | An invoice line carries cac:Item/cac:TransactionConditions, which EN 16931 does not use. |
+| UBL-CR-596 | — | warning | An invoice line carries cac:Item/cac:HazardousItem, which EN 16931 does not use. |
+| UBL-CR-597 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-598 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:BaseUnitMeasure, which EN 16931 does not use. |
+| UBL-CR-599 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-600 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode, which EN 16931 does not use. |
+| UBL-CR-601 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReason, which EN 16931 does not use. |
+| UBL-CR-602 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:TierRange, which EN 16931 does not use. |
+| UBL-CR-603 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cbc:TierRatePercent, which EN 16931 does not use. |
+| UBL-CR-604 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:Name, which EN 16931 does not use. |
+| UBL-CR-605 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:TaxTypeCode, which EN 16931 does not use. |
+| UBL-CR-606 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:CurrencyCode, which EN 16931 does not use. |
+| UBL-CR-607 | — | warning | An invoice line carries cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cac:JurisdictionRegionAddress, which EN 16931 does not use. |
+| UBL-CR-608 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-609 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:NameCode, which EN 16931 does not use. |
+| UBL-CR-610 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:TestMethod, which EN 16931 does not use. |
+| UBL-CR-611 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:ValueQuantity, which EN 16931 does not use. |
+| UBL-CR-612 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:ValueQualifier, which EN 16931 does not use. |
+| UBL-CR-613 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:ImportanceCode, which EN 16931 does not use. |
+| UBL-CR-614 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cbc:ListValue, which EN 16931 does not use. |
+| UBL-CR-615 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cac:UsabilityPeriod, which EN 16931 does not use. |
+| UBL-CR-616 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cac:ItemPropertyGroup, which EN 16931 does not use. |
+| UBL-CR-617 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cac:RangeDimension, which EN 16931 does not use. |
+| UBL-CR-618 | — | warning | An invoice line carries cac:Item/cac:AdditionalItemProperty/cac:ItemPropertyRange, which EN 16931 does not use. |
+| UBL-CR-619 | — | warning | An invoice line carries cac:Item/cac:ManufacturerParty, which EN 16931 does not use. |
+| UBL-CR-620 | — | warning | An invoice line carries cac:Item/cac:InformationContentProviderParty, which EN 16931 does not use. |
+| UBL-CR-621 | — | warning | An invoice line carries cac:Item/cac:OriginAddress, which EN 16931 does not use. |
+| UBL-CR-622 | — | warning | An invoice line carries cac:Item/cac:ItemInstance, which EN 16931 does not use. |
+| UBL-CR-623 | — | warning | An invoice line carries cac:Item/cac:Certificate, which EN 16931 does not use. |
+| UBL-CR-624 | — | warning | An invoice line carries cac:Item/cac:Dimension, which EN 16931 does not use. |
+| UBL-CR-625 | — | warning | An invoice line carries cac:Price/cbc:PriceChangeReason, which EN 16931 does not use. |
+| UBL-CR-626 | — | warning | An invoice line carries cac:Price/cbc:PriceTypeCode, which EN 16931 does not use. |
+| UBL-CR-627 | — | warning | An invoice line carries cac:Price/cbc:PriceType, which EN 16931 does not use. |
+| UBL-CR-628 | — | warning | An invoice line carries cac:Price/cbc:OrderableUnitFactorRate, which EN 16931 does not use. |
+| UBL-CR-629 | — | warning | An invoice line carries cac:Price/cbc:ValidityPeriod, which EN 16931 does not use. |
+| UBL-CR-630 | — | warning | An invoice line carries cac:Price/cbc:PriceList, which EN 16931 does not use. |
+| UBL-CR-632 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-633 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode, which EN 16931 does not use. |
+| UBL-CR-634 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReason, which EN 16931 does not use. |
+| UBL-CR-635 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:MultiplierFactorNumeric, which EN 16931 does not use. |
+| UBL-CR-636 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:PrepaidIndicator, which EN 16931 does not use. |
+| UBL-CR-637 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:SequenceNumeric, which EN 16931 does not use. |
+| UBL-CR-638 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:AccountingCostCode, which EN 16931 does not use. |
+| UBL-CR-639 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:AccountingCost, which EN 16931 does not use. |
+| UBL-CR-640 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cbc:PerUnitAmount, which EN 16931 does not use. |
+| UBL-CR-641 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cac:TaxCategory, which EN 16931 does not use. |
+| UBL-CR-642 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cac:TaxTotal, which EN 16931 does not use. |
+| UBL-CR-643 | — | warning | An invoice line carries cac:Price/cac:AllowanceCharge/cac:PaymentMeans, which EN 16931 does not use. |
+| UBL-CR-644 | — | warning | An invoice line carries cac:Price/cac:PricingExchangeRate, which EN 16931 does not use. |
+| UBL-CR-645 | — | warning | An invoice line carries cac:DeliveryTerms, which EN 16931 does not use. |
+| UBL-CR-646 | — | warning, under `xrechnung` in `ubl-invoice` fatal, under `xrechnung-cvd` in `ubl-invoice` fatal, under `xrechnung-cvd` in `ubl-credit-note` fatal, under `xrechnung-extension` in `ubl-invoice` information | An invoice line carries cac:SubInvoiceLine, which EN 16931 does not use. |
+| UBL-CR-647 | — | warning | An invoice line carries cac:ItemPriceExtension, which EN 16931 does not use. |
+| UBL-CR-648 | — | warning | The invoice carries the attribute schemeID on cbc:CustomizationID, which EN 16931 does not use. |
+| UBL-CR-649 | — | warning | The invoice carries the attribute schemeID on cbc:ProfileID, which EN 16931 does not use. |
+| UBL-CR-650 | — | warning | The invoice carries the attribute schemeID on cbc:ID, which EN 16931 does not use. |
+| UBL-CR-651 | — | warning | The invoice carries the attribute schemeID on cbc:SalesOrderID, which EN 16931 does not use. |
+| UBL-CR-652 | — | warning | The invoice carries the attribute schemeID on cac:PartyTaxScheme/cbc:CompanyID at some level, which EN 16931 does not use. |
+| UBL-CR-653 | — | warning | The invoice carries the attribute schemeID on cac:PaymentMeans/cbc:PaymentID, which EN 16931 does not use. |
+| UBL-CR-654 | — | warning | The invoice carries the attribute schemeID on cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-655 | — | warning | The invoice carries the attribute schemeID on cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID, which EN 16931 does not use. |
+| UBL-CR-656 | — | warning | The invoice carries the attribute listID on cbc:InvoiceTypeCode, which EN 16931 does not use. |
+| UBL-CR-657 | — | warning | The invoice carries the attribute listID on cbc:DocumentCurrencyCode, which EN 16931 does not use. |
+| UBL-CR-658 | — | warning | The invoice carries the attribute listID on cbc:TaxCurrencyCode, which EN 16931 does not use. |
+| UBL-CR-659 | — | warning | The invoice carries the attribute listID on cac:AdditionalDocumentReference/cbc:DocumentTypeCode, which EN 16931 does not use. |
+| UBL-CR-660 | — | warning | The invoice carries the attribute listID on cac:Country/cbc:IdentificationCode at some level, which EN 16931 does not use. |
+| UBL-CR-661 | — | warning | The invoice carries the attribute listID on cac:PaymentMeans/cbc:PaymentMeansCode, which EN 16931 does not use. |
+| UBL-CR-662 | — | warning | The invoice carries the attribute listID on cbc:AllowanceChargeReasonCode at some level, which EN 16931 does not use. |
+| UBL-CR-663 | — | warning | An element of the invoice carries the attribute unitCodeListID, which EN 16931 does not use. |
+| UBL-CR-664 | — | warning | The invoice carries cac:FinancialInstitution at some level, which EN 16931 does not use. |
+| UBL-CR-665 | — | warning | The identifier of an additional document reference that is no invoiced object carries a scheme. |
+| UBL-CR-666 | BT-18 | fatal | The reference of the invoiced object identifier (BT-18) carries an attachment. |
+| UBL-CR-667 | — | warning | The invoice carries the attribute schemeID on cac:BuyersItemIdentification/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-668 | — | warning | The invoice carries the attribute schemeID on cac:SellersItemIdentification/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-669 | — | warning | The invoice carries cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReasonCode at some level, which EN 16931 does not use. |
+| UBL-CR-670 | — | warning | The invoice carries cac:Price/cac:AllowanceCharge/cbc:AllowanceChargeReason at some level, which EN 16931 does not use. |
+| UBL-CR-671 | — | warning | The invoice carries cac:Price/cac:AllowanceCharge/cbc:MultiplierFactorNumeric at some level, which EN 16931 does not use. |
+| UBL-CR-672 | — | warning | The invoice carries the attribute listID on cbc:CreditNoteTypeCode, which EN 16931 does not use. |
+| UBL-CR-673 | BT-18 | fatal | The reference of the invoiced object identifier (BT-18) carries a document description. |
+| UBL-CR-674 | — | warning | The invoice carries the attribute schemeID on cbc:PrimaryAccountNumberID at some level, which EN 16931 does not use. |
+| UBL-CR-675 | — | warning | The invoice carries the attribute schemeID on cac:CardAccount/cbc:NetworkID at some level, which EN 16931 does not use. |
+| UBL-CR-676 | — | warning | The invoice carries the attribute schemeID on cac:PaymentMandate/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-677 | — | warning | The invoice carries the attribute schemeID on cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-678 | — | warning | The invoice carries the attribute schemeID on cac:TaxCategory/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-679 | — | warning | The invoice carries the attribute schemeID on cac:ClassifiedTaxCategory/cbc:ID at some level, which EN 16931 does not use. |
+| UBL-CR-680 | — | warning | The invoice carries cac:PaymentMeans/cac:PayerFinancialAccount at some level, which EN 16931 does not use. |
+| UBL-CR-681 | — | warning | The invoice carries cac:PaymentMeans/cbc:InstructionNote, which EN 16931 does not use. |
+| UBL-CR-682 | — | warning | The invoice carries cac:Delivery/cac:DeliveryAddress, which EN 16931 does not use. |
+| UBL-DT-01 | — | fatal | An amount has more than two fraction digits. |
+| UBL-DT-06 | BT-125 | fatal | A binary object carries no MIME code. |
+| UBL-DT-07 | BT-125 | fatal | A binary object carries no file name. |
+| UBL-DT-08 | — | warning | An element of the invoice carries the attribute schemeName, which EN 16931 does not use. |
+| UBL-DT-09 | — | warning | An element of the invoice carries the attribute schemeAgencyName, which EN 16931 does not use. |
+| UBL-DT-10 | — | warning | An element of the invoice carries the attribute schemeDataURI, which EN 16931 does not use. |
+| UBL-DT-11 | — | warning | An element of the invoice carries the attribute schemeURI, which EN 16931 does not use. |
+| UBL-DT-12 | — | warning | An element of the invoice carries the attribute format, which EN 16931 does not use. |
+| UBL-DT-13 | — | warning | An element of the invoice carries the attribute unitCodeListIdentifier, which EN 16931 does not use. |
+| UBL-DT-14 | — | warning | An element of the invoice carries the attribute unitCodeListAgencyIdentifier, which EN 16931 does not use. |
+| UBL-DT-15 | — | warning | An element of the invoice carries the attribute unitCodeListAgencyName, which EN 16931 does not use. |
+| UBL-DT-16 | — | warning | An element of the invoice carries the attribute listAgencyName, which EN 16931 does not use. |
+| UBL-DT-17 | — | warning | An element of the invoice carries the attribute listName, which EN 16931 does not use. |
+| UBL-DT-18 | — | warning | An element other than the payment means code carries the attribute name. |
+| UBL-DT-19 | — | warning | An element of the invoice carries the attribute languageID, which EN 16931 does not use. |
+| UBL-DT-20 | — | warning | An element of the invoice carries the attribute listURI, which EN 16931 does not use. |
+| UBL-DT-21 | — | warning | An element of the invoice carries the attribute listSchemeURI, which EN 16931 does not use. |
+| UBL-DT-22 | — | warning | An element of the invoice carries the attribute languageLocaleID, which EN 16931 does not use. |
+| UBL-DT-23 | — | warning | An element of the invoice carries the attribute uri, which EN 16931 does not use. |
+| UBL-DT-24 | — | warning | An element of the invoice carries the attribute currencyCodeListVersionID, which EN 16931 does not use. |
+| UBL-DT-25 | — | warning | An element of the invoice carries the attribute characterSetCode, which EN 16931 does not use. |
+| UBL-DT-26 | — | warning | An element of the invoice carries the attribute encodingCode, which EN 16931 does not use. |
+| UBL-DT-27 | — | warning | An element of the invoice carries the attribute schemeAgencyID, which EN 16931 does not use. |
+| UBL-DT-28 | — | warning | An element of the invoice carries the attribute listAgencyID, which EN 16931 does not use. |
+| UBL-SR-01 | BT-12 | fatal | The contract reference (BT-12) occurs more than once. |
+| UBL-SR-02 | BT-15 | fatal | The receiving advice reference (BT-15) occurs more than once. |
+| UBL-SR-03 | BT-16 | fatal | The despatch advice reference (BT-16) occurs more than once. |
+| UBL-SR-04 | BT-18 | fatal | The invoiced object identifier (BT-18) occurs more than once. |
+| UBL-SR-05 | BT-20 | fatal | The payment terms (BT-20) occur more than once. |
+| UBL-SR-06 | BG-3 | fatal | A billing reference holds more than one preceding invoice reference (BG-3). |
+| UBL-SR-07 | BT-25 | fatal | A billing reference holds no preceding invoice reference with its number (BT-25). |
+| UBL-SR-08 | BG-14 | fatal | The invoicing period (BG-14) occurs more than once. |
+| UBL-SR-09 | BT-27 | fatal | The seller name (BT-27) occurs more than once. |
+| UBL-SR-10 | BT-28 | fatal | The seller trading name (BT-28) occurs more than once. |
+| UBL-SR-11 | BT-30 | fatal | The seller legal registration identifier (BT-30) occurs more than once. |
+| UBL-SR-12 | BT-31 | fatal | The seller VAT identifier (BT-31) occurs more than once. |
+| UBL-SR-13 | BT-32 | fatal | The seller tax registration identifier (BT-32) occurs more than once. |
+| UBL-SR-14 | BT-33 | fatal | The seller additional legal information (BT-33) occurs more than once. |
+| UBL-SR-15 | BT-44 | fatal | The buyer name (BT-44) occurs more than once. |
+| UBL-SR-16 | BT-46 | fatal | The buyer identifier (BT-46) occurs more than once. |
+| UBL-SR-17 | BT-47 | fatal | The buyer legal registration identifier (BT-47) occurs more than once. |
+| UBL-SR-18 | BT-48 | fatal | The buyer VAT identifier (BT-48) occurs more than once. |
+| UBL-SR-19 | BT-59 | fatal | The payee name (BT-59) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-20 | BT-60 | fatal | The payee identifier (BT-60) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-21 | BT-61 | fatal | The payee legal registration identifier (BT-61) occurs more than once, or the payee carries no name other than the seller name. |
+| UBL-SR-22 | BT-62 | fatal | The seller tax representative name (BT-62) occurs more than once. |
+| UBL-SR-23 | BT-63 | fatal | The seller tax representative VAT identifier (BT-63) occurs more than once. |
+| UBL-SR-24 | BG-13 | fatal | The delivery information (BG-13) occurs more than once. |
+| UBL-SR-25 | BT-70 | fatal | A deliver to party does not carry exactly one name (BT-70). |
+| UBL-SR-26 | BT-83 | fatal | A payment means carries more than one remittance information (BT-83). |
+| UBL-SR-27 | BT-81 | fatal | A payment means carries more than one payment means type code (BT-81). |
+| UBL-SR-28 | BT-89 | fatal | A payment means carries more than one mandate reference identifier (BT-89). |
+| UBL-SR-29 | BT-90 | fatal | The bank assigned creditor identifier (BT-90) occurs more than once. |
+| UBL-SR-30 | BT-97 | fatal | An allowance carries more than one reason (BT-97). |
+| UBL-SR-31 | BT-104 | fatal | A charge carries more than one reason (BT-104). |
+| UBL-SR-32 | BT-120 | fatal | A VAT breakdown carries more than one VAT exemption reason text (BT-120). |
+| UBL-SR-33 | BT-123 | fatal | An additional document reference carries more than one document description. |
+| UBL-SR-34 | BT-127 | fatal | An invoice line note (BT-127) occurs more than once. |
+| UBL-SR-35 | BT-132 | fatal | The referenced purchase order line reference (BT-132) of an invoice line occurs more than once. |
+| UBL-SR-36 | BG-26 | fatal | The invoice line period (BG-26) occurs more than once. |
+| UBL-SR-37 | BT-147 | fatal | The item price discount (BT-147) of an invoice line occurs more than once. |
+| UBL-SR-39 | BT-11 | fatal | The project reference (BT-11) occurs more than once. |
+| UBL-SR-40 | BT-45 | fatal | The buyer trading name (BT-45) occurs more than once. |
+| UBL-SR-42 | BG-4 | fatal | The seller carries more than two party tax schemes. |
+| UBL-SR-43 | BT-18 | fatal | An additional document reference other than the invoiced object (BT-18), or a credit note's project (BT-11), carries a document type code or a scheme of its identifier. |
+| UBL-SR-44 | BT-83 | fatal | The invoice carries more than one distinct remittance information (BT-83). |
+| UBL-SR-45 | BT-9 | fatal | The payment due date (BT-9) occurs more than once in the payment means. |
+| UBL-SR-46 | BT-82 | fatal | The payment means text (BT-82) occurs more than once. |
+| UBL-SR-47 | BT-81 | fatal | The invoice carries more than one distinct payment means type code (BT-81). |
+| UBL-SR-48 | BG-30 | fatal | An invoice line does not carry exactly one line VAT information (BG-30). |
+| UBL-SR-49 | BT-8 | fatal | The value added tax point date code (BT-8) occurs more than once. |
+| UBL-SR-50 | BT-154 | fatal | The item description (BT-154) of an invoice line occurs more than once. |
+| UBL-SR-51 | — | fatal | An address carries more than one address line, the third line. |
+| UBL-SR-52 | BT-128 | fatal | An invoice line carries more than one document reference. |
+| UBL-SR-53 | — | fatal | A party tax scheme names no tax scheme or carries no company identifier. |
+| UBL-SR-54 | BG-18 | fatal | The payment card information (BG-18) occurs more than once. |
+| UBL-SR-55 | BG-19 | fatal | The direct debit (BG-19) occurs more than once. |
+| UBL-SR-56 | BT-17 | fatal | The tender or lot reference (BT-17) occurs more than once. |
+| UBL-SR-57 | — | fatal | A party carries more than one legal entity. |
+| UBL-SR-58 | BT-86 | fatal | A financial institution branch does not carry exactly one payment service provider identifier (BT-86). |
+
+A rule set weighs a rule otherwise where its validator configuration does:
+
+- UBL-CR-470 under `xrechnung-extension` in `ubl-invoice`: The XRechnung validator configuration weighs it so, as an extension invoice may carry a third party payment (BR-DEX-09).
+- UBL-CR-646 under `xrechnung` in `ubl-invoice`: The XRechnung validator configuration weighs it so, as XRechnung allows no sub invoice lines (BG-DEX-01).
+- UBL-CR-646 under `xrechnung-cvd` in `ubl-invoice`: The XRechnung validator configuration weighs it so, as XRechnung CVD allows no sub invoice lines (BG-DEX-01).
+- UBL-CR-646 under `xrechnung-cvd` in `ubl-credit-note`: The XRechnung validator configuration weighs it so, as XRechnung CVD allows no sub invoice lines (BG-DEX-01).
+- UBL-CR-646 under `xrechnung-extension` in `ubl-invoice`: The XRechnung validator configuration weighs it so, as an extension invoice may carry sub invoice lines (BG-DEX-01).
+
 ## XRechnung rules
 
 Taken from XRechnung Schematron and checked under the rule sets `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`.

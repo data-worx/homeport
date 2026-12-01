@@ -5,11 +5,11 @@ invoices you receive. It tells which container, syntax and rule set a
 document claims, including the invoice a ZUGFeRD or Factur-X PDF carries,
 and validates the invoice in two stages: against the XML schema of its
 syntax, UBL 2.1 or CII D16B, and, when it fits the schema, against the core,
-calculation, decimal, code-list and VAT category rules of EN 16931 and, for
-XRechnung, the rules of XRechnung. The syntax rules of EN 16931 (UBL-CR and
-CII-SR) follow in the next releases of M3, as the
-[roadmap](../../ROADMAP.md) lists; until then, `valid` means valid against
-the schema and these rules.
+calculation, decimal, code-list and VAT category rules of EN 16931, its
+syntax rules for UBL (UBL-CR, UBL-SR, UBL-DT) and, for XRechnung, the rules
+of XRechnung. The syntax rules of EN 16931 for CII (CII-SR) follow in the
+next releases of M3, as the [roadmap](../../ROADMAP.md) lists; until then,
+`valid` means valid against the schema and these rules.
 
 To get the content of the invoice as well, in the semantic model of
 EN 16931, send it to `read` instead: see
