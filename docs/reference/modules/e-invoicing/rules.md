@@ -1066,6 +1066,624 @@ A rule set weighs a rule otherwise where its validator configuration does:
 - UBL-CR-646 under `xrechnung-cvd` in `ubl-credit-note`: The XRechnung validator configuration weighs it so, as XRechnung CVD allows no sub invoice lines (BG-DEX-01).
 - UBL-CR-646 under `xrechnung-extension` in `ubl-invoice`: The XRechnung validator configuration weighs it so, as an extension invoice may carry sub invoice lines (BG-DEX-01).
 
+## EN 16931 CII syntax rules
+
+Taken from EN 16931 validation artefacts and checked under the rule sets `en16931`, `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`, `factur-x-basic`, `factur-x-extended`.
+
+| Rule | Business term | Severity | Message |
+|---|---|---|---|
+| CII-SR-001 | — | warning | The document context carries ram:SpecifiedTransactionID, which EN 16931 does not use. |
+| CII-SR-002 | — | warning | The document context carries ram:TestIndicator, which EN 16931 does not use. |
+| CII-SR-003 | — | warning | The document context carries ram:BusinessProcessSpecifiedDocumentContextParameter more than once. |
+| CII-SR-04 | — | warning | A document context parameter carries ram:Value, which EN 16931 does not use. |
+| CII-SR-05 | — | warning | A document context parameter carries ram:SpecifiedDocumentVersion, which EN 16931 does not use. |
+| CII-SR-006 | — | warning | The document context carries ram:BIMSpecifiedDocumentContextParameter, which EN 16931 does not use. |
+| CII-SR-007 | — | warning | The document context carries ram:ScenarioSpecifiedDocumentContextParameter, which EN 16931 does not use. |
+| CII-SR-008 | — | warning | The document context carries ram:ApplicationSpecifiedDocumentContextParameter, which EN 16931 does not use. |
+| CII-SR-009 | — | fatal | The document context does not carry ram:GuidelineSpecifiedDocumentContextParameter exactly once. |
+| CII-SR-010 | — | fatal | The document context does not carry ram:GuidelineSpecifiedDocumentContextParameter/ram:ID exactly once. |
+| CII-SR-011 | — | warning | The document context carries ram:SubsetSpecifiedDocumentContextParameter, which EN 16931 does not use. |
+| CII-SR-012 | — | warning | The document context carries ram:MessageStandardSpecifiedDocumentContextParameter, which EN 16931 does not use. |
+| CII-SR-013 | — | warning | The document header carries ram:Name, which EN 16931 does not use. |
+| CII-SR-014 | — | fatal | The document header does not carry ram:TypeCode exactly once. |
+| CII-SR-015 | — | warning | The document header carries ram:IssueDateTime/udt:DateTime, which EN 16931 does not use. |
+| CII-SR-016 | — | warning | The document header carries ram:CopyIndicator, which EN 16931 does not use. |
+| CII-SR-017 | — | warning | The document header carries ram:Purpose, which EN 16931 does not use. |
+| CII-SR-018 | — | warning | The document header carries ram:ControlRequirementIndicator, which EN 16931 does not use. |
+| CII-SR-019 | — | warning | The document header carries ram:LanguageID, which EN 16931 does not use. |
+| CII-SR-020 | — | warning | The document header carries ram:PurposeCode, which EN 16931 does not use. |
+| CII-SR-021 | — | warning | The document header carries ram:RevisionDateTime, which EN 16931 does not use. |
+| CII-SR-022 | — | warning | The document header carries ram:VersionID, which EN 16931 does not use. |
+| CII-SR-023 | — | warning | The document header carries ram:GlobalID, which EN 16931 does not use. |
+| CII-SR-024 | — | warning | The document header carries ram:RevisionID, which EN 16931 does not use. |
+| CII-SR-025 | — | warning | The document header carries ram:PreviousRevisionID, which EN 16931 does not use. |
+| CII-SR-026 | — | warning | The document header carries ram:CategoryCode, which EN 16931 does not use. |
+| CII-SR-027 | — | warning | The document header carries ram:IncludedNote/ram:Subject, which EN 16931 does not use. |
+| CII-SR-028 | — | warning | The document header carries ram:IncludedNote/ram:ContentCode, which EN 16931 does not use. |
+| CII-SR-030 | — | warning | An invoice note carries ram:Content more than once. |
+| CII-SR-032 | — | warning | The document header carries ram:IncludedNote/ram:ID, which EN 16931 does not use. |
+| CII-SR-033 | — | warning | The document header carries ram:EffectiveSpecifiedPeriod, which EN 16931 does not use. |
+| CII-SR-034 | — | warning | The document header carries ram:IssuerTradeParty, which EN 16931 does not use. |
+| CII-SR-035 | — | warning | The line document of an invoice line carries ram:DescriptionCode, which EN 16931 does not use. |
+| CII-SR-036 | — | warning | The line document of an invoice line carries ram:ParentLineID, which EN 16931 does not use. |
+| CII-SR-037 | — | warning | The line document of an invoice line carries ram:LineStatusCode, which EN 16931 does not use. |
+| CII-SR-038 | — | warning | The line document of an invoice line carries ram:LineStatusReasonCode, which EN 16931 does not use. |
+| CII-SR-039 | — | warning | The line document of an invoice line carries ram:IncludedNote more than once. |
+| CII-SR-040 | — | warning | The line document of an invoice line carries ram:IncludedNote/ram:Content more than once. |
+| CII-SR-041 | — | warning | The line document of an invoice line carries ram:IncludedNote/ram:SubjectCode, which EN 16931 does not use. |
+| CII-SR-042 | — | warning | The line document of an invoice line carries ram:IncludedNote/ram:ID, which EN 16931 does not use. |
+| CII-SR-043 | — | warning | The line document of an invoice line carries ram:IncludedNote/ram:Subject, which EN 16931 does not use. |
+| CII-SR-044 | — | warning | The line document of an invoice line carries ram:IncludedNote/ram:ContentCode, which EN 16931 does not use. |
+| CII-SR-045 | — | warning | The item of an invoice line carries ram:ID, which EN 16931 does not use. |
+| CII-SR-046 | — | fatal | The item standard identifier (BT-157) of an invoice line carries no scheme identifier. |
+| CII-SR-048 | — | warning | The item of an invoice line carries ram:ManufacturerAssignedID, which EN 16931 does not use. |
+| CII-SR-049 | — | warning | The item of an invoice line carries ram:TradeName, which EN 16931 does not use. |
+| CII-SR-050 | — | warning | The item of an invoice line carries ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-051 | — | warning | The item of an invoice line carries ram:NetWeightMeasure, which EN 16931 does not use. |
+| CII-SR-052 | — | warning | The item of an invoice line carries ram:GrossWeightMeasure, which EN 16931 does not use. |
+| CII-SR-053 | — | warning | The item of an invoice line carries ram:ProductGroupID, which EN 16931 does not use. |
+| CII-SR-054 | — | warning | The item of an invoice line carries ram:EndItemTypeCode, which EN 16931 does not use. |
+| CII-SR-055 | — | warning | The item of an invoice line carries ram:EndItemName, which EN 16931 does not use. |
+| CII-SR-056 | — | warning | The item of an invoice line carries ram:AreaDensityMeasure, which EN 16931 does not use. |
+| CII-SR-057 | — | warning | The item of an invoice line carries ram:UseDescription, which EN 16931 does not use. |
+| CII-SR-058 | — | warning | The item of an invoice line carries ram:BrandName, which EN 16931 does not use. |
+| CII-SR-059 | — | warning | The item of an invoice line carries ram:SubBrandName, which EN 16931 does not use. |
+| CII-SR-060 | — | warning | The item of an invoice line carries ram:DrainedNetWeightMeasure, which EN 16931 does not use. |
+| CII-SR-061 | — | warning | The item of an invoice line carries ram:VariableMeasureIndicator, which EN 16931 does not use. |
+| CII-SR-062 | — | warning | The item of an invoice line carries ram:ColourCode, which EN 16931 does not use. |
+| CII-SR-063 | — | warning | The item of an invoice line carries ram:ColourDescription, which EN 16931 does not use. |
+| CII-SR-064 | — | warning | The item of an invoice line carries ram:Designation, which EN 16931 does not use. |
+| CII-SR-065 | — | warning | The item of an invoice line carries ram:FormattedCancellationAnnouncedLaunchDateTime, which EN 16931 does not use. |
+| CII-SR-066 | — | warning | The item of an invoice line carries ram:FormattedLatestProductDataChangeDateTime, which EN 16931 does not use. |
+| CII-SR-067 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ID, which EN 16931 does not use. |
+| CII-SR-068 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-069 | — | fatal | An item attribute of an invoice line does not carry ram:Description exactly once. |
+| CII-SR-070 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ValueMeasure, which EN 16931 does not use. |
+| CII-SR-071 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:MeasurementMethodCode, which EN 16931 does not use. |
+| CII-SR-072 | — | fatal | An item attribute of an invoice line does not carry ram:Value exactly once. |
+| CII-SR-073 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ValueCode, which EN 16931 does not use. |
+| CII-SR-074 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ValueDateTime, which EN 16931 does not use. |
+| CII-SR-075 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ValueIndicator, which EN 16931 does not use. |
+| CII-SR-076 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ContentTypeCode, which EN 16931 does not use. |
+| CII-SR-077 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ValueSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-078 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ApplicableProductCharacteristicCondition, which EN 16931 does not use. |
+| CII-SR-079 | — | warning | The item of an invoice line carries ram:ApplicableProductCharacteristic/ram:ApplicableReferencedStandard, which EN 16931 does not use. |
+| CII-SR-080 | — | warning | The item of an invoice line carries ram:ApplicableMaterialGoodsCharacteristic, which EN 16931 does not use. |
+| CII-SR-081 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:SystemID, which EN 16931 does not use. |
+| CII-SR-082 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:SystemName, which EN 16931 does not use. |
+| CII-SR-083 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:ClassName, which EN 16931 does not use. |
+| CII-SR-084 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:SubClassCode, which EN 16931 does not use. |
+| CII-SR-085 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:ClassProductCharacteristic, which EN 16931 does not use. |
+| CII-SR-086 | — | warning | The item of an invoice line carries ram:DesignatedProductClassification/ram:ApplicableReferencedStandard, which EN 16931 does not use. |
+| CII-SR-087 | — | warning | The item of an invoice line carries ram:IndividualTradeProductInstance, which EN 16931 does not use. |
+| CII-SR-088 | — | warning | The item of an invoice line carries ram:CertificationEvidenceReferenceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-089 | — | warning | The item of an invoice line carries ram:InspectionReferenceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-090 | — | fatal | The country of origin of an item (BT-159) does not carry exactly one ram:ID. |
+| CII-SR-091 | — | warning | The item of an invoice line carries ram:OriginTradeCountry/ram:Name, which EN 16931 does not use. |
+| CII-SR-092 | — | warning | The item of an invoice line carries ram:OriginTradeCountry/ram:SubordinateTradeCountrySubDivision, which EN 16931 does not use. |
+| CII-SR-093 | — | warning | The item of an invoice line carries ram:LinearSpatialDimension, which EN 16931 does not use. |
+| CII-SR-094 | — | warning | The item of an invoice line carries ram:MinimumLinearSpatialDimension, which EN 16931 does not use. |
+| CII-SR-095 | — | warning | The item of an invoice line carries ram:MaximumLinearSpatialDimension, which EN 16931 does not use. |
+| CII-SR-096 | — | warning | The item of an invoice line carries ram:ManufacturerTradeParty, which EN 16931 does not use. |
+| CII-SR-097 | — | warning | The item of an invoice line carries ram:PresentationSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-098 | — | warning | The item of an invoice line carries ram:MSDSReferenceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-099 | — | warning | The item of an invoice line carries ram:AdditionalReferenceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-100 | — | warning | The item of an invoice line carries ram:LegalRightsOwnerTradeParty, which EN 16931 does not use. |
+| CII-SR-101 | — | warning | The item of an invoice line carries ram:BrandOwnerTradeParty, which EN 16931 does not use. |
+| CII-SR-102 | — | warning | The item of an invoice line carries ram:IncludedReferencedProduct, which EN 16931 does not use. |
+| CII-SR-103 | — | warning | The item of an invoice line carries ram:InformationNote, which EN 16931 does not use. |
+| CII-SR-104 | — | warning | The trade agreement of an invoice line carries ram:BuyerReference, which EN 16931 does not use. |
+| CII-SR-105 | — | warning | The trade agreement of an invoice line carries ram:BuyerRequisitionerTradeParty, which EN 16931 does not use. |
+| CII-SR-106 | — | warning | The trade agreement of an invoice line carries ram:ApplicableTradeDeliveryTerms, which EN 16931 does not use. |
+| CII-SR-107 | — | warning | The trade agreement of an invoice line carries ram:SellerOrderReferencedDocument, which EN 16931 does not use. |
+| CII-SR-108 | — | warning | The trade agreement of an invoice line carries ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID, which EN 16931 does not use. |
+| CII-SR-109 | — | warning | The trade agreement of an invoice line carries ram:QuotationReferencedDocument, which EN 16931 does not use. |
+| CII-SR-110 | — | warning | The trade agreement of an invoice line carries ram:ContractReferencedDocument, which EN 16931 does not use. |
+| CII-SR-111 | — | warning | The trade agreement of an invoice line carries ram:DemandForecastReferencedDocument, which EN 16931 does not use. |
+| CII-SR-112 | — | warning | The trade agreement of an invoice line carries ram:PromotionalDealReferencedDocument, which EN 16931 does not use. |
+| CII-SR-113 | — | warning | The trade agreement of an invoice line carries ram:AdditionalReferencedDocument, which EN 16931 does not use. |
+| CII-SR-114 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-115 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:MinimumQuantity, which EN 16931 does not use. |
+| CII-SR-116 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:MaximumQuantity, which EN 16931 does not use. |
+| CII-SR-117 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:ChangeReason, which EN 16931 does not use. |
+| CII-SR-118 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:OrderUnitConversionFactorNumeric, which EN 16931 does not use. |
+| CII-SR-119 | — | warning | The gross price of an invoice line carries an allowance or charge that is no price discount with its amount. |
+| CII-SR-120 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:ID, which EN 16931 does not use. |
+| CII-SR-121 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:SequenceNumeric, which EN 16931 does not use. |
+| CII-SR-122 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:CalculationPercent, which EN 16931 does not use. |
+| CII-SR-123 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:BasisAmount, which EN 16931 does not use. |
+| CII-SR-124 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:BasisQuantity, which EN 16931 does not use. |
+| CII-SR-125 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:PrepaidIndicator, which EN 16931 does not use. |
+| CII-SR-126 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:UnitBasisAmount, which EN 16931 does not use. |
+| CII-SR-127 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:ReasonCode, which EN 16931 does not use. |
+| CII-SR-128 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:Reason, which EN 16931 does not use. |
+| CII-SR-129 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-130 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:CategoryTradeTax, which EN 16931 does not use. |
+| CII-SR-131 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:ActualTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-132 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:ValiditySpecifiedPeriod, which EN 16931 does not use. |
+| CII-SR-133 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:DeliveryTradeLocation, which EN 16931 does not use. |
+| CII-SR-134 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:TradeComparisonReferencePrice, which EN 16931 does not use. |
+| CII-SR-135 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:AssociatedReferencedDocument, which EN 16931 does not use. |
+| CII-SR-136 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-138 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:MinimumQuantity, which EN 16931 does not use. |
+| CII-SR-139 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:MaximumQuantity, which EN 16931 does not use. |
+| CII-SR-140 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:ChangeReason, which EN 16931 does not use. |
+| CII-SR-141 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:OrderUnitConversionFactorNumeric, which EN 16931 does not use. |
+| CII-SR-142 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:AppliedTradeAllowanceCharge, which EN 16931 does not use. |
+| CII-SR-143 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:ValiditySpecifiedPeriod, which EN 16931 does not use. |
+| CII-SR-144 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:DeliveryTradeLocation, which EN 16931 does not use. |
+| CII-SR-145 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:TradeComparisonReferencePrice, which EN 16931 does not use. |
+| CII-SR-146 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:AssociatedReferencedDocument, which EN 16931 does not use. |
+| CII-SR-147 | — | warning | The trade agreement of an invoice line carries ram:RequisitionerReferencedDocument, which EN 16931 does not use. |
+| CII-SR-148 | — | warning | The trade agreement of an invoice line carries ram:ItemSellerTradeParty, which EN 16931 does not use. |
+| CII-SR-149 | — | warning | The trade agreement of an invoice line carries ram:ItemBuyerTradeParty, which EN 16931 does not use. |
+| CII-SR-150 | — | warning | The trade agreement of an invoice line carries ram:IncludedSpecifiedMarketplace, which EN 16931 does not use. |
+| CII-SR-151 | — | warning | The trade delivery of an invoice line carries ram:RequestedQuantity, which EN 16931 does not use. |
+| CII-SR-152 | — | warning | The trade delivery of an invoice line carries ram:ReceivedQuantity, which EN 16931 does not use. |
+| CII-SR-153 | — | warning | The trade delivery of an invoice line carries ram:ChargeFreeQuantity, which EN 16931 does not use. |
+| CII-SR-154 | — | warning | The trade delivery of an invoice line carries ram:PackageQuantity, which EN 16931 does not use. |
+| CII-SR-155 | — | warning | The trade delivery of an invoice line carries ram:ProductUnitQuantity, which EN 16931 does not use. |
+| CII-SR-156 | — | warning | The trade delivery of an invoice line carries ram:PerPackageUnitQuantity, which EN 16931 does not use. |
+| CII-SR-157 | — | warning | The trade delivery of an invoice line carries ram:NetWeightMeasure, which EN 16931 does not use. |
+| CII-SR-158 | — | warning | The trade delivery of an invoice line carries ram:GrossWeightMeasure, which EN 16931 does not use. |
+| CII-SR-159 | — | warning | The trade delivery of an invoice line carries ram:TheoreticalWeightMeasure, which EN 16931 does not use. |
+| CII-SR-160 | — | warning | The trade delivery of an invoice line carries ram:DespatchedQuantity, which EN 16931 does not use. |
+| CII-SR-161 | — | warning | The trade delivery of an invoice line carries ram:SpecifiedDeliveryAdjustment, which EN 16931 does not use. |
+| CII-SR-162 | — | warning | The trade delivery of an invoice line carries ram:IncludedSupplyChainPackaging, which EN 16931 does not use. |
+| CII-SR-163 | — | warning | The trade delivery of an invoice line carries ram:RelatedSupplyChainConsignment, which EN 16931 does not use. |
+| CII-SR-164 | — | warning | The trade delivery of an invoice line carries ram:ShipToTradeParty, which EN 16931 does not use. |
+| CII-SR-165 | — | warning | The trade delivery of an invoice line carries ram:UltimateShipToTradeParty, which EN 16931 does not use. |
+| CII-SR-166 | — | warning | The trade delivery of an invoice line carries ram:ShipFromTradeParty, which EN 16931 does not use. |
+| CII-SR-167 | — | warning | The trade delivery of an invoice line carries ram:ActualDespatchSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-168 | — | warning | The trade delivery of an invoice line carries ram:ActualPickUpSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-169 | — | warning | The trade delivery of an invoice line carries ram:RequestedDeliverySupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-170 | — | warning | The trade delivery of an invoice line carries ram:ActualDeliverySupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-171 | — | warning | The trade delivery of an invoice line carries ram:ActualReceiptSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-172 | — | warning | The trade delivery of an invoice line carries ram:AdditionalReferencedDocument, which EN 16931 does not use. |
+| CII-SR-173 | — | warning | The trade delivery of an invoice line carries ram:DespatchAdviceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-174 | — | warning | The trade delivery of an invoice line carries ram:ReceivingAdviceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-175 | — | warning | The trade delivery of an invoice line carries ram:DeliveryNoteReferencedDocument, which EN 16931 does not use. |
+| CII-SR-176 | — | warning | The trade delivery of an invoice line carries ram:ConsumptionReportReferencedDocument, which EN 16931 does not use. |
+| CII-SR-177 | — | warning | The trade delivery of an invoice line carries ram:PackingListReferencedDocument, which EN 16931 does not use. |
+| CII-SR-178 | — | warning | The trade settlement of an invoice line carries ram:PaymentReference, which EN 16931 does not use. |
+| CII-SR-179 | — | warning | The trade settlement of an invoice line carries ram:InvoiceIssuerReference, which EN 16931 does not use. |
+| CII-SR-180 | — | warning | The trade settlement of an invoice line carries ram:TotalAdjustmentAmount, which EN 16931 does not use. |
+| CII-SR-181 | — | warning | The trade settlement of an invoice line carries ram:DiscountIndicator, which EN 16931 does not use. |
+| CII-SR-182 | — | warning | The trade settlement of an invoice line carries ram:ApplicableTradeTax/ram:CalculatedAmount, which EN 16931 does not use. |
+| CII-SR-183 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:ChargeIndicator/udt:IndicatorString, which EN 16931 does not use. |
+| CII-SR-184 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:ID, which EN 16931 does not use. |
+| CII-SR-185 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:SequenceNumeric, which EN 16931 does not use. |
+| CII-SR-186 | — | warning | The trade settlement of an invoice line carries the attribute format on ram:SpecifiedTradeAllowanceCharge/ram:CalculationPercent, which EN 16931 does not use. |
+| CII-SR-187 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:BasisQuantity, which EN 16931 does not use. |
+| CII-SR-188 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:PrepaidIndicator, which EN 16931 does not use. |
+| CII-SR-189 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:UnitBasisAmount, which EN 16931 does not use. |
+| CII-SR-190 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-191 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:CategoryTradeTax, which EN 16931 does not use. |
+| CII-SR-192 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:ActualTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-193 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeAllowanceCharge/ram:ID, which EN 16931 does not use. |
+| CII-SR-194 | — | warning | The trade settlement of an invoice line carries ram:SubtotalCalculatedTradeTax, which EN 16931 does not use. |
+| CII-SR-195 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedLogisticsServiceCharge, which EN 16931 does not use. |
+| CII-SR-196 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradePaymentTerms, which EN 16931 does not use. |
+| CII-SR-197 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:ChargeTotalAmount, which EN 16931 does not use. |
+| CII-SR-198 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:AllowanceTotalAmount, which EN 16931 does not use. |
+| CII-SR-199 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:TaxBasisTotalAmount, which EN 16931 does not use. |
+| CII-SR-200 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:TaxTotalAmount, which EN 16931 does not use. |
+| CII-SR-201 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:GrandTotalAmount, which EN 16931 does not use. |
+| CII-SR-202 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:InformationAmount, which EN 16931 does not use. |
+| CII-SR-203 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:TotalAllowanceChargeAmount, which EN 16931 does not use. |
+| CII-SR-204 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:TotalRetailValueInformationAmount, which EN 16931 does not use. |
+| CII-SR-205 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:GrossLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-206 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:NetLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-207 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:NetIncludingTaxesLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-208 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementLineMonetarySummation/ram:ProductWeightLossInformationAmount, which EN 16931 does not use. |
+| CII-SR-209 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedFinancialAdjustment, which EN 16931 does not use. |
+| CII-SR-210 | — | warning | The trade settlement of an invoice line carries ram:InvoiceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-212 | — | warning | The trade settlement of an invoice line carries ram:PayableSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-213 | — | warning | The trade settlement of an invoice line carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:SetTriggerCode, which EN 16931 does not use. |
+| CII-SR-214 | — | warning | The trade settlement of an invoice line carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-215 | — | warning | The trade settlement of an invoice line carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:AmountTypeCode, which EN 16931 does not use. |
+| CII-SR-216 | — | warning | The trade settlement of an invoice line carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:Name, which EN 16931 does not use. |
+| CII-SR-217 | — | warning | The trade settlement of an invoice line carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:CostReferenceDimensionPattern, which EN 16931 does not use. |
+| CII-SR-218 | — | warning | The trade settlement of an invoice line carries ram:PurchaseSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-219 | — | warning | The trade settlement of an invoice line carries ram:SalesSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-220 | — | warning | The trade settlement of an invoice line carries ram:SpecifiedTradeSettlementFinancialCard, which EN 16931 does not use. |
+| CII-SR-221 | — | warning | The line document of an invoice line carries ram:IncludedSubordinateTradeLineItem, which EN 16931 does not use. |
+| CII-SR-222 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:RoleCode, which EN 16931 does not use. |
+| CII-SR-223 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:LegalClassificationCode, which EN 16931 does not use. |
+| CII-SR-224 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:Name, which EN 16931 does not use. |
+| CII-SR-225 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:PostalTradeAddress, which EN 16931 does not use. |
+| CII-SR-226 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:AuthorizedLegalRegistration, which EN 16931 does not use. |
+| CII-SR-227 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:ID, which EN 16931 does not use. |
+| CII-SR-228 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-229 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:JobTitle, which EN 16931 does not use. |
+| CII-SR-230 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:Responsibility, which EN 16931 does not use. |
+| CII-SR-231 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:PersonID, which EN 16931 does not use. |
+| CII-SR-232 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:URIID, which EN 16931 does not use. |
+| CII-SR-233 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-234 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:DirectTelephoneUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-235 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:MobileTelephoneUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-236 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:FaxUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-237 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-238 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:CompleteNumber, which EN 16931 does not use. |
+| CII-SR-239 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:TelexUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-240 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:VOIPUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-241 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:InstantMessagingUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-242 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:SpecifiedNote, which EN 16931 does not use. |
+| CII-SR-243 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact/ram:SpecifiedContactPerson, which EN 16931 does not use. |
+| CII-SR-244 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:URIUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-245 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:URIUniversalCommunication/ram:CompleteNumber, which EN 16931 does not use. |
+| CII-SR-246 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:AssociatedRegisteredTax, which EN 16931 does not use. |
+| CII-SR-247 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:EndPointURIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-248 | — | warning | The header trade agreement carries ram:SellerTradeParty/ram:LogoAssociatedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-249 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:RoleCode, which EN 16931 does not use. |
+| CII-SR-250 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:Description, which EN 16931 does not use. |
+| CII-SR-251 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:LegalClassificationCode, which EN 16931 does not use. |
+| CII-SR-252 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:Name, which EN 16931 does not use. |
+| CII-SR-254 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:PostalTradeAddress, which EN 16931 does not use. |
+| CII-SR-255 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:AuthorizedLegalRegistration, which EN 16931 does not use. |
+| CII-SR-256 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:ID, which EN 16931 does not use. |
+| CII-SR-257 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-258 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:JobTitle, which EN 16931 does not use. |
+| CII-SR-259 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:Responsibility, which EN 16931 does not use. |
+| CII-SR-260 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:PersonID, which EN 16931 does not use. |
+| CII-SR-261 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:URIID, which EN 16931 does not use. |
+| CII-SR-262 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-263 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:DirectTelephoneUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-264 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:MobileTelephoneUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-265 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:FaxUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-266 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-267 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:CompleteNumber, which EN 16931 does not use. |
+| CII-SR-268 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:TelexUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-269 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:VOIPUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-270 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:InstantMessagingUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-271 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:SpecifiedNote, which EN 16931 does not use. |
+| CII-SR-272 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact/ram:SpecifiedContactPerson, which EN 16931 does not use. |
+| CII-SR-273 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:ChannelCode, which EN 16931 does not use. |
+| CII-SR-274 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:CompleteNumber, which EN 16931 does not use. |
+| CII-SR-275 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:SpecifiedTaxRegistration/ram:AssociatedRegisteredTax, which EN 16931 does not use. |
+| CII-SR-276 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:EndPointURIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-277 | — | warning | The header trade agreement carries ram:BuyerTradeParty/ram:LogoAssociatedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-278 | — | warning | The header trade agreement carries ram:SalesAgentTradeParty, which EN 16931 does not use. |
+| CII-SR-279 | — | warning | The header trade agreement carries ram:BuyerRequisitionerTradeParty, which EN 16931 does not use. |
+| CII-SR-280 | — | warning | The header trade agreement carries ram:BuyerAssignedAccountantTradeParty, which EN 16931 does not use. |
+| CII-SR-281 | — | warning | The header trade agreement carries ram:SellerAssignedAccountantTradeParty, which EN 16931 does not use. |
+| CII-SR-282 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:ID, which EN 16931 does not use. |
+| CII-SR-283 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:GlobalID, which EN 16931 does not use. |
+| CII-SR-284 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:RoleCode, which EN 16931 does not use. |
+| CII-SR-285 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:Description, which EN 16931 does not use. |
+| CII-SR-286 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:SpecifiedLegalOrganization, which EN 16931 does not use. |
+| CII-SR-287 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:DefinedTradeContact, which EN 16931 does not use. |
+| CII-SR-288 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:URIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-289 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:SpecifiedTaxRegistration/ram:AssociatedRegisteredTax, which EN 16931 does not use. |
+| CII-SR-290 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:EndPointURIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-291 | — | warning | The header trade agreement carries ram:SellerTaxRepresentativeTradeParty/ram:LogoAssociatedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-292 | — | warning | The header trade agreement carries ram:ProductEndUserTradeParty, which EN 16931 does not use. |
+| CII-SR-293 | — | warning | The header trade agreement carries ram:ApplicableTradeDeliveryTerms, which EN 16931 does not use. |
+| CII-SR-294 | — | warning | The header trade agreement carries ram:SellerOrderReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-295 | — | warning | The header trade agreement carries ram:BuyerOrderReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-296 | — | warning | The header trade agreement carries ram:QuotationReferencedDocument, which EN 16931 does not use. |
+| CII-SR-297 | — | warning | The header trade agreement carries ram:OrderResponseReferencedDocument, which EN 16931 does not use. |
+| CII-SR-298 | — | warning | The header trade agreement carries ram:ContractReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-299 | — | warning | The header trade agreement carries ram:DemandForecastReferencedDocument, which EN 16931 does not use. |
+| CII-SR-300 | — | warning | The header trade agreement carries ram:SupplyInstructionReferencedDocument, which EN 16931 does not use. |
+| CII-SR-301 | — | warning | The header trade agreement carries ram:PromotionalDealReferencedDocument, which EN 16931 does not use. |
+| CII-SR-302 | — | warning | The header trade agreement carries ram:PriceListReferencedDocument, which EN 16931 does not use. |
+| CII-SR-303 | — | warning | The header trade agreement carries ram:AdditionalReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-304 | — | warning | The header trade agreement carries ram:RequisitionerReferencedDocument, which EN 16931 does not use. |
+| CII-SR-305 | — | warning | The header trade agreement carries ram:BuyerAgentTradeParty, which EN 16931 does not use. |
+| CII-SR-306 | — | warning | The header trade agreement carries ram:PurchaseConditionsReferencedDocument, which EN 16931 does not use. |
+| CII-SR-307 | — | warning | The header trade agreement carries ram:SpecifiedProcuringProject/ram:Description, which EN 16931 does not use. |
+| CII-SR-308 | — | warning | The header trade delivery carries ram:RelatedSupplyChainConsignment, which EN 16931 does not use. |
+| CII-SR-309 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:RoleCode, which EN 16931 does not use. |
+| CII-SR-310 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:Description, which EN 16931 does not use. |
+| CII-SR-311 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:SpecifiedLegalOrganization, which EN 16931 does not use. |
+| CII-SR-312 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:DefinedTradeContact, which EN 16931 does not use. |
+| CII-SR-313 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:URIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-314 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:SpecifiedTaxRegistration, which EN 16931 does not use. |
+| CII-SR-315 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:EndPointURIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-316 | — | warning | The header trade delivery carries ram:ShipToTradeParty/ram:LogoAssociatedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-317 | — | warning | The header trade delivery carries ram:UltimateShipToTradeParty, which EN 16931 does not use. |
+| CII-SR-318 | — | warning | The header trade delivery carries ram:ShipFromTradeParty, which EN 16931 does not use. |
+| CII-SR-319 | — | warning | The header trade delivery carries ram:ActualDespatchSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-320 | — | warning | The header trade delivery carries ram:ActualPickUpSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-321 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:ID, which EN 16931 does not use. |
+| CII-SR-322 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime/udt:DateTime, which EN 16931 does not use. |
+| CII-SR-323 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-324 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:Description, which EN 16931 does not use. |
+| CII-SR-325 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:DescriptionBinaryObject, which EN 16931 does not use. |
+| CII-SR-326 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:UnitQuantity, which EN 16931 does not use. |
+| CII-SR-327 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:LatestOccurrenceDateTime, which EN 16931 does not use. |
+| CII-SR-328 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:EarliestOccurrenceDateTime, which EN 16931 does not use. |
+| CII-SR-329 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:OccurrenceSpecifiedPeriod, which EN 16931 does not use. |
+| CII-SR-330 | — | warning | The header trade delivery carries ram:ActualDeliverySupplyChainEvent/ram:OccurrenceLogisticsLocation, which EN 16931 does not use. |
+| CII-SR-331 | — | warning | The header trade delivery carries ram:ActualReceiptSupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-332 | — | warning | The header trade delivery carries ram:AdditionalReferencedDocument, which EN 16931 does not use. |
+| CII-SR-333 | — | warning | The header trade delivery carries ram:DespatchAdviceReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-334 | — | warning | The header trade delivery carries ram:DespatchAdviceReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-335 | — | warning | The header trade delivery carries ram:DeliveryNoteReferencedDocument, which EN 16931 does not use. |
+| CII-SR-336 | — | warning | The header trade delivery carries ram:ConsumptionReportReferencedDocument, which EN 16931 does not use. |
+| CII-SR-337 | — | warning | The header trade delivery carries ram:PreviousDeliverySupplyChainEvent, which EN 16931 does not use. |
+| CII-SR-338 | — | warning | The header trade delivery carries ram:PackingListReferencedDocument, which EN 16931 does not use. |
+| CII-SR-339 | — | warning | The header trade settlement carries ram:DuePayableAmount, which EN 16931 does not use. |
+| CII-SR-340 | — | warning | The header trade settlement carries ram:CreditorReferenceTypeCode, which EN 16931 does not use. |
+| CII-SR-341 | — | warning | The header trade settlement carries ram:CreditorReferenceType, which EN 16931 does not use. |
+| CII-SR-342 | — | warning | The header trade settlement carries ram:CreditorReferenceIssuerID, which EN 16931 does not use. |
+| CII-SR-344 | — | warning | The header trade settlement carries ram:PaymentCurrencyCode, which EN 16931 does not use. |
+| CII-SR-345 | — | warning | The header trade settlement carries ram:InvoiceIssuerReference, which EN 16931 does not use. |
+| CII-SR-346 | — | warning | The header trade settlement carries ram:InvoiceDateTime, which EN 16931 does not use. |
+| CII-SR-347 | — | warning | The header trade settlement carries ram:NextInvoiceDateTime, which EN 16931 does not use. |
+| CII-SR-348 | — | warning | The header trade settlement carries ram:CreditReasonCode, which EN 16931 does not use. |
+| CII-SR-349 | — | warning | The header trade settlement carries ram:CreditReason, which EN 16931 does not use. |
+| CII-SR-350 | — | warning | The header trade settlement carries ram:InvoicerTradeParty, which EN 16931 does not use. |
+| CII-SR-351 | — | warning | The header trade settlement carries ram:InvoiceeTradeParty, which EN 16931 does not use. |
+| CII-SR-352 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:RoleCode, which EN 16931 does not use. |
+| CII-SR-353 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:Description, which EN 16931 does not use. |
+| CII-SR-354 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:LegalClassificationCode, which EN 16931 does not use. |
+| CII-SR-355 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:Name, which EN 16931 does not use. |
+| CII-SR-356 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:TradingBusinessName, which EN 16931 does not use. |
+| CII-SR-357 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:PostalTradeAddress, which EN 16931 does not use. |
+| CII-SR-358 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:AuthorizedLegalRegistration, which EN 16931 does not use. |
+| CII-SR-359 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:DefinedTradeContact, which EN 16931 does not use. |
+| CII-SR-360 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:PostalTradeAddress, which EN 16931 does not use. |
+| CII-SR-361 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:URIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-362 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:SpecifiedTaxRegistration, which EN 16931 does not use. |
+| CII-SR-363 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:EndPointURIUniversalCommunication, which EN 16931 does not use. |
+| CII-SR-364 | — | warning | The header trade settlement carries ram:PayeeTradeParty/ram:LogoAssociatedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-SR-365 | — | warning | The header trade settlement carries ram:PayerTradeParty, which EN 16931 does not use. |
+| CII-SR-366 | — | warning | The header trade settlement carries ram:TaxApplicableTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-367 | — | warning | The header trade settlement carries ram:InvoiceApplicableTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-368 | — | warning | The header trade settlement carries ram:PaymentApplicableTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-369 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PaymentChannelCode, which EN 16931 does not use. |
+| CII-SR-370 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:GuaranteeMethodCode, which EN 16931 does not use. |
+| CII-SR-371 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PaymentMethodCode, which EN 16931 does not use. |
+| CII-SR-372 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:MicrochipIndicator, which EN 16931 does not use. |
+| CII-SR-373 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-375 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:ExpiryDate, which EN 16931 does not use. |
+| CII-SR-376 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:VerificationNumeric, which EN 16931 does not use. |
+| CII-SR-377 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:ValidFromDateTime, which EN 16931 does not use. |
+| CII-SR-378 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:CreditLimitAmount, which EN 16931 does not use. |
+| CII-SR-379 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:CreditAvailableAmount, which EN 16931 does not use. |
+| CII-SR-380 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:InterestRatePercent, which EN 16931 does not use. |
+| CII-SR-381 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:Description, which EN 16931 does not use. |
+| CII-SR-382 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerPartyDebtorFinancialAccount/ram:AccountName, which EN 16931 does not use. |
+| CII-SR-384 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerSpecifiedDebtorFinancialInstitution/ram:ClearingSystemName, which EN 16931 does not use. |
+| CII-SR-385 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerSpecifiedDebtorFinancialInstitution/ram:Name, which EN 16931 does not use. |
+| CII-SR-386 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerSpecifiedDebtorFinancialInstitution/ram:LocationFinancialInstitutionAddress, which EN 16931 does not use. |
+| CII-SR-388 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:ID, which EN 16931 does not use. |
+| CII-SR-389 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:SequenceNumeric, which EN 16931 does not use. |
+| CII-SR-390 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:BasisQuantity, which EN 16931 does not use. |
+| CII-SR-391 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:PrepaidIndicator, which EN 16931 does not use. |
+| CII-SR-392 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:UnitBasisAmount, which EN 16931 does not use. |
+| CII-SR-393 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-394 | — | warning | The header trade settlement carries ram:SpecifiedTradeAllowanceCharge/ram:ActualTradeCurrencyExchange, which EN 16931 does not use. |
+| CII-SR-395 | — | warning | The header trade settlement carries ram:SubtotalCalculatedTradeTax, which EN 16931 does not use. |
+| CII-SR-396 | — | warning | The header trade settlement carries ram:SpecifiedLogisticsServiceCharge, which EN 16931 does not use. |
+| CII-SR-397 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:ID, which EN 16931 does not use. |
+| CII-SR-398 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:FromEventCode, which EN 16931 does not use. |
+| CII-SR-399 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:SettlementPeriodMeasure, which EN 16931 does not use. |
+| CII-SR-400 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:DueDateDateTime/udt:DateTime, which EN 16931 does not use. |
+| CII-SR-401 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-402 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:InstructionTypeCode, which EN 16931 does not use. |
+| CII-SR-404 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:PartialPaymentPercent, which EN 16931 does not use. |
+| CII-SR-405 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:PaymentMeansID, which EN 16931 does not use. |
+| CII-SR-406 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:PartialPaymentAmount, which EN 16931 does not use. |
+| CII-SR-407 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:ApplicableTradePaymentPenaltyTerms, which EN 16931 does not use. |
+| CII-SR-408 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:ApplicableTradePaymentDiscountTerms, which EN 16931 does not use. |
+| CII-SR-409 | — | warning | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:PayeeTradeParty, which EN 16931 does not use. |
+| CII-SR-411 | — | warning | The document totals carries ram:InformationAmount, which EN 16931 does not use. |
+| CII-SR-412 | — | warning | The document totals carries ram:TotalDiscountAmount, which EN 16931 does not use. |
+| CII-SR-413 | — | warning | The document totals carries ram:TotalAllowanceChargeAmount, which EN 16931 does not use. |
+| CII-SR-414 | — | warning | The document totals carries ram:RetailValueExcludingTaxInformationAmount, which EN 16931 does not use. |
+| CII-SR-415 | — | warning | The document totals carries ram:TotalDepositFeeInformationAmount, which EN 16931 does not use. |
+| CII-SR-416 | — | warning | The document totals carries ram:ProductValueExcludingTobaccoTaxInformationAmount, which EN 16931 does not use. |
+| CII-SR-417 | — | warning | The document totals carries ram:TotalRetailValueInformationAmount, which EN 16931 does not use. |
+| CII-SR-418 | — | warning | The document totals carries ram:GrossLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-419 | — | warning | The document totals carries ram:NetLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-420 | — | warning | The document totals carries ram:NetIncludingTaxesLineTotalAmount, which EN 16931 does not use. |
+| CII-SR-421 | — | warning | The header trade settlement carries ram:SpecifiedFinancialAdjustment, which EN 16931 does not use. |
+| CII-SR-422 | — | warning | The header trade settlement carries ram:InvoiceReferencedDocument/ram:LineID, which EN 16931 does not use. |
+| CII-SR-423 | — | warning | The header trade settlement carries ram:ProFormaInvoiceReferencedDocument, which EN 16931 does not use. |
+| CII-SR-424 | — | warning | The header trade settlement carries ram:LetterOfCreditReferencedDocument, which EN 16931 does not use. |
+| CII-SR-425 | — | warning | The header trade settlement carries ram:FactoringAgreementReferencedDocument, which EN 16931 does not use. |
+| CII-SR-426 | — | warning | The header trade settlement carries ram:FactoringListReferencedDocument, which EN 16931 does not use. |
+| CII-SR-427 | — | warning | The header trade settlement carries ram:PayableSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-428 | — | warning | The header trade settlement carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:SetTriggerCode, which EN 16931 does not use. |
+| CII-SR-429 | — | warning | The header trade settlement carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:TypeCode, which EN 16931 does not use. |
+| CII-SR-430 | — | warning | The header trade settlement carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:AmountTypeCode, which EN 16931 does not use. |
+| CII-SR-431 | — | warning | The header trade settlement carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:Name, which EN 16931 does not use. |
+| CII-SR-432 | — | warning | The header trade settlement carries ram:ReceivableSpecifiedTradeAccountingAccount/ram:CostReferenceDimensionPattern, which EN 16931 does not use. |
+| CII-SR-433 | — | warning | The header trade settlement carries ram:PurchaseSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-434 | — | warning | The header trade settlement carries ram:SalesSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-SR-435 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementFinancialCard, which EN 16931 does not use. |
+| CII-SR-436 | — | warning | The header trade settlement carries ram:SpecifiedAdvancePayment, which EN 16931 does not use. |
+| CII-SR-437 | — | warning | The header trade settlement carries ram:UltimatePayeeTradeParty, which EN 16931 does not use. |
+| CII-SR-438 | — | warning | The invoice carries ram:ValuationBreakdownStatement, which EN 16931 does not use. |
+| CII-SR-439 | — | fatal | The trade agreement of an invoice line does not carry ram:NetPriceProductTradePrice/ram:ChargeAmount exactly once. |
+| CII-SR-440 | — | fatal | A price discount of an invoice line carries ram:ActualAmount more than once. |
+| CII-SR-441 | — | fatal | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:ChargeAmount more than once. |
+| CII-SR-442 | — | warning | The header trade agreement carries ram:Reference, which EN 16931 does not use. |
+| CII-SR-443 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:ID, which EN 16931 does not use. |
+| CII-SR-444 | — | warning | The header trade settlement carries ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerPartyDebtorFinancialAccount/ram:ProprietaryID, which EN 16931 does not use. |
+| CII-SR-445 | — | warning | The trade agreement of an invoice line carries ram:GrossPriceProductTradePrice/ram:IncludedTradeTax, which EN 16931 does not use. |
+| CII-SR-446 | — | warning | The trade agreement of an invoice line carries ram:NetPriceProductTradePrice/ram:IncludedTradeTax, which EN 16931 does not use. |
+| CII-SR-447 | — | warning | The trade agreement of an invoice line carries ram:UltimateCustomerOrderReferencedDocument, which EN 16931 does not use. |
+| CII-SR-448 | — | warning | The header trade agreement carries ram:UltimateCustomerOrderReferencedDocument, which EN 16931 does not use. |
+| CII-SR-449 | — | warning | The deliver to party carries both ram:ID and ram:GlobalID. |
+| CII-SR-450 | — | warning | The buyer carries both ram:ID and ram:GlobalID. |
+| CII-SR-451 | — | warning | The payee carries both ram:ID and ram:GlobalID. |
+| CII-SR-452 | — | warning, under `xrechnung` in `cii` fatal, under `xrechnung-extension` in `cii` fatal, under `xrechnung-cvd` in `cii` fatal | The header trade settlement carries ram:SpecifiedTradePaymentTerms more than once. |
+| CII-SR-453 | — | warning, under `xrechnung` in `cii` fatal, under `xrechnung-extension` in `cii` fatal, under `xrechnung-cvd` in `cii` fatal | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:Description more than once. |
+| CII-SR-454 | — | warning, under `xrechnung` in `cii` fatal, under `xrechnung-extension` in `cii` fatal, under `xrechnung-cvd` in `cii` fatal | The trade settlement of an invoice line does not carry ram:ApplicableTradeTax exactly once. |
+| CII-SR-455 | — | fatal | The header trade agreement carries ram:SellerTradeParty/ram:DefinedTradeContact more than once. |
+| CII-SR-456 | — | fatal | The header trade agreement carries ram:BuyerTradeParty/ram:DefinedTradeContact more than once. |
+| CII-SR-457 | — | warning | The header trade agreement carries more than one additional referenced document of type code 50. |
+| CII-SR-458 | — | warning | The header trade agreement carries more than one additional referenced document of type code 130. |
+| CII-SR-459 | — | fatal | The header trade agreement carries ram:SellerTradeParty/ram:URIUniversalCommunication more than once. |
+| CII-SR-460 | — | fatal | The header trade agreement carries ram:BuyerTradeParty/ram:URIUniversalCommunication more than once. |
+| CII-SR-461 | — | fatal | The header trade settlement carries ram:ApplicableTradeTax/ram:TaxPointDate more than once. |
+| CII-SR-462 | — | fatal | The trade taxes carry different value added tax point date codes. |
+| CII-SR-463 | — | fatal | An allowance or charge carries no charge indicator. |
+| CII-SR-464 | — | warning | A payment means carries ram:PayerSpecifiedDebtorFinancialInstitution, which EN 16931 does not use. |
+| CII-SR-465 | — | warning, under `xrechnung` in `cii` fatal, under `xrechnung-extension` in `cii` fatal, under `xrechnung-cvd` in `cii` fatal | The seller contact carries both ram:PersonName and ram:DepartmentName. |
+| CII-SR-466 | — | warning, under `xrechnung` in `cii` fatal, under `xrechnung-extension` in `cii` fatal, under `xrechnung-cvd` in `cii` fatal | The buyer contact carries both ram:PersonName and ram:DepartmentName. |
+| CII-SR-467 | — | fatal | The payment means carry different type codes. |
+| CII-SR-468 | — | fatal | The payment means carry different payment means texts. |
+| CII-SR-469 | — | fatal | The invoice carries more than one remittance information (ram:PaymentReference). |
+| CII-SR-470 | — | fatal | A payment means of type code 30 or 58 carries no payment account identifier. |
+| CII-SR-472 | — | fatal | An allowance or charge carries ram:CategoryTradeTax more than once. |
+| CII-SR-473 | — | fatal | An allowance or charge carries ram:ActualAmount more than once. |
+| CII-SR-474 | — | warning | The trade settlement of an invoice line carries more than one invoice line object identifier (type code 130). |
+| CII-SR-475 | — | warning, under `xrechnung` in `cii` information, under `xrechnung-extension` in `cii` information, under `xrechnung-cvd` in `cii` information | An additional supporting document of type code 916 carries ram:Name more than once. |
+| CII-SR-476 | — | warning, under `xrechnung` in `cii` information, under `xrechnung-extension` in `cii` information, under `xrechnung-cvd` in `cii` information | An additional supporting document of type code 916 carries ram:AttachmentBinaryObject more than once. |
+| CII-SR-477 | — | fatal | The document totals carries ram:LineTotalAmount more than once. |
+| CII-SR-478 | — | fatal | The document totals carries ram:ChargeTotalAmount more than once. |
+| CII-SR-479 | — | fatal | The document totals carries ram:AllowanceTotalAmount more than once. |
+| CII-SR-480 | — | fatal | The document totals carries ram:TaxBasisTotalAmount more than once. |
+| CII-SR-481 | — | fatal | The document totals carries ram:RoundingAmount more than once. |
+| CII-SR-482 | — | fatal | The document totals carries ram:GrandTotalAmount more than once. |
+| CII-SR-483 | — | fatal | The document totals carries ram:InformationAmount more than once. |
+| CII-SR-484 | — | fatal | The document totals carries ram:TotalPrepaidAmount more than once. |
+| CII-SR-485 | — | fatal | The document totals carries ram:TotalDiscountAmount more than once. |
+| CII-SR-486 | — | fatal | The document totals carries ram:TotalAllowanceChargeAmount more than once. |
+| CII-SR-487 | — | fatal | The document totals carries ram:DuePayableAmount more than once. |
+| CII-SR-488 | — | fatal | The document totals carries ram:RetailValueExcludingTaxInformationAmount more than once. |
+| CII-SR-489 | — | fatal | The document totals carries ram:TotalDepositFeeInformationAmount more than once. |
+| CII-SR-490 | — | fatal | The document totals carries ram:ProductValueExcludingTobaccoTaxInformationAmount more than once. |
+| CII-SR-491 | — | fatal | The document totals carries ram:TotalRetailValueInformationAmount more than once. |
+| CII-SR-492 | — | fatal | The document totals carries ram:GrossLineTotalAmount more than once. |
+| CII-SR-493 | — | fatal | The document totals carries ram:NetLineTotalAmount more than once. |
+| CII-SR-494 | — | fatal | The document totals carries ram:NetIncludingTaxesLineTotalAmount more than once. |
+| CII-SR-495 | — | fatal | The invoice carries more than one payment card (ram:ApplicableTradeSettlementFinancialCard). |
+| CII-SR-496 | — | fatal | The invoice carries more than one payer account (ram:PayerPartyDebtorFinancialAccount). |
+| CII-SR-497 | — | fatal | The header trade settlement carries ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID more than once. |
+| CII-DT-001 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeName, which EN 16931 does not use. |
+| CII-DT-002 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeAgencyName, which EN 16931 does not use. |
+| CII-DT-003 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeDataURI, which EN 16931 does not use. |
+| CII-DT-004 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeURI, which EN 16931 does not use. |
+| CII-DT-005 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeID, which EN 16931 does not use. |
+| CII-DT-006 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeAgencyID, which EN 16931 does not use. |
+| CII-DT-007 | — | fatal | The specification identifier, the invoice number, an invoice line identifier or an item seller's identifier carries the attribute schemeVersionID, which EN 16931 does not use. |
+| CII-DT-008 | — | fatal | A type code carries the attribute name, which EN 16931 does not use. |
+| CII-DT-009 | — | fatal | A type code carries the attribute listURI, which EN 16931 does not use. |
+| CII-DT-010 | — | fatal | The invoice type code carries the attribute listID, which EN 16931 does not use. |
+| CII-DT-011 | — | fatal | The invoice type code carries the attribute listAgencyID, which EN 16931 does not use. |
+| CII-DT-012 | — | fatal | The invoice type code carries the attribute listVersionID, which EN 16931 does not use. |
+| CII-DT-013 | — | fatal | The invoice carries the attribute languageID, which EN 16931 does not use. |
+| CII-DT-014 | — | fatal | The invoice carries the attribute languageLocaleID, which EN 16931 does not use. |
+| CII-DT-015 | — | fatal | A referenced document other than an attachment of type code 916 carries ram:URIID. |
+| CII-DT-016 | — | fatal | A referenced document carries ram:StatusCode, which EN 16931 does not use. |
+| CII-DT-017 | — | fatal | A referenced document carries ram:CopyIndicator, which EN 16931 does not use. |
+| CII-DT-018 | — | fatal | A referenced document other than an additional referenced document of type code 50, 130 or 916 carries ram:TypeCode. |
+| CII-DT-019 | — | fatal | A referenced document carries ram:GlobalID, which EN 16931 does not use. |
+| CII-DT-020 | — | fatal | A referenced document carries ram:RevisionID, which EN 16931 does not use. |
+| CII-DT-021 | — | fatal | A referenced document other than an attachment of type code 916 carries ram:Name. |
+| CII-DT-022 | — | fatal | A referenced document other than an attachment of type code 916 carries ram:AttachmentBinaryObject. |
+| CII-DT-023 | — | fatal | A referenced document carries ram:Information, which EN 16931 does not use. |
+| CII-DT-024 | — | fatal | A referenced document other than an invoiced object of type code 130 carries ram:ReferenceTypeCode. |
+| CII-DT-025 | — | fatal | A referenced document carries ram:SectionName, which EN 16931 does not use. |
+| CII-DT-026 | — | fatal | A referenced document carries ram:PreviousRevisionID, which EN 16931 does not use. |
+| CII-DT-027 | — | fatal | A referenced document other than a preceding invoice carries ram:FormattedIssueDateTime. |
+| CII-DT-028 | — | fatal | A referenced document carries ram:EffectiveSpecifiedPeriod, which EN 16931 does not use. |
+| CII-DT-029 | — | fatal | A referenced document carries ram:IssuerTradeParty, which EN 16931 does not use. |
+| CII-DT-030 | — | fatal | A referenced document carries ram:AttachedSpecifiedBinaryFile, which EN 16931 does not use. |
+| CII-DT-031 | — | fatal | An amount carries the attribute currencyID, which EN 16931 does not use. |
+| CII-DT-032 | — | fatal | An amount carries the attribute currencyCodeListVersionID, which EN 16931 does not use. |
+| CII-DT-033 | — | fatal | A quantity carries the attribute unitCode, but no invoiced quantity does. |
+| CII-DT-034 | — | fatal | A quantity carries the attribute unitCodeListID, which EN 16931 does not use. |
+| CII-DT-035 | — | fatal | A quantity carries the attribute unitCodeListAgencyID, which EN 16931 does not use. |
+| CII-DT-036 | — | fatal | A quantity carries the attribute unitCodeListAgencyName, which EN 16931 does not use. |
+| CII-DT-037 | — | fatal | A trade tax carries a type code other than VAT. |
+| CII-DT-038 | — | warning | A trade tax carries ram:CalculatedRate, which EN 16931 does not use. |
+| CII-DT-039 | — | warning | A trade tax carries ram:CalculationSequenceNumeric, which EN 16931 does not use. |
+| CII-DT-040 | — | warning | A trade tax carries ram:BasisQuantity, which EN 16931 does not use. |
+| CII-DT-041 | — | warning | A trade tax outside the header trade settlement carries ram:BasisAmount. |
+| CII-DT-042 | — | warning | A trade tax carries ram:UnitBasisAmount, which EN 16931 does not use. |
+| CII-DT-043 | — | warning | A trade tax carries ram:LineTotalBasisAmount, which EN 16931 does not use. |
+| CII-DT-044 | — | warning | A trade tax carries ram:AllowanceChargeBasisAmount, which EN 16931 does not use. |
+| CII-DT-045 | — | warning | The VAT category code of an invoice line carries the attribute listID, which EN 16931 does not use. |
+| CII-DT-046 | — | warning | The VAT category code of an invoice line carries the attribute listAgencyID, which EN 16931 does not use. |
+| CII-DT-047 | — | warning | The VAT category code of an invoice line carries the attribute listVersionID, which EN 16931 does not use. |
+| CII-DT-048 | — | warning | The VAT category code of an invoice line carries the attribute listURI, which EN 16931 does not use. |
+| CII-DT-049 | — | warning | A trade tax carries ram:CurrencyCode, which EN 16931 does not use. |
+| CII-DT-050 | — | warning | A trade tax carries ram:Jurisdiction, which EN 16931 does not use. |
+| CII-DT-051 | — | warning | A trade tax carries ram:CustomsDutyIndicator, which EN 16931 does not use. |
+| CII-DT-052 | — | warning | A trade tax other than an applicable trade tax carries ram:ExemptionReasonCode. |
+| CII-DT-053 | — | warning | A trade tax carries ram:TaxBasisAllowanceRate, which EN 16931 does not use. |
+| CII-DT-054 | — | warning | A trade tax outside the header trade settlement carries ram:TaxPointDate. |
+| CII-DT-055 | — | warning | A trade tax carries ram:Type, which EN 16931 does not use. |
+| CII-DT-056 | — | warning | A trade tax carries ram:InformationAmount, which EN 16931 does not use. |
+| CII-DT-057 | — | warning | A trade tax carries ram:CategoryName, which EN 16931 does not use. |
+| CII-DT-058 | — | warning | A trade tax outside the header trade settlement carries ram:DueDateTypeCode. |
+| CII-DT-059 | — | warning | A trade tax carries the attribute format on ram:RateApplicablePercent, which EN 16931 does not use. |
+| CII-DT-060 | — | warning | A trade tax carries ram:SpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-061 | — | warning | A trade tax carries ram:ServiceSupplyTradeCountry, which EN 16931 does not use. |
+| CII-DT-062 | — | warning | A trade tax carries ram:BuyerRepayableTaxSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-063 | — | warning | A trade tax carries ram:SellerPayableTaxSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-064 | — | warning | A trade tax carries ram:SellerRefundableTaxSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-065 | — | warning | A trade tax carries ram:BuyerDeductibleTaxSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-066 | — | warning | A trade tax carries ram:BuyerNonDeductibleTaxSpecifiedTradeAccountingAccount, which EN 16931 does not use. |
+| CII-DT-067 | — | warning | A trade tax carries ram:PlaceApplicableTradeLocation, which EN 16931 does not use. |
+| CII-DT-068 | — | fatal | A billing period carries ram:StartDateTime/udt:DateTime, which EN 16931 does not use. |
+| CII-DT-069 | — | fatal | A billing period carries ram:DurationMeasure, which EN 16931 does not use. |
+| CII-DT-070 | — | fatal | A billing period carries ram:InclusiveIndicator, which EN 16931 does not use. |
+| CII-DT-071 | — | fatal | A billing period carries ram:Description, which EN 16931 does not use. |
+| CII-DT-072 | — | fatal | A billing period carries ram:EndDateTime/udt:DateTime, which EN 16931 does not use. |
+| CII-DT-073 | — | fatal | A billing period carries ram:CompleteDateTime, which EN 16931 does not use. |
+| CII-DT-074 | — | fatal | A billing period carries ram:OpenIndicator, which EN 16931 does not use. |
+| CII-DT-075 | — | fatal | A billing period carries ram:SeasonCode, which EN 16931 does not use. |
+| CII-DT-076 | — | fatal | A billing period carries ram:ID, which EN 16931 does not use. |
+| CII-DT-077 | — | fatal | A billing period carries ram:Name, which EN 16931 does not use. |
+| CII-DT-078 | — | fatal | A billing period carries ram:SequenceNumeric, which EN 16931 does not use. |
+| CII-DT-079 | — | fatal | A billing period carries ram:StartDateFlexibilityCode, which EN 16931 does not use. |
+| CII-DT-080 | — | fatal | A billing period carries ram:ContinuousIndicator, which EN 16931 does not use. |
+| CII-DT-081 | — | fatal | A billing period carries ram:PurposeCode, which EN 16931 does not use. |
+| CII-DT-082 | — | fatal | A postal address carries ram:ID, which EN 16931 does not use. |
+| CII-DT-083 | — | fatal | A postal address carries ram:PostOfficeBox, which EN 16931 does not use. |
+| CII-DT-084 | — | fatal | A postal address carries ram:BuildingName, which EN 16931 does not use. |
+| CII-DT-086 | — | fatal | A postal address carries ram:LineFour, which EN 16931 does not use. |
+| CII-DT-087 | — | fatal | A postal address carries ram:LineFive, which EN 16931 does not use. |
+| CII-DT-088 | — | fatal | A postal address carries ram:StreetName, which EN 16931 does not use. |
+| CII-DT-089 | — | fatal | A postal address carries ram:CitySubDivisionName, which EN 16931 does not use. |
+| CII-DT-090 | — | fatal | A postal address carries ram:CountryName, which EN 16931 does not use. |
+| CII-DT-091 | — | fatal | A postal address carries ram:CountrySubDivisionID, which EN 16931 does not use. |
+| CII-DT-092 | — | fatal | A postal address carries ram:AttentionOf, which EN 16931 does not use. |
+| CII-DT-093 | — | fatal | A postal address carries ram:CareOf, which EN 16931 does not use. |
+| CII-DT-094 | — | fatal | A postal address carries ram:BuildingNumber, which EN 16931 does not use. |
+| CII-DT-095 | — | fatal | A postal address carries ram:DepartmentName, which EN 16931 does not use. |
+| CII-DT-096 | — | fatal | A postal address carries ram:AdditionalStreetName, which EN 16931 does not use. |
+| CII-DT-097 | — | fatal | A date of format 102 is not written as YYYYMMDD. |
+| CII-DT-098 | — | warning | A trade tax other than an applicable trade tax carries ram:ExemptionReason. |
+| CII-DT-101 | — | fatal | An identifier carries the attribute schemeName, which EN 16931 does not use. |
+| CII-DT-102 | — | fatal | An identifier carries the attribute schemeAgencyName, which EN 16931 does not use. |
+| CII-DT-103 | — | fatal | An identifier carries the attribute schemeDataURI, which EN 16931 does not use. |
+| CII-DT-104 | — | fatal | An identifier carries the attribute schemeURI, which EN 16931 does not use. |
+| CII-DT-105 | — | fatal | An attached document carries no MIME code (BT-125-1). |
+| CII-DT-106 | — | fatal | An attached document carries no file name (BT-125-2). |
+
+A rule set weighs a rule otherwise where its validator configuration does:
+
+- CII-SR-452 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms only.
+- CII-SR-452 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms only.
+- CII-SR-452 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms only.
+- CII-SR-453 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms text only.
+- CII-SR-453 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms text only.
+- CII-SR-453 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as XRechnung allows one payment terms text only.
+- CII-SR-454 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as an invoice line carries exactly one VAT category.
+- CII-SR-454 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as an invoice line carries exactly one VAT category.
+- CII-SR-454 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as an invoice line carries exactly one VAT category.
+- CII-SR-465 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as the seller contact point (BT-41) is one element.
+- CII-SR-465 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as the seller contact point (BT-41) is one element.
+- CII-SR-465 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as the seller contact point (BT-41) is one element.
+- CII-SR-466 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as the buyer contact point (BT-56) is one element.
+- CII-SR-466 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as the buyer contact point (BT-56) is one element.
+- CII-SR-466 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as the buyer contact point (BT-56) is one element.
+- CII-SR-475 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-4 checks it there.
+- CII-SR-475 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-4 checks it there.
+- CII-SR-475 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-4 checks it there.
+- CII-SR-476 under `xrechnung` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-5 checks it there.
+- CII-SR-476 under `xrechnung-extension` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-5 checks it there.
+- CII-SR-476 under `xrechnung-cvd` in `cii`: The XRechnung validator configuration weighs it so, as BR-TMP-5 checks it there.
+
 ## XRechnung rules
 
 Taken from XRechnung Schematron and checked under the rule sets `xrechnung`, `xrechnung-extension`, `xrechnung-cvd`.

@@ -100,6 +100,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lines (UBL-CR-646) as an error, as the KoSIT validator does, and
   XRechnung Extension accepts them and third party payments as information.
   See the [rules page](docs/reference/modules/e-invoicing/rules.md).
+- The e-invoicing module also checks the 587 syntax rules of EN 16931 for
+  CII (CII-SR, CII-DT): an element or attribute of CII that EN 16931 does
+  not use is reported, as a warning or an error as the rule weighs it, and
+  an element that EN 16931 allows once must not repeat. Under XRechnung,
+  repeated payment terms, a line without exactly one VAT category and a
+  contact with both a person and a department name are errors, as the
+  KoSIT validator weighs them. See the
+  [rules page](docs/reference/modules/e-invoicing/rules.md).
 
 ### Changed
 

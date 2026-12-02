@@ -101,9 +101,10 @@ checks their checksums. The configuration bundles the EN 16931 schematron
 under EUPL-1.2, so none of it is in the repository. Rule IDs of the module's
 own, `EINV-*`, have no counterpart at KoSIT and are left out.
 
-Rules the module does not implement yet are listed in
-`NotYetImplementedRules`, and the comparison leaves them out. The list holds
-only rules KoSIT actually fires on an instance, and it only shrinks: the
-test fails while the module fires a listed rule, or while KoSIT no longer
-fires one on any instance. A rule ticket deletes the lines of the rules it
-implements.
+The KoSIT configuration may bundle an older version of the EN 16931
+validation artefacts than the module implements. Rules KoSIT fires on an
+instance only because of that difference are listed in
+`BundledVersionDifferences`, each with the change that explains it, and the
+comparison leaves them out. The list only shrinks: the test fails while the
+module fires a listed rule, or while KoSIT no longer fires one on any
+instance, as it will once the configuration bundles the newer version.
