@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/raisr/devkit",
-  "version": { "commit": "807644c", "date": "2026-11-15" },
+  "version": { "commit": "b30ce2a", "date": "2026-12-02" },
   "bootstrappedAt": "2026-10-19",
   "flavors": { "stacks": ["dotnet-core"], "forge": "github" },
   "files": [
@@ -34,7 +34,7 @@
     { "path": "AGENTS.dotnet-core.md", "from": "stacks/dotnet-core/AGENTS.dotnet-core.md", "mode": "managed", "hash": "ed447902cdf8bfee941ae443b5c1bac17381f50b" },
     { "path": ".editorconfig", "from": "stacks/dotnet-core/editorconfig.block", "mode": "block", "hash": "6d4915be3c278f8a6ffc01f6153eda3f63236449", "marker": "devkit:stack/dotnet-core" },
     { "path": ".devkit/gates.sh", "from": "stacks/dotnet-core/templates/gates.sh", "mode": "template", "hash": "73726345500f77a1e2970388fdb05908e5731a98" },
-    { "path": "src/Directory.Build.props", "from": "stacks/dotnet-core/templates/Directory.Build.props", "mode": "template", "hash": "a085eac0260783ff4ef91a44450de23fe7dc159d" },
+    { "path": "src/Directory.Build.props", "from": "stacks/dotnet-core/templates/Directory.Build.props", "mode": "template", "hash": "2a7632ebf9297a3996166b5c9be798175c27e9ef" },
     { "path": ".devkit/generate-third-party-notices.cs", "from": "stacks/dotnet-core/templates/generate-third-party-notices.cs", "mode": "template", "hash": "52a587e49d750aa4aedd97883bb46007f4bf5bc2" },
     { "path": ".devkit/third-party-notices.overrides.json", "from": "stacks/dotnet-core/templates/third-party-notices.overrides.json", "mode": "template", "hash": "e5c4db7d63081d23364049b0369198c8176d3458" },
     { "path": ".devkit/licenses/MIT.txt", "from": "stacks/dotnet-core/templates/licenses/MIT.txt", "mode": "template", "hash": "5a8ce07945017e14121b2d3a867477497d42328b" },
@@ -49,7 +49,7 @@
     { "path": "src/Tests/Architecture.Tests/ReferenceTests.cs", "from": "stacks/dotnet-core/templates/Architecture.Tests/ReferenceTests.cs", "mode": "template", "hash": "6948bec8791640fbccca1a293167d7deed498969" },
     { "path": "src/Tests/Architecture.Tests/SolutionTree.cs", "from": "stacks/dotnet-core/templates/Architecture.Tests/SolutionTree.cs", "mode": "template", "hash": "d4e63b976eddedee94ca30cdbeed3e296732c2ca" },
     { "path": "AGENTS.github.md", "from": "forges/github/AGENTS.github.md", "mode": "managed", "hash": "2e7f333332f4691702c33ec46d156d998fc618e9" },
-    { "path": ".devkit/forge.sh", "from": "forges/github/forge.sh", "mode": "managed", "hash": "fbd27a96019030a0822cc64036bd8fe2d58faca3" }
+    { "path": ".devkit/forge.sh", "from": "forges/github/forge.sh", "mode": "managed", "hash": "4aa34a10486e12a534314177afc12ae620ce944c" }
   ],
   "deviations": []
 }
