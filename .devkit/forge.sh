@@ -108,6 +108,24 @@ forge_pr_view() {
     -q '"#\(.number) state=\(.state) draft=\(.isDraft) review=\(.reviewDecision)\n\(.url)"'
 }
 
+# forge_pr_list_open -> "<number>|<branch>|<check state>|<title>", one line per
+# open pull request, whoever opened it. The check state is one of success,
+# failure, pending or none, the same words on every forge: failure as soon as
+# one check failed, success when all passed - a skipped or neutral check counts
+# as passed, as GitHub counts it - none without checks, pending otherwise.
+forge_pr_list_open() {
+  gh pr list --state open --limit 1000 \
+    --json number,headRefName,statusCheckRollup,title -q '
+      def result: if .__typename == "CheckRun" then .conclusion else .state end;
+      def checks:
+        if length == 0 then "none"
+        elif any(.[]; result | IN("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED",
+                                  "ACTION_REQUIRED", "STARTUP_FAILURE")) then "failure"
+        elif all(.[]; result | IN("SUCCESS", "NEUTRAL", "SKIPPED")) then "success"
+        else "pending" end;
+      .[] | "\(.number)|\(.headRefName)|\(.statusCheckRollup | checks)|\(.title)"'
+}
+
 # forge_pr_body <branch or number> -> raw body
 forge_pr_body() {
   gh pr view "$1" --json body -q .body
