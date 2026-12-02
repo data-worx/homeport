@@ -11,7 +11,8 @@ and, for XRechnung, the rules of XRechnung.
 
 To get the content of the invoice as well, in the semantic model of
 EN 16931, send it to `read` instead: see
-[reading an invoice](reading-an-invoice.md).
+[reading an invoice](reading-an-invoice.md). The module as a whole is
+described in [the e-invoicing module](e-invoicing.md).
 
 ## The request
 
@@ -62,38 +63,11 @@ document lists them too.
 
 ## Rule sets
 
-The specification identifier decides the rule set, compared exactly. The
-ZUGFeRD / Factur-X profiles EN 16931 and XRECHNUNG carry the identifiers of
-EN 16931 and XRechnung, so a PDF of either reports `en16931` or `xrechnung`.
-
-| `ruleSet` | Version | Specification identifier (BT-24) | Valid for issue dates |
-|---|---|---|---|
-| `en16931` | `2017` | `urn:cen.eu:en16931:2017` | any |
-| `xrechnung` | `3.0` | `urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0` | from 2023-08-01 |
-| `xrechnung` | `2.3` | `urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_2.3` | 2023-08-01 to 2024-01-31 |
-| `xrechnung-extension` | `3.0` | `…xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0` | from 2023-08-01 |
-| `xrechnung-extension` | `2.3` | `…xrechnung_2.3#conformant#urn:xoev-de:kosit:extension:xrechnung_2.3` | 2023-08-01 to 2024-01-31 |
-| `xrechnung-cvd` | `0.9` | `…xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9` | any |
-| `factur-x-basic` | `1.0` | `urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic` | any |
-| `factur-x-extended` | `1.0` | `urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended` | any |
-
-The windows are those [xeinkauf.de](https://xeinkauf.de/xrechnung/versionen-und-bundles/)
-states; the module keeps the current and the previous version of each line.
-The issue date (BT-2) decides, not the day you send the document.
-
-These documents are invoices, but no e-invoice under EN 16931, and get the
-verdict `not-an-e-invoice`, with `200`:
-
-| Document | Specification identifier |
-|---|---|
-| ZUGFeRD / Factur-X MINIMUM | `urn:factur-x.eu:1p0:minimum` |
-| ZUGFeRD / Factur-X BASIC WL | `urn:factur-x.eu:1p0:basicwl` |
-| ZUGFeRD 1.0 | root element `CrossIndustryDocument` in `urn:ferd:CrossIndustryDocument:invoice:1p0` |
-
-An unknown identifier that starts with `urn:cen.eu:en16931:2017` is checked
-against `en16931` alone, with a warning. Any other identifier, or none, is
-answered with
-[`unknown-rule-set`](../reference/modules/e-invoicing/problems/unknown-rule-set.md).
+The specification identifier (BT-24) decides the rule set, compared
+exactly. Which rule sets and versions the module knows, the issue dates each
+version is valid for, and which documents get the verdict
+`not-an-e-invoice` are listed under
+[rule sets](e-invoicing.md#rule-sets) on the module's overview.
 
 ## Findings
 
