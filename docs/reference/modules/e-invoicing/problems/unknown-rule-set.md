@@ -13,7 +13,7 @@ BT-24 is `cbc:CustomizationID` in UBL and
 in CII. The module compares it exactly, case included:
 
 - An identifier the module knows selects its rule set and version, as
-  [validating an invoice](../../../../api-consumers/validating-an-invoice.md#rule-sets)
+  [the e-invoicing module](../../../../api-consumers/e-invoicing.md#rule-sets)
   lists them.
 - An unknown identifier that starts with `urn:cen.eu:en16931:2017` is a
   specification of EN 16931 the module does not know, such as an older

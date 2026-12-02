@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Homeport.Modules.EInvoicing.Domain.RuleSets;
 using Homeport.Testing;
 
@@ -72,6 +74,47 @@ public sealed class RuleSetCatalogTests
         {
             Assert.Contains(Standards(), standard => standard is { Name: "XRechnung", Version: "3.0" });
         }
+
+        [Fact]
+        public void Is_Listed_Version_By_Version_On_The_Overview_Page()
+        {
+            var listed = Regex.Matches(OverviewPage(), @"^\| `(?<ruleSet>[a-z0-9-]+)` \| `(?<version>[^`]+)` \| `(?<id>[^`]+)` \| (?<from>[^ |]+) \| (?<until>[^ |]+) \|$", RegexOptions.Multiline)
+                .Select(match => string.Join(' ', match.Groups["id"].Value, match.Groups["ruleSet"].Value, match.Groups["version"].Value, match.Groups["from"].Value, match.Groups["until"].Value))
+                .Order(StringComparer.Ordinal);
+
+            var expected = catalog.RuleSets
+                .Select(version => string.Join(' ', version.CustomizationId, NameOf(version.RuleSet), version.Version, DateOf(version.ValidFrom), DateOf(version.ValidUntil)))
+                .Order(StringComparer.Ordinal);
+
+            Assert.Equal(expected, listed);
+        }
+
+        [Fact]
+        public void Lists_Every_Specification_Of_No_E_Invoice_On_The_Overview_Page()
+        {
+            var listed = Regex.Matches(OverviewPage(), @"^\| [^`|]+ \| `(?<id>urn:[^`]+)` \|$", RegexOptions.Multiline)
+                .Select(match => match.Groups["id"].Value)
+                .Order(StringComparer.Ordinal);
+
+            Assert.Equal(catalog.NotAnEInvoice.Select(specification => specification.CustomizationId).Order(StringComparer.Ordinal), listed);
+        }
+
+        private static string OverviewPage() =>
+            File.ReadAllText(Path.Combine(RepositoryRoot.Find(), "docs", "api-consumers", "e-invoicing.md"));
+
+        private static string NameOf(RuleSet ruleSet) => ruleSet switch
+        {
+            RuleSet.En16931 => "en16931",
+            RuleSet.XRechnung => "xrechnung",
+            RuleSet.XRechnungExtension => "xrechnung-extension",
+            RuleSet.XRechnungCvd => "xrechnung-cvd",
+            RuleSet.FacturXBasic => "factur-x-basic",
+            RuleSet.FacturXExtended => "factur-x-extended",
+            _ => throw new ArgumentOutOfRangeException(nameof(ruleSet), ruleSet, "A rule set without a name on the page."),
+        };
+
+        private static string DateOf(DateOnly? date) =>
+            date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "—";
 
         private static List<Standard> Standards()
         {

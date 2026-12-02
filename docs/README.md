@@ -24,6 +24,7 @@ Arranged by reader. A directory exists once it has its first document.
 | [`operators/logging.md`](operators/logging.md) | What Homeport logs at which level, and how to change the level |
 | [`operators/tracing.md`](operators/tracing.md) | The trace of a request from the gateway to metering, the span attributes and the request metrics |
 | [`operators/api-docs.md`](operators/api-docs.md) | Switching the consolidated API docs on with `Gateway:Docs:Enabled`, what they expose and where they come from |
+| [`operators/e-invoicing.md`](operators/e-invoicing.md) | Running the e-invoicing module: that it stores nothing, what it needs, its configuration, usage, health and logs |
 
 ## Module developers — building a module on the contract and the SDK
 
@@ -46,6 +47,7 @@ Arranged by reader. A directory exists once it has its first document.
 | [`api-consumers/errors.md`](api-consumers/errors.md) | The error format, and what the gateway does to a module's errors |
 | [`api-consumers/rate-limits.md`](api-consumers/rate-limits.md) | The rate limit of your tenant's plan, the RateLimit headers, and `429` with `Retry-After` |
 | [`api-consumers/reading-usage.md`](api-consumers/reading-usage.md) | Reading your tenant's usage per hour or day from `/platform/v1/usage`, as JSON or CSV |
+| [`api-consumers/e-invoicing.md`](api-consumers/e-invoicing.md) | The e-invoicing module at a glance: its two endpoints with a request and a response each, the rule sets and versions it supports, what it checks and what it rejects |
 | [`api-consumers/validating-an-invoice.md`](api-consumers/validating-an-invoice.md) | Validating a received invoice with the e-invoicing module: the request, the report, rejected documents and what it counts |
 | [`api-consumers/reading-an-invoice.md`](api-consumers/reading-an-invoice.md) | Reading a received invoice into the EN 16931 model with the e-invoicing module: the request, the response, how each syntax maps, and every field with its business term |
 | [`api-consumers/api-docs.md`](api-consumers/api-docs.md) | The consolidated API docs at `/platform/docs`, and trying a request with a token from `curl` |

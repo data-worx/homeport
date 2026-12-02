@@ -19,7 +19,7 @@ namespace is no UBL invoice.
 A ZUGFeRD 1.0 invoice, root element `CrossIndustryDocument` in the namespace
 `urn:ferd:CrossIndustryDocument:invoice:1p0`, does not get this problem: it
 is answered with `200` and the verdict `not-an-e-invoice`, as
-[validating an invoice](../../../../api-consumers/validating-an-invoice.md#rule-sets)
+[the e-invoicing module](../../../../api-consumers/e-invoicing.md#rule-sets)
 describes.
 
 ```json
