@@ -33,7 +33,7 @@ public sealed class ValidationControllerKositTests
         {
             var document = TestSuiteInvoices.Bytes(name);
 
-            var expected = (await kosit.ValidateAsync(document)).Rules.Except(NotYetImplementedRules.All).Order(StringComparer.Ordinal);
+            var expected = (await kosit.ValidateAsync(document)).Rules.Except(BundledVersionDifferences.All).Order(StringComparer.Ordinal);
             // KoSIT's report names each rule once, however often it fires.
             var actual = (await ModuleRulesAsync(document)).Where(rule => !rule.StartsWith(ModuleRulePrefix, StringComparison.Ordinal)).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
 
@@ -42,11 +42,11 @@ public sealed class ValidationControllerKositTests
 
         [Theory]
         [MemberData(nameof(TestSuite))]
-        public async Task Fires_No_Rule_Listed_As_Not_Yet_Implemented(string name)
+        public async Task Fires_No_Rule_Listed_As_A_Bundled_Version_Difference(string name)
         {
             var fired = await ModuleRulesAsync(TestSuiteInvoices.Bytes(name));
 
-            Assert.Empty(fired.Intersect(NotYetImplementedRules.All));
+            Assert.Empty(fired.Intersect(BundledVersionDifferences.All));
         }
 
         [Theory]
@@ -62,7 +62,7 @@ public sealed class ValidationControllerKositTests
         }
 
         [Fact]
-        public async Task Lists_Only_Rules_KoSIT_Still_Fires_As_Not_Yet_Implemented()
+        public async Task Lists_Only_Rules_KoSIT_Still_Fires_As_Bundled_Version_Differences()
         {
             var fired = new HashSet<string>(StringComparer.Ordinal);
             foreach (var name in TestSuiteInvoices.Names)
@@ -70,7 +70,7 @@ public sealed class ValidationControllerKositTests
                 fired.UnionWith((await kosit.ValidateAsync(TestSuiteInvoices.Bytes(name))).Rules);
             }
 
-            Assert.Empty(NotYetImplementedRules.All.Except(fired));
+            Assert.Empty(BundledVersionDifferences.All.Except(fired));
         }
 
         private async Task<IReadOnlyList<string>> ModuleRulesAsync(byte[] document)

@@ -144,6 +144,71 @@ public sealed class RuleCatalogTests
             "UBL-SR-51", "UBL-SR-52", "UBL-SR-53", "UBL-SR-54", "UBL-SR-55", "UBL-SR-56", "UBL-SR-57", "UBL-SR-58",
         ];
 
+        // The rule IDs `CII-SR-` and `CII-DT-` of the same artefacts, in their
+        // preprocessed schematron of CII.
+        private static readonly string[] CiiSyntaxRuleIds =
+        [
+            "CII-SR-001", "CII-SR-002", "CII-SR-003", "CII-SR-04", "CII-SR-05", "CII-SR-006", "CII-SR-007", "CII-SR-008", "CII-SR-009", "CII-SR-010",
+            "CII-SR-011", "CII-SR-012", "CII-SR-013", "CII-SR-014", "CII-SR-015", "CII-SR-016", "CII-SR-017", "CII-SR-018", "CII-SR-019", "CII-SR-020",
+            "CII-SR-021", "CII-SR-022", "CII-SR-023", "CII-SR-024", "CII-SR-025", "CII-SR-026", "CII-SR-027", "CII-SR-028", "CII-SR-030", "CII-SR-032",
+            "CII-SR-033", "CII-SR-034", "CII-SR-035", "CII-SR-036", "CII-SR-037", "CII-SR-038", "CII-SR-039", "CII-SR-040", "CII-SR-041", "CII-SR-042",
+            "CII-SR-043", "CII-SR-044", "CII-SR-045", "CII-SR-046", "CII-SR-048", "CII-SR-049", "CII-SR-050", "CII-SR-051", "CII-SR-052", "CII-SR-053",
+            "CII-SR-054", "CII-SR-055", "CII-SR-056", "CII-SR-057", "CII-SR-058", "CII-SR-059", "CII-SR-060", "CII-SR-061", "CII-SR-062", "CII-SR-063",
+            "CII-SR-064", "CII-SR-065", "CII-SR-066", "CII-SR-067", "CII-SR-068", "CII-SR-069", "CII-SR-070", "CII-SR-071", "CII-SR-072", "CII-SR-073",
+            "CII-SR-074", "CII-SR-075", "CII-SR-076", "CII-SR-077", "CII-SR-078", "CII-SR-079", "CII-SR-080", "CII-SR-081", "CII-SR-082", "CII-SR-083",
+            "CII-SR-084", "CII-SR-085", "CII-SR-086", "CII-SR-087", "CII-SR-088", "CII-SR-089", "CII-SR-090", "CII-SR-091", "CII-SR-092", "CII-SR-093",
+            "CII-SR-094", "CII-SR-095", "CII-SR-096", "CII-SR-097", "CII-SR-098", "CII-SR-099", "CII-SR-100", "CII-SR-101", "CII-SR-102", "CII-SR-103",
+            "CII-SR-104", "CII-SR-105", "CII-SR-106", "CII-SR-107", "CII-SR-108", "CII-SR-109", "CII-SR-110", "CII-SR-111", "CII-SR-112", "CII-SR-113",
+            "CII-SR-114", "CII-SR-115", "CII-SR-116", "CII-SR-117", "CII-SR-118", "CII-SR-119", "CII-SR-120", "CII-SR-121", "CII-SR-122", "CII-SR-123",
+            "CII-SR-124", "CII-SR-125", "CII-SR-126", "CII-SR-127", "CII-SR-128", "CII-SR-129", "CII-SR-130", "CII-SR-131", "CII-SR-132", "CII-SR-133",
+            "CII-SR-134", "CII-SR-135", "CII-SR-136", "CII-SR-138", "CII-SR-139", "CII-SR-140", "CII-SR-141", "CII-SR-142", "CII-SR-143", "CII-SR-144",
+            "CII-SR-145", "CII-SR-146", "CII-SR-147", "CII-SR-148", "CII-SR-149", "CII-SR-150", "CII-SR-151", "CII-SR-152", "CII-SR-153", "CII-SR-154",
+            "CII-SR-155", "CII-SR-156", "CII-SR-157", "CII-SR-158", "CII-SR-159", "CII-SR-160", "CII-SR-161", "CII-SR-162", "CII-SR-163", "CII-SR-164",
+            "CII-SR-165", "CII-SR-166", "CII-SR-167", "CII-SR-168", "CII-SR-169", "CII-SR-170", "CII-SR-171", "CII-SR-172", "CII-SR-173", "CII-SR-174",
+            "CII-SR-175", "CII-SR-176", "CII-SR-177", "CII-SR-178", "CII-SR-179", "CII-SR-180", "CII-SR-181", "CII-SR-182", "CII-SR-183", "CII-SR-184",
+            "CII-SR-185", "CII-SR-186", "CII-SR-187", "CII-SR-188", "CII-SR-189", "CII-SR-190", "CII-SR-191", "CII-SR-192", "CII-SR-193", "CII-SR-194",
+            "CII-SR-195", "CII-SR-196", "CII-SR-197", "CII-SR-198", "CII-SR-199", "CII-SR-200", "CII-SR-201", "CII-SR-202", "CII-SR-203", "CII-SR-204",
+            "CII-SR-205", "CII-SR-206", "CII-SR-207", "CII-SR-208", "CII-SR-209", "CII-SR-210", "CII-SR-212", "CII-SR-213", "CII-SR-214", "CII-SR-215",
+            "CII-SR-216", "CII-SR-217", "CII-SR-218", "CII-SR-219", "CII-SR-220", "CII-SR-221", "CII-SR-222", "CII-SR-223", "CII-SR-224", "CII-SR-225",
+            "CII-SR-226", "CII-SR-227", "CII-SR-228", "CII-SR-229", "CII-SR-230", "CII-SR-231", "CII-SR-232", "CII-SR-233", "CII-SR-234", "CII-SR-235",
+            "CII-SR-236", "CII-SR-237", "CII-SR-238", "CII-SR-239", "CII-SR-240", "CII-SR-241", "CII-SR-242", "CII-SR-243", "CII-SR-244", "CII-SR-245",
+            "CII-SR-246", "CII-SR-247", "CII-SR-248", "CII-SR-249", "CII-SR-250", "CII-SR-251", "CII-SR-252", "CII-SR-254", "CII-SR-255", "CII-SR-256",
+            "CII-SR-257", "CII-SR-258", "CII-SR-259", "CII-SR-260", "CII-SR-261", "CII-SR-262", "CII-SR-263", "CII-SR-264", "CII-SR-265", "CII-SR-266",
+            "CII-SR-267", "CII-SR-268", "CII-SR-269", "CII-SR-270", "CII-SR-271", "CII-SR-272", "CII-SR-273", "CII-SR-274", "CII-SR-275", "CII-SR-276",
+            "CII-SR-277", "CII-SR-278", "CII-SR-279", "CII-SR-280", "CII-SR-281", "CII-SR-282", "CII-SR-283", "CII-SR-284", "CII-SR-285", "CII-SR-286",
+            "CII-SR-287", "CII-SR-288", "CII-SR-289", "CII-SR-290", "CII-SR-291", "CII-SR-292", "CII-SR-293", "CII-SR-294", "CII-SR-295", "CII-SR-296",
+            "CII-SR-297", "CII-SR-298", "CII-SR-299", "CII-SR-300", "CII-SR-301", "CII-SR-302", "CII-SR-303", "CII-SR-304", "CII-SR-305", "CII-SR-306",
+            "CII-SR-307", "CII-SR-308", "CII-SR-309", "CII-SR-310", "CII-SR-311", "CII-SR-312", "CII-SR-313", "CII-SR-314", "CII-SR-315", "CII-SR-316",
+            "CII-SR-317", "CII-SR-318", "CII-SR-319", "CII-SR-320", "CII-SR-321", "CII-SR-322", "CII-SR-323", "CII-SR-324", "CII-SR-325", "CII-SR-326",
+            "CII-SR-327", "CII-SR-328", "CII-SR-329", "CII-SR-330", "CII-SR-331", "CII-SR-332", "CII-SR-333", "CII-SR-334", "CII-SR-335", "CII-SR-336",
+            "CII-SR-337", "CII-SR-338", "CII-SR-339", "CII-SR-340", "CII-SR-341", "CII-SR-342", "CII-SR-344", "CII-SR-345", "CII-SR-346", "CII-SR-347",
+            "CII-SR-348", "CII-SR-349", "CII-SR-350", "CII-SR-351", "CII-SR-352", "CII-SR-353", "CII-SR-354", "CII-SR-355", "CII-SR-356", "CII-SR-357",
+            "CII-SR-358", "CII-SR-359", "CII-SR-360", "CII-SR-361", "CII-SR-362", "CII-SR-363", "CII-SR-364", "CII-SR-365", "CII-SR-366", "CII-SR-367",
+            "CII-SR-368", "CII-SR-369", "CII-SR-370", "CII-SR-371", "CII-SR-372", "CII-SR-373", "CII-SR-375", "CII-SR-376", "CII-SR-377", "CII-SR-378",
+            "CII-SR-379", "CII-SR-380", "CII-SR-381", "CII-SR-382", "CII-SR-384", "CII-SR-385", "CII-SR-386", "CII-SR-388", "CII-SR-389", "CII-SR-390",
+            "CII-SR-391", "CII-SR-392", "CII-SR-393", "CII-SR-394", "CII-SR-395", "CII-SR-396", "CII-SR-397", "CII-SR-398", "CII-SR-399", "CII-SR-400",
+            "CII-SR-401", "CII-SR-402", "CII-SR-404", "CII-SR-405", "CII-SR-406", "CII-SR-407", "CII-SR-408", "CII-SR-409", "CII-SR-411", "CII-SR-412",
+            "CII-SR-413", "CII-SR-414", "CII-SR-415", "CII-SR-416", "CII-SR-417", "CII-SR-418", "CII-SR-419", "CII-SR-420", "CII-SR-421", "CII-SR-422",
+            "CII-SR-423", "CII-SR-424", "CII-SR-425", "CII-SR-426", "CII-SR-427", "CII-SR-428", "CII-SR-429", "CII-SR-430", "CII-SR-431", "CII-SR-432",
+            "CII-SR-433", "CII-SR-434", "CII-SR-435", "CII-SR-436", "CII-SR-437", "CII-SR-438", "CII-SR-439", "CII-SR-440", "CII-SR-441", "CII-SR-442",
+            "CII-SR-443", "CII-SR-444", "CII-SR-445", "CII-SR-446", "CII-SR-447", "CII-SR-448", "CII-SR-449", "CII-SR-450", "CII-SR-451", "CII-SR-452",
+            "CII-SR-453", "CII-SR-454", "CII-SR-455", "CII-SR-456", "CII-SR-457", "CII-SR-458", "CII-SR-459", "CII-SR-460", "CII-SR-461", "CII-SR-462",
+            "CII-SR-463", "CII-SR-464", "CII-SR-465", "CII-SR-466", "CII-SR-467", "CII-SR-468", "CII-SR-469", "CII-SR-470", "CII-SR-472", "CII-SR-473",
+            "CII-SR-474", "CII-SR-475", "CII-SR-476", "CII-SR-477", "CII-SR-478", "CII-SR-479", "CII-SR-480", "CII-SR-481", "CII-SR-482", "CII-SR-483",
+            "CII-SR-484", "CII-SR-485", "CII-SR-486", "CII-SR-487", "CII-SR-488", "CII-SR-489", "CII-SR-490", "CII-SR-491", "CII-SR-492", "CII-SR-493",
+            "CII-SR-494", "CII-SR-495", "CII-SR-496", "CII-SR-497", "CII-DT-001", "CII-DT-002", "CII-DT-003", "CII-DT-004", "CII-DT-005", "CII-DT-006",
+            "CII-DT-007", "CII-DT-008", "CII-DT-009", "CII-DT-010", "CII-DT-011", "CII-DT-012", "CII-DT-013", "CII-DT-014", "CII-DT-015", "CII-DT-016",
+            "CII-DT-017", "CII-DT-018", "CII-DT-019", "CII-DT-020", "CII-DT-021", "CII-DT-022", "CII-DT-023", "CII-DT-024", "CII-DT-025", "CII-DT-026",
+            "CII-DT-027", "CII-DT-028", "CII-DT-029", "CII-DT-030", "CII-DT-031", "CII-DT-032", "CII-DT-033", "CII-DT-034", "CII-DT-035", "CII-DT-036",
+            "CII-DT-037", "CII-DT-038", "CII-DT-039", "CII-DT-040", "CII-DT-041", "CII-DT-042", "CII-DT-043", "CII-DT-044", "CII-DT-045", "CII-DT-046",
+            "CII-DT-047", "CII-DT-048", "CII-DT-049", "CII-DT-050", "CII-DT-051", "CII-DT-052", "CII-DT-053", "CII-DT-054", "CII-DT-055", "CII-DT-056",
+            "CII-DT-057", "CII-DT-058", "CII-DT-059", "CII-DT-060", "CII-DT-061", "CII-DT-062", "CII-DT-063", "CII-DT-064", "CII-DT-065", "CII-DT-066",
+            "CII-DT-067", "CII-DT-068", "CII-DT-069", "CII-DT-070", "CII-DT-071", "CII-DT-072", "CII-DT-073", "CII-DT-074", "CII-DT-075", "CII-DT-076",
+            "CII-DT-077", "CII-DT-078", "CII-DT-079", "CII-DT-080", "CII-DT-081", "CII-DT-082", "CII-DT-083", "CII-DT-084", "CII-DT-086", "CII-DT-087",
+            "CII-DT-088", "CII-DT-089", "CII-DT-090", "CII-DT-091", "CII-DT-092", "CII-DT-093", "CII-DT-094", "CII-DT-095", "CII-DT-096", "CII-DT-097",
+            "CII-DT-098", "CII-DT-101", "CII-DT-102", "CII-DT-103", "CII-DT-104", "CII-DT-105", "CII-DT-106",
+        ];
+
         // The rule IDs `BR-DE-`, `BR-DE-TMP-` and `BR-TMP-` but BR-TMP-CVD-01 of the
         // XRechnung schematron, tag v2.6.0, in its schematron of UBL or of CII.
         private static readonly string[] XRechnungRuleIds =
@@ -194,6 +259,10 @@ public sealed class RuleCatalogTests
         [Fact]
         public void Lists_The_Ubl_Syntax_Rules_Of_The_Validation_Artefacts() =>
             Assert.Equal(UblSyntaxRuleIds, Catalog.Rules.Where(rule => rule.Group == "EN 16931 UBL syntax rules").Select(rule => rule.Id));
+
+        [Fact]
+        public void Lists_The_Cii_Syntax_Rules_Of_The_Validation_Artefacts() =>
+            Assert.Equal(CiiSyntaxRuleIds, Catalog.Rules.Where(rule => rule.Group == "EN 16931 CII syntax rules").Select(rule => rule.Id));
 
         [Fact]
         public void Lists_The_Rules_Of_The_XRechnung_Schematron() =>
@@ -347,13 +416,33 @@ public sealed class RuleCatalogTests
                     rule.SeverityIn(InvoiceSyntax.UblInvoice, RuleSet.XRechnung)));
         }
 
+        [Theory]
+        [InlineData("CII-SR-452", FindingSeverity.Fatal)]
+        [InlineData("CII-SR-453", FindingSeverity.Fatal)]
+        [InlineData("CII-SR-454", FindingSeverity.Fatal)]
+        [InlineData("CII-SR-465", FindingSeverity.Fatal)]
+        [InlineData("CII-SR-466", FindingSeverity.Fatal)]
+        [InlineData("CII-SR-475", FindingSeverity.Information)]
+        [InlineData("CII-SR-476", FindingSeverity.Information)]
+        public void Weighs_A_Cii_Syntax_Rule_As_The_XRechnung_Configurations_Do(string id, FindingSeverity severity)
+        {
+            var rule = Catalog.Rules.Single(rule => rule.Id == id);
+
+            Assert.Equal(
+                (FindingSeverity.Warning, severity, severity, severity),
+                (rule.SeverityIn(InvoiceSyntax.Cii, RuleSet.En16931),
+                    rule.SeverityIn(InvoiceSyntax.Cii, RuleSet.XRechnung),
+                    rule.SeverityIn(InvoiceSyntax.Cii, RuleSet.XRechnungExtension),
+                    rule.SeverityIn(InvoiceSyntax.Cii, RuleSet.XRechnungCvd)));
+        }
+
         [Fact]
         public void Gives_A_Reason_For_Every_Override() =>
             Assert.All(Catalog.Rules.SelectMany(rule => rule.Overrides), entry => Assert.False(string.IsNullOrWhiteSpace(entry.Reason)));
 
         [Fact]
         public void Names_A_Business_Term_For_Every_Semantic_Rule_Of_EN_16931() =>
-            Assert.All(En16931Rules.Where(rule => rule.Group != "EN 16931 UBL syntax rules"), rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
+            Assert.All(En16931Rules.Where(rule => rule.Group is not "EN 16931 UBL syntax rules" and not "EN 16931 CII syntax rules"), rule => Assert.Matches("^B[TG]-[0-9]+$", rule.BusinessTerm));
 
         [Fact]
         public void Names_Only_Business_Terms_Of_EN_16931() =>
