@@ -124,7 +124,7 @@ public static class Program
         var rabbitMqEndpoint = rabbitMq.Resource.PrimaryEndpoint;
 
         var valkey = builder.AddValkey("valkey")
-            .WithImageTag("9.2-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882");
+            .WithImageTag("9.2-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66");
 
         // Development and tests only. An operator brings their own identity
         // provider (ADR-0006), so the compose file runs Keycloak in development
