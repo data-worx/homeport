@@ -21,8 +21,8 @@ asset change; the `notices` gate fails while it is stale.
 
 | Package | Version | Licence | Copyright |
 |---|---|---|---|
-| Aspire.Npgsql.EntityFrameworkCore.PostgreSQL | 13.6.5 | MIT | © Microsoft Corporation. All rights reserved. |
-| Aspire.StackExchange.Redis | 17.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
+| Aspire.Npgsql.EntityFrameworkCore.PostgreSQL | 17.0.1 | MIT | © Microsoft Corporation. All rights reserved. |
+| Aspire.StackExchange.Redis | 17.0.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | AspNetCore.HealthChecks.Redis | 9.0.0 | Apache-2.0 | — not declared by the package |
 | Cronos | 0.11.0 | MIT | Copyright © 2016–2025 Hangfire OÜ. |
 | FastExpressionCompiler | 5.4.1 | MIT | Copyright © 2016-2026 Maksim Volkau |
@@ -46,14 +46,14 @@ asset change; the `notices` gate fails while it is stale.
 | Microsoft.CodeAnalysis.VisualBasic | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.CodeAnalysis.VisualBasic.Workspaces | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.CodeAnalysis.Workspaces.Common | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.EntityFrameworkCore | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.EntityFrameworkCore.Abstractions | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.EntityFrameworkCore.Relational | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.EntityFrameworkCore | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.EntityFrameworkCore.Abstractions | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.EntityFrameworkCore.Relational | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.AmbientMetadata.Application | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.Compliance.Abstractions | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.DependencyInjection.AutoActivation | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.Diagnostics.ExceptionSummarization | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.Http.Diagnostics | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.Http.Resilience | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Extensions.Resilience | 10.11.1 | MIT | © Microsoft Corporation. All rights reserved. |
@@ -72,9 +72,9 @@ asset change; the `notices` gate fails while it is stale.
 | NewId | 4.0.1 | Apache-2.0 | Copyright 2007-2019 Chris Patterson |
 | Newtonsoft.Json | 13.0.3 | MIT | Copyright © James Newton-King 2008 |
 | Npgsql | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
-| Npgsql.DependencyInjection | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
-| Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
-| Npgsql.OpenTelemetry | 10.0.3 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
+| Npgsql.DependencyInjection | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
+| Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
+| Npgsql.OpenTelemetry | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | OpenTelemetry | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
 | OpenTelemetry.Api | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
 | OpenTelemetry.Api.ProviderBuilderExtensions | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
@@ -90,7 +90,7 @@ asset change; the `notices` gate fails while it is stale.
 | Polly.Extensions | 8.4.2 | BSD-3-Clause | Copyright (c) 2024, App vNext |
 | Polly.RateLimiting | 8.4.2 | BSD-3-Clause | Copyright (c) 2024, App vNext |
 | RabbitMQ.Client | 7.2.2 | Apache-2.0 (chosen from Apache-2.0 OR MPL-2.0) | Copyright (c) 2007-2026 Broadcom. All Rights Reserved. The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries. |
-| Scalar.AspNetCore | 3.3.0 | MIT | Copyright (c) 2023-present Scalar |
+| Scalar.AspNetCore | 3.4.3 | MIT | Copyright (c) 2023-present Scalar |
 | Spectre.Console | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | Spectre.Console.Ansi | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | StackExchange.Redis | 2.13.17 | MIT | 2014 - 2026 Stack Exchange, Inc. |
@@ -104,10 +104,10 @@ asset change; the `notices` gate fails while it is stale.
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IO.Hashing | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.Linq.Dynamic.Core | 1.7.4 | Apache-2.0 | Copyright © ZZZ Projects |
-| WolverineFx | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.Newtonsoft | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RabbitMQ | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RuntimeCompilation | 6.66.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx | 6.67.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.Newtonsoft | 6.67.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RabbitMQ | 6.67.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RuntimeCompilation | 6.67.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
 | Yarp.ReverseProxy | 2.3.0 | MIT | © Microsoft Corporation. All rights reserved. |
 
 A copyright reading "— not declared by the package" is declared neither in that package's own

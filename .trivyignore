@@ -41,16 +41,16 @@ CVE-2026-97031 exp:2026-12-31
 
 # postgres: libxml2 2.13.9-r2 in postgres:18.7-alpine. Alpine 3.24 ships the
 # fixes up to 2.13.9-r5, but the current digest of 18.7-alpine, built
-# 2026-11-21, still carries r2, so no rebuilt image exists yet; 19.0-alpine
-# carries r2 as well. Short expiry, so the scan fails again if none has
+# 2026-11-21, still carries r2 on 2026-12-06, so no rebuilt image exists
+# yet; 19.0-alpine carries r2 as well. Short expiry, so the scan fails again if none has
 # appeared by then; removed with the first rebuilt digest.
-CVE-2026-11979 exp:2026-12-06
-CVE-2026-86138 exp:2026-12-06
-CVE-2026-86139 exp:2026-12-06
-CVE-2026-86140 exp:2026-12-06
-CVE-2026-86142 exp:2026-12-06
-CVE-2026-86143 exp:2026-12-06
-CVE-2026-86144 exp:2026-12-06
+CVE-2026-11979 exp:2026-12-13
+CVE-2026-86138 exp:2026-12-13
+CVE-2026-86139 exp:2026-12-13
+CVE-2026-86140 exp:2026-12-13
+CVE-2026-86142 exp:2026-12-13
+CVE-2026-86143 exp:2026-12-13
+CVE-2026-86144 exp:2026-12-13
 
 # postgres, rabbitmq, valkey: busybox, busybox-binsh and ssl_client
 # 1.37.0-r31 and openssl, libcrypto3 and libssl3 3.5.9 in
