@@ -52,16 +52,17 @@ CVE-2026-86142 exp:2026-12-13
 CVE-2026-86143 exp:2026-12-13
 CVE-2026-86144 exp:2026-12-13
 
-# postgres, rabbitmq, valkey: busybox, busybox-binsh and ssl_client
-# 1.37.0-r31 and openssl, libcrypto3 and libssl3 3.5.9 in
-# postgres:18.7-alpine, rabbitmq:4.4-alpine and valkey:9.2-alpine. Alpine
-# 3.24 ships busybox 1.37.0-r32 and openssl 3.5.10-r0, but no rebuilt digest
-# of these tags carries them yet (checked 2026-12-02). Short expiry, so the
-# scan fails again if none has appeared by then; removed with the first
-# rebuilt digests.
-CVE-2026-107494 exp:2026-12-09
-CVE-2026-124709 exp:2026-12-09
-CVE-2026-140044 exp:2026-12-09
+# postgres, rabbitmq, valkey: Alpine 3.24 ships busybox 1.37.0-r32 and
+# openssl 3.5.10-r0, but no rebuilt digest carries both yet (checked
+# 2026-12-06). busybox, busybox-binsh and ssl_client 1.37.0-r31
+# (CVE-2026-140044) are in postgres:18.7-alpine, rabbitmq:4.4-alpine and
+# valkey:9.2-alpine; openssl, libcrypto3 and libssl3 3.5.9 (CVE-2026-107494,
+# CVE-2026-124709) are in postgres and rabbitmq only, valkey carries 3.5.10.
+# Short expiry, so the scan fails again if no rebuilt digest has appeared by
+# then; each entry is removed once no pinned image carries its package.
+CVE-2026-107494 exp:2026-12-16
+CVE-2026-124709 exp:2026-12-16
+CVE-2026-140044 exp:2026-12-16
 
 # keycloak, development and tests only - an operator brings their own identity
 # provider (ADR-0006). No fixed package in Red Hat's base image yet for
