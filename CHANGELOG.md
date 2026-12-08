@@ -117,6 +117,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The compose file runs RabbitMQ 4.4 instead of 4.3.
 - The compose file runs Valkey 9.2 instead of 9.1.
 
+### Fixed
+
+- The compose file keeps the data of PostgreSQL, RabbitMQ and Valkey in the
+  named volumes `postgres-data`, `rabbitmq-data` and `valkey-data`.
+  `docker compose down` no longer loses the database; a recreated broker
+  keeps its durable queues, undelivered usage and the dead-letter queue
+  under the fixed node name `rabbit@localhost`; and Valkey saves its
+  rate-limit and quota counters to disk. An existing installation moves its
+  database onto the new volume as [upgrading](docs/operators/upgrading.md)
+  describes, which also says to enable RabbitMQ's feature flags after an
+  upgrade of the broker.
+
 ## [0.2.0] - 2026-11-18
 
 ### Added

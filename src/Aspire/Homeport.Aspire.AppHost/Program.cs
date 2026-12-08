@@ -60,6 +60,17 @@ public static class Program
     // Where the broker's init script is mounted, which starts it with a user per service.
     private const string RabbitMqInitDirectory = "/homeport-init";
 
+    // The named volumes the compose file keeps the stores' data in, so it
+    // survives `docker compose down`. Named here, or Aspire derives the name
+    // from the AppHost's path and every machine publishes a different file.
+    private const string PostgresVolume = "postgres-data";
+    private const string RabbitMqVolume = "rabbitmq-data";
+    private const string ValkeyVolume = "valkey-data";
+
+    // RabbitMQ keeps its data under its node name, which defaults to the
+    // container's host name; fixed, a recreated container finds its queues.
+    private const string RabbitMqNodeName = "rabbit@localhost";
+
     // Where the gateway serves the consolidated API docs, and the link the dashboard shows for them.
     private const string ApiDocsPath = "/platform/docs";
     private const string ApiDocsDisplayText = "API docs";
@@ -125,6 +136,19 @@ public static class Program
 
         var valkey = builder.AddValkey("valkey")
             .WithImageTag("9.2-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66");
+
+        // The compose file keeps the stores' data across a recreation; a
+        // local run, and the end-to-end tests with it, starts every store
+        // empty, so the init scripts run each time. Valkey's data volume
+        // also switches on its snapshots, so the rate-limit and quota
+        // counters survive too.
+        if (builder.ExecutionContext.IsPublishMode)
+        {
+            postgres.WithDataVolume(PostgresVolume);
+            rabbitMq.WithDataVolume(RabbitMqVolume)
+                .WithEnvironment("RABBITMQ_NODENAME", RabbitMqNodeName);
+            valkey.WithDataVolume(ValkeyVolume);
+        }
 
         // Development and tests only. An operator brings their own identity
         // provider (ADR-0006), so the compose file runs Keycloak in development

@@ -283,6 +283,11 @@ everything with:
 docker compose down
 ```
 
+The data of PostgreSQL, RabbitMQ and Valkey stays in the named volumes
+`postgres-data`, `rabbitmq-data` and `valkey-data`, and the next
+`docker compose up -d` starts on it. `docker compose down -v` removes them
+too.
+
 After pulling changes to a service or a module, rebuild its image
 before starting. When `.env.example` gains a variable after an update, add it to
 `.env` as `create-env.sh` would before starting.

@@ -9,6 +9,25 @@ Every release is tested as an upgrade from the one before: for each schema,
 the data the previous release wrote is still there after the new
 migrations ran ([testing](../architecture/testing.md#upgrades)).
 
+## After every upgrade of RabbitMQ
+
+RabbitMQ upgrades one minor version at a time, and only once every feature
+flag of the version it runs is enabled. A new image starts with the new
+version's flags disabled, so enable them as soon as the broker runs it:
+
+```bash
+docker compose exec --user rabbitmq rabbitmq rabbitmqctl enable_feature_flag all
+docker compose exec --user rabbitmq rabbitmq rabbitmqctl -q list_feature_flags name state | grep -vc enabled
+```
+
+```text
+1
+```
+
+The one line is the header. The commands run as the user `rabbitmq`, the
+broker's own: as `root`, a command run before the broker's first start
+writes the Erlang cookie the broker then cannot read.
+
 ## From v0.1.0 to v0.2.0
 
 v0.2.0 adds the [admin portal](admin-portal.md) and the
@@ -184,3 +203,121 @@ docker compose up -d --remove-orphans
 The restore brings back both schemas with their owners and grants, and
 `--remove-orphans` removes the portal. The role `metering_admin` and the
 new lines in `.env` stay; v0.1.0 does not use them.
+
+## From v0.2.0 to v0.3.0
+
+v0.3.0 keeps the data of PostgreSQL, RabbitMQ and Valkey in the named
+volumes `postgres-data`, `rabbitmq-data` and `valkey-data`, so it survives
+`docker compose down` and a new image. v0.2.0 kept it in the images'
+anonymous volumes, which a `docker compose down` leaves behind unused. The
+database moves onto the new volume with a backup and a restore. The broker
+starts empty, so its queues are drained first, and Valkey starts empty: the
+rate limits and quotas of the running period start again once.
+
+The steps below use the compose file of the release, from
+`homeport-deploy-0.3.0.tar.gz`, run from the directory that holds your
+`.env`, with `PGPASSWORD` exported as in
+[step 2 of the last upgrade](#2-back-up-the-database).
+
+### 1. Drain the broker
+
+Stop the gateway, so no usage arrives any more, and wait until metering has
+recorded what is queued:
+
+```bash
+docker compose stop gateway
+docker compose exec --user rabbitmq rabbitmq rabbitmqctl -q list_queues name messages
+```
+
+```text
+name	messages
+homeport.metering.usage	0
+wolverine-dead-letter-queue	0
+```
+
+A message left in `wolverine-dead-letter-queue` is lost with the old
+broker: look at it first, as [metering](metering.md) describes.
+
+### 2. Note the old volumes
+
+The anonymous volumes of PostgreSQL and RabbitMQ, to remove once the
+upgrade holds; Valkey had none:
+
+```bash
+docker inspect --format '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}}{{end}}{{end}}'   $(docker compose ps --all --quiet postgres rabbitmq) > old-volumes.txt
+wc -l < old-volumes.txt
+```
+
+```text
+2
+```
+
+### 3. Back up the database
+
+Stop every service but PostgreSQL and back it up:
+
+```bash
+docker compose stop
+docker compose start postgres
+docker compose exec -T -e PGPASSWORD postgres pg_dump --username postgres --format custom homeport > homeport-0.2.0.dump
+docker compose exec -T postgres pg_restore --list < homeport-0.2.0.dump | grep -c ' TABLE DATA '
+```
+
+```text
+10
+```
+
+The ten are those of v0.1.0 and the two audit tables.
+
+### 4. Take the new compose file
+
+Remove the containers of v0.2.0, unpack the bundle as in
+[step 5 of the last upgrade](#5-take-the-new-compose-file) and verify the
+images:
+
+```bash
+docker compose down
+cd ../..
+tar -xzf homeport-deploy-0.3.0.tar.gz --strip-components 1
+cd deploy/compose
+docker compose config --quiet
+```
+
+### 5. Restore the database onto its volume
+
+PostgreSQL starts on the empty volume, and its init script creates the
+roles and schemas with the passwords of `.env`. It accepts connections over
+the network only once the script is done, so wait for that, then drop the
+empty schemas and restore the backup into them:
+
+```bash
+docker compose up -d postgres
+until docker compose exec -T postgres pg_isready --host localhost --quiet; do sleep 1; done
+docker compose exec -T -e PGPASSWORD postgres psql --username postgres --dbname homeport   --command 'DROP SCHEMA control_plane, metering CASCADE'
+docker compose exec -T -e PGPASSWORD postgres pg_restore --username postgres --dbname homeport --exit-on-error < homeport-0.2.0.dump
+docker compose exec -T -e PGPASSWORD postgres psql --username postgres --dbname homeport --tuples-only   --command 'SELECT count(*) FROM control_plane."Tenants"'
+```
+
+It prints the number of your tenants.
+
+### 6. Start
+
+```bash
+docker compose up -d
+docker compose ps --format '{{.Service}} {{.State}}'
+```
+
+Every service is `running`. Sign in at `PORTAL_ADDRESS`: *Tenants*,
+*Plans*, *Clients* and *Usage* show what v0.2.0 held. Enable the broker's
+feature flags, as [after every upgrade of RabbitMQ](#after-every-upgrade-of-rabbitmq)
+describes.
+
+Once it holds, remove the old volumes:
+
+```bash
+xargs docker volume rm < old-volumes.txt
+```
+
+If a step fails, go back to v0.2.0 as the last upgrade went back to
+v0.1.0: unpack the files of v0.2.0, start PostgreSQL, drop both schemas,
+restore `homeport-0.2.0.dump` and start.
