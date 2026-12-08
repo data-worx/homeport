@@ -10,7 +10,7 @@ namespace Homeport.Platform.Registry.Infrastructure.Tests.Integration.Instances;
 public sealed class ValkeyInstanceStoreTests : IClassFixture<ValkeyContainer>, IAsyncLifetime
 {
     private static readonly TimeSpan Lifetime = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan ShortLifetime = TimeSpan.FromMilliseconds(500);
+    private static readonly TimeSpan LongerLifetime = TimeSpan.FromMinutes(5);
 
     private static readonly Instance Echo = new(
         "instance-1",
@@ -74,22 +74,22 @@ public sealed class ValkeyInstanceStoreTests : IClassFixture<ValkeyContainer>, I
     [Fact]
     public async Task Lets_Valkey_Expire_An_Instance_After_Its_Lifetime()
     {
-        await store.SaveAsync(Echo, ShortLifetime, CancellationToken.None);
+        await store.SaveAsync(Echo, Lifetime, CancellationToken.None);
 
         var left = await valkey.TimeToLiveAsync();
 
-        Assert.InRange(left.GetValueOrDefault(), TimeSpan.FromTicks(1), ShortLifetime);
+        Assert.InRange(left.GetValueOrDefault(), TimeSpan.FromTicks(1), Lifetime);
     }
 
     [Fact]
     public async Task Extends_The_Lifetime_Of_A_Renewed_Instance()
     {
-        await store.SaveAsync(Echo, ShortLifetime, CancellationToken.None);
+        await store.SaveAsync(Echo, Lifetime, CancellationToken.None);
 
-        var renewed = await store.RenewAsync(Echo.Manifest.Id, Echo.InstanceId, Lifetime, CancellationToken.None);
+        var renewed = await store.RenewAsync(Echo.Manifest.Id, Echo.InstanceId, LongerLifetime, CancellationToken.None);
 
         Assert.True(renewed);
-        Assert.True(await valkey.TimeToLiveAsync() > ShortLifetime);
+        Assert.True(await valkey.TimeToLiveAsync() > Lifetime);
     }
 
     [Fact]
