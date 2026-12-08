@@ -19,6 +19,10 @@ services:
         target: "/docker-entrypoint-initdb.d"
         source: "${POSTGRES_BINDMOUNT_0}"
         read_only: true
+      - type: "volume"
+        target: "/var/lib/postgresql"
+        source: "postgres-data"
+        read_only: false
     networks:
       - "aspire"
   rabbitmq:
@@ -33,6 +37,7 @@ services:
       RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD}"
       GATEWAY_RABBITMQ_PASSWORD: "${GATEWAY_RABBITMQ_PASSWORD}"
       METERING_RABBITMQ_PASSWORD: "${METERING_RABBITMQ_PASSWORD}"
+      RABBITMQ_NODENAME: "rabbit@localhost"
     expose:
       - "5672"
     volumes:
@@ -40,19 +45,28 @@ services:
         target: "/homeport-init"
         source: "${RABBITMQ_BINDMOUNT_0}"
         read_only: true
+      - type: "volume"
+        target: "/var/lib/rabbitmq"
+        source: "rabbitmq-data"
+        read_only: false
     networks:
       - "aspire"
   valkey:
     image: "docker.io/valkey/valkey:9.2-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66"
     command:
       - "-c"
-      - "valkey-server --requirepass $$VALKEY_PASSWORD"
+      - "valkey-server --requirepass $$VALKEY_PASSWORD --save 60 1"
     entrypoint:
       - "/bin/sh"
     environment:
       VALKEY_PASSWORD: "${VALKEY_PASSWORD}"
     expose:
       - "6379"
+    volumes:
+      - type: "volume"
+        target: "/data"
+        source: "valkey-data"
+        read_only: false
     networks:
       - "aspire"
   keycloak:
@@ -299,3 +313,10 @@ services:
 networks:
   aspire:
     driver: "bridge"
+volumes:
+  postgres-data:
+    driver: "local"
+  rabbitmq-data:
+    driver: "local"
+  valkey-data:
+    driver: "local"
