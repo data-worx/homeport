@@ -9,6 +9,8 @@ in place. Open questions live in GitHub Discussions.
 
 ## M0 — Groundwork
 
+Done.
+
 The repository and the organisation around it, before the first line of
 product code. Nothing of the product runs at the end of M0.
 
