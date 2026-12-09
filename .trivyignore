@@ -64,6 +64,15 @@ CVE-2026-107494 exp:2026-12-16
 CVE-2026-124709 exp:2026-12-16
 CVE-2026-140044 exp:2026-12-16
 
+# Own images: libc6 2.39-0ubuntu8.12 in the .NET base images
+# mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled and -extra. Ubuntu ships
+# the fix in 2.39-0ubuntu8.13, but the current base images, built 2026-12-08,
+# still carry 8.12 on 2026-12-09. The own images name only the
+# ContainerFamily, so the next build after a rebuilt base image picks it up.
+# Short expiry, so the scan fails again if none has appeared by then; removed
+# once a rebuilt base image carries 8.13.
+CVE-2026-136270 exp:2026-12-16
+
 # keycloak, development and tests only - an operator brings their own identity
 # provider (ADR-0006). No fixed package in Red Hat's base image yet for
 # java-21-openjdk-headless and sqlite-libs; guava is fixed in 33.7.2, which
