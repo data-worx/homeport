@@ -128,6 +128,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   database onto the new volume as [upgrading](docs/operators/upgrading.md)
   describes, which also says to enable RabbitMQ's feature flags after an
   upgrade of the broker.
+- The compose file keeps the portal's data protection keys in the named
+  volume `portal-data`, so a recreated portal container no longer signs every
+  operator out. Include the volume in your backup; see
+  [the admin portal](docs/operators/admin-portal.md#sessions).
 
 ## [0.2.0] - 2026-11-18
 

@@ -251,9 +251,17 @@ ended — or the gateway refuses the token, the portal sends you to sign in
 again and returns you to the page.
 
 The session cookie is protected with ASP.NET Core's data protection keys.
-The image keeps them inside the container, so a restart of the portal ends
-every session and the operators sign in again. Run one replica: a second one
-would not read the first one's cookies.
+The portal keeps them in its home directory, `/home/app`, under
+`.aspnet/DataProtection-Keys`. The compose file mounts the named volume
+`portal-data` there, so a recreated portal container, after an upgrade or a
+changed setting, still reads the cookies and nobody is signed out. Lost
+keys end every session, and the operators sign in again; include the volume
+in your backup. Run one replica: a second one would not read the first
+one's cookies.
+
+The keys are stored unencrypted, and the portal logs a warning saying so
+when it creates one. Whoever can read the volume can forge a session
+cookie, so protect it like the `.env` file.
 
 ## Error pages
 

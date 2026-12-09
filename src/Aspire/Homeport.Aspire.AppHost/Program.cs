@@ -67,6 +67,14 @@ public static class Program
     private const string RabbitMqVolume = "rabbitmq-data";
     private const string ValkeyVolume = "valkey-data";
 
+    // The portal's volume holds its data protection keys, so a recreated
+    // container still reads the operators' session cookies. It is mounted on
+    // the image user's home, the one directory of the chiseled image that
+    // user owns: a new mount point would be root's, and the keys land in
+    // .aspnet/DataProtection-Keys beneath it.
+    private const string PortalVolume = "portal-data";
+    private const string PortalHomeDirectory = "/home/app";
+
     // RabbitMQ keeps its data under its node name, which defaults to the
     // container's host name; fixed, a recreated container finds its queues.
     private const string RabbitMqNodeName = "rabbit@localhost";
@@ -393,8 +401,11 @@ public static class Program
         }
         else
         {
+            // A project has no WithVolume; the compose file mounts what the
+            // annotation names all the same.
             portal.WithHttpEndpoint()
-                .WithHttpHealthCheck(ServiceDefaultsExtensions.ReadinessPath);
+                .WithHttpHealthCheck(ServiceDefaultsExtensions.ReadinessPath)
+                .WithAnnotation(new ContainerMountAnnotation(PortalVolume, PortalHomeDirectory, ContainerMountType.Volume, isReadOnly: false));
         }
 
         portal.WithExternalHttpEndpoints();

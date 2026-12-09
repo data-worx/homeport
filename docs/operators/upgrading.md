@@ -212,7 +212,10 @@ volumes `postgres-data`, `rabbitmq-data` and `valkey-data`, so it survives
 anonymous volumes, which a `docker compose down` leaves behind unused. The
 database moves onto the new volume with a backup and a restore. The broker
 starts empty, so its queues are drained first, and Valkey starts empty: the
-rate limits and quotas of the running period start again once.
+rate limits and quotas of the running period start again once. The portal
+keeps its data protection keys in the new named volume `portal-data`; it
+starts without them once, so every operator signs in again after the
+upgrade, and never after a later one.
 
 The steps below use the compose file of the release, from
 `homeport-deploy-0.3.0.tar.gz`, run from the directory that holds your
