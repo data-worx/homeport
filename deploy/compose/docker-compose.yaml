@@ -305,6 +305,11 @@ services:
       AdminApi__Url: "http://gateway:8000"
     ports:
       - "${PORTAL_PORT}"
+    volumes:
+      - type: "volume"
+        target: "/home/app"
+        source: "portal-data"
+        read_only: false
     depends_on:
       keycloak:
         condition: "service_started"
@@ -319,4 +324,6 @@ volumes:
   rabbitmq-data:
     driver: "local"
   valkey-data:
+    driver: "local"
+  portal-data:
     driver: "local"
