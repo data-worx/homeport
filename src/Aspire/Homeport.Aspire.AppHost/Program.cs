@@ -118,7 +118,7 @@ public static class Program
         var meteringAdminPassword = builder.AddParameter("metering-admin-password", new GenerateParameterDefault { MinLength = PasswordLength, Special = false }, secret: true, persist: true);
 
         var postgres = builder.AddPostgres("postgres")
-            .WithImageTag("18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71")
+            .WithImageTag("18.7-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58")
             .WithEnvironment("POSTGRES_INITDB_ARGS", InitDbArgs)
             .WithEnvironment("POSTGRES_DB", Database)
             .WithEnvironment("CONTROL_PLANE_OWNER_PASSWORD", controlPlaneOwnerPassword)
@@ -134,7 +134,7 @@ public static class Program
         var gatewayRabbitMqPassword = builder.AddParameter("gateway-rabbitmq-password", new GenerateParameterDefault { MinLength = PasswordLength, Special = false }, secret: true, persist: true);
         var meteringRabbitMqPassword = builder.AddParameter("metering-rabbitmq-password", new GenerateParameterDefault { MinLength = PasswordLength, Special = false }, secret: true, persist: true);
         var rabbitMq = builder.AddRabbitMQ("rabbitmq")
-            .WithImageTag("4.4-alpine@sha256:7b77c3d3a996c7fcca1ca8bf53ce1557ff43c13b8ca2c132df6031781b209ef2")
+            .WithImageTag("4.4-alpine@sha256:b88d9adc356e6b754d0e22610752aec36b9f79f472ed3bdc6b99fc7e898dca1b")
             .WithEnvironment("GATEWAY_RABBITMQ_PASSWORD", gatewayRabbitMqPassword)
             .WithEnvironment("METERING_RABBITMQ_PASSWORD", meteringRabbitMqPassword)
             .WithBindMount(RabbitMqInitFiles, RabbitMqInitDirectory, isReadOnly: true)
@@ -143,7 +143,7 @@ public static class Program
         var rabbitMqEndpoint = rabbitMq.Resource.PrimaryEndpoint;
 
         var valkey = builder.AddValkey("valkey")
-            .WithImageTag("9.2-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66");
+            .WithImageTag("9.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a");
 
         // The compose file keeps the stores' data across a recreation; a
         // local run, and the end-to-end tests with it, starts every store

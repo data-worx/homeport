@@ -133,6 +133,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   operator out. Include the volume in your backup; see
   [the admin portal](docs/operators/admin-portal.md#sessions).
 
+### Security
+
+- The images run on .NET 10.0.16, which fixes the denial-of-service
+  vulnerabilities CVE-2026-128145 and CVE-2026-136568. The shipped
+  `Microsoft.Bcl.Cryptography` moves from 10.0.2 to the fixed 10.0.16, and
+  JwtBearer, OpenIdConnect and OpenApi to 10.0.16.
+
 ## [0.2.0] - 2026-11-18
 
 ### Added
