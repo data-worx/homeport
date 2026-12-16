@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sample documents for the e-invoicing module in
+  `src/Modules/EInvoicing/samples/`: a valid e-invoice in every format the
+  module supports — XRechnung 3.0 with and without extension in UBL and CII,
+  plain EN 16931, ZUGFeRD / Factur-X PDFs in BASIC, EN 16931 and XRECHNUNG —
+  and a document for each way it answers otherwise, each listed with the
+  answer to expect, so the module can be tried by hand without writing an
+  invoice first.
 - A module can report that a request counts nothing, with
   `X-Homeport-Usage: <meter>=0` or `ReportUsage(meter, 0)` in the SDK, so a
   request it rejects no longer counts the route's quantity. The usage event
