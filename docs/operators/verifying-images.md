@@ -80,7 +80,7 @@ sed -n -E 's|^[[:space:]]+image:[[:space:]]*"(ghcr.io/data-worx/[^"]+)"$|\1|p' d
     done
 ```
 
-The expected output is one `verified` line per Homeport image, six in all.
+The expected output is one `verified` line per Homeport image, seven in all.
 
 ## The SBOM
 

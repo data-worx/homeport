@@ -111,6 +111,8 @@ TLS between components
 
 ## M3 — v0.3 E-invoicing: receive
 
+Done: released as v0.3.0.
+
 The first business module: an operator validates and reads incoming
 electronic invoices through the gateway.
 
