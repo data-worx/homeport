@@ -22,14 +22,14 @@ More in [docs/architecture/vision.md](docs/architecture/vision.md).
 
 ## Status
 
-Pre-alpha. v0.2.0 is released: a call goes through the gateway to a module
-and is metered, and the operator manages tenants, plans and clients in the
-admin portal and reads modules, usage and the audit log there. Images and
-the compose file are on the
-[releases page](https://github.com/data-worx/homeport/releases). What comes
-next is described in [ROADMAP.md](ROADMAP.md). The first real module is
-chosen in [discussion #2](https://github.com/data-worx/homeport/discussions/2),
-now that M2 is released.
+Pre-alpha. v0.3.0 is released: a call goes through the gateway to a module
+and is metered, the operator manages tenants, plans and clients in the
+admin portal and reads modules, usage and the audit log there, and the
+first business module, e-invoicing, validates and reads incoming XRechnung,
+ZUGFeRD / Factur-X and EN 16931 invoices. Images and the compose file are on
+the [releases page](https://github.com/data-worx/homeport/releases). What
+comes next is described in [ROADMAP.md](ROADMAP.md). Which module follows is
+discussed in [discussion #2](https://github.com/data-worx/homeport/discussions/2).
 
 ## Quickstart
 
