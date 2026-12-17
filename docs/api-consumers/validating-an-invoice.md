@@ -192,3 +192,8 @@ schema finds the invoice number missing first.
 
 A ZUGFeRD PDF goes the same way, with `-H 'Content-Type: application/pdf'`
 and `--data-binary @invoice.pdf` instead of `-d`.
+
+For documents to send, take the module's
+[samples](../../src/Modules/EInvoicing/samples/README.md): an e-invoice in
+every format the module supports, and a document for each way it answers
+otherwise, each with the answer to expect.

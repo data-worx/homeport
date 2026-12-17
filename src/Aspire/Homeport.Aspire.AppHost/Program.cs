@@ -118,7 +118,7 @@ public static class Program
         var meteringAdminPassword = builder.AddParameter("metering-admin-password", new GenerateParameterDefault { MinLength = PasswordLength, Special = false }, secret: true, persist: true);
 
         var postgres = builder.AddPostgres("postgres")
-            .WithImageTag("18.7-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58")
+            .WithImageTag("18.7-alpine@sha256:5a7b763f3942d5a6fb42d1d966db8b86de69dfb6ebe7a95670231bc110622a9d")
             .WithEnvironment("POSTGRES_INITDB_ARGS", InitDbArgs)
             .WithEnvironment("POSTGRES_DB", Database)
             .WithEnvironment("CONTROL_PLANE_OWNER_PASSWORD", controlPlaneOwnerPassword)

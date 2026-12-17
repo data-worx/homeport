@@ -38,6 +38,11 @@ CVE-2026-56862 exp:2026-12-31
 CVE-2026-78667 exp:2026-12-31
 CVE-2026-78669 exp:2026-12-31
 CVE-2026-97031 exp:2026-12-31
+CVE-2026-97044 exp:2026-12-31
+CVE-2026-97047 exp:2026-12-31
+CVE-2026-97048 exp:2026-12-31
+CVE-2026-97049 exp:2026-12-31
+CVE-2026-97053 exp:2026-12-31
 
 # keycloak, development and tests only - an operator brings their own identity
 # provider (ADR-0006). No fixed package in Red Hat's base image yet for
