@@ -243,6 +243,22 @@ and the Echo module **in the same pull request**.
 - The *Standards watch* workflow only opens issues. It never changes a
   module.
 
+### Samples
+
+- A business module keeps sample documents in
+  `src/Modules/<Module>/samples/`: documents it accepts in `valid/`, one per
+  format it supports, and documents it answers otherwise in `invalid/`, one
+  per way it can. See [samples](docs/module-developers/samples.md).
+- `samples/README.md` lists every sample with the result to expect. A test
+  sends every sample to the module and asserts that result; a sample the
+  README does not list fails it.
+- Samples are written for Homeport, never copied from a source that may not
+  be redistributed. A sample built from another, such as a PDF carrying an
+  XML, is written by a generator next to the samples, and a test asserts
+  that the committed file equals what it builds.
+- A change to what the module answers for a sample updates the sample or its
+  README row in the same pull request.
+
 ## Multi-tenancy
 
 Security-critical. No exception without an ADR.

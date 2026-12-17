@@ -37,6 +37,7 @@ Arranged by reader. A directory exists once it has its first document.
 | [`module-developers/reporting-usage.md`](module-developers/reporting-usage.md) | Reporting how much a request counts with `Homeport.Sdk`, and what the gateway does with the report |
 | [`module-developers/documenting-endpoints.md`](module-developers/documenting-endpoints.md) | Documenting a module's endpoints in its OpenAPI document, and checking it in a test |
 | [`module-developers/watching-standards.md`](module-developers/watching-standards.md) | Declaring the external standards a module implements in `standards.json`, the generated standards page, and the issues the *Standards watch* workflow opens for them |
+| [`module-developers/samples.md`](module-developers/samples.md) | Keeping sample documents with a module, the README that states what the module answers, and the test that holds both to it |
 
 ## API consumers — obtaining a token, calling modules, reading usage
 

@@ -316,4 +316,7 @@ XRechnung visualization publishes.
 Get a token for `local-client` as [obtaining a token](obtaining-a-token.md)
 describes, with `-d scope=e-invoicing.read`, and send the document as for
 [`validate`](validating-an-invoice.md#try-it-locally), to
-`http://<gateway>/modules/e-invoicing/v1/read`.
+`http://<gateway>/modules/e-invoicing/v1/read`. The module's
+[samples](../../src/Modules/EInvoicing/samples/README.md) carry one invoice
+in every format the module reads, so you can compare what `read` answers for
+each.
