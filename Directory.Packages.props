@@ -39,7 +39,7 @@
     <!-- Above the 10.0.2 that Microsoft.IdentityModel.Tokens asks for, which
          carries CVE-2026-128145; referenced directly where IdentityModel
          comes in. Remove once IdentityModel asks for 10.0.16 or later. -->
-    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="bunit" Version="2.15.2" />
