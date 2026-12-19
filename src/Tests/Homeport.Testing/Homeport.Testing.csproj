@@ -17,6 +17,7 @@
   <ItemGroup>
     <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Aspire.StackExchange.Redis" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
     <PackageReference Include="Testcontainers" />
     <PackageReference Include="Testcontainers.Redis" />
     <PackageReference Include="xunit" />
