@@ -27,4 +27,4 @@ expect. A proof of concept helps, but is not required.
 Only the **latest minor release** receives security fixes. Older releases are
 not patched; upgrade to the latest minor release to get a fix.
 
-Homeport is pre-alpha and has no release yet.
+Homeport is alpha and has no release yet.

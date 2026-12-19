@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Homeport's release stages — alpha, beta and 1.0 — are defined, each by
+  criteria that can be checked, in [the roadmap](ROADMAP.md#stages).
+  Homeport is alpha since v0.3.0: breaking changes may still come in any
+  minor version, and the changelog names them.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added
