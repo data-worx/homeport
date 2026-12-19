@@ -21,8 +21,8 @@ asset change; the `notices` gate fails while it is stale.
 
 | Package | Version | Licence | Copyright |
 |---|---|---|---|
-| Aspire.Npgsql.EntityFrameworkCore.PostgreSQL | 17.0.1 | MIT | © Microsoft Corporation. All rights reserved. |
-| Aspire.StackExchange.Redis | 17.0.1 | MIT | © Microsoft Corporation. All rights reserved. |
+| Aspire.Npgsql.EntityFrameworkCore.PostgreSQL | 17.0.2 | MIT | © Microsoft Corporation. All rights reserved. |
+| Aspire.StackExchange.Redis | 17.0.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | AspNetCore.HealthChecks.Redis | 9.0.0 | Apache-2.0 | — not declared by the package |
 | Cronos | 0.11.0 | MIT | Copyright © 2016–2025 Hangfire OÜ. |
 | FastExpressionCompiler | 5.4.1 | MIT | Copyright © 2016-2026 Maksim Volkau |
@@ -68,21 +68,21 @@ asset change; the `notices` gate fails while it is stale.
 | Microsoft.IdentityModel.Protocols.OpenIdConnect | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.IdentityModel.Tokens | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.OpenApi | 2.13.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| MudBlazor | 9.15.0 | MIT | Copyright 2026 MudBlazor |
+| MudBlazor | 9.16.0 | MIT | Copyright 2026 MudBlazor |
 | NewId | 4.0.1 | Apache-2.0 | Copyright 2007-2019 Chris Patterson |
 | Newtonsoft.Json | 13.0.3 | MIT | Copyright © James Newton-King 2008 |
 | Npgsql | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.DependencyInjection | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
 | Npgsql.OpenTelemetry | 10.0.4 | PostgreSQL | Copyright 2025 © The Npgsql Development Team |
-| OpenTelemetry | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Api | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Api.ProviderBuilderExtensions | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Extensions.Hosting | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Instrumentation.AspNetCore | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Instrumentation.Http | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
-| OpenTelemetry.Instrumentation.Runtime | 1.21.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Api | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Api.ProviderBuilderExtensions | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Extensions.Hosting | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Instrumentation.AspNetCore | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Instrumentation.Http | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
+| OpenTelemetry.Instrumentation.Runtime | 1.22.0 | Apache-2.0 | Copyright The OpenTelemetry Authors |
 | PdfPig | 0.1.16 | Apache-2.0 | This product is derived from software developed at The Apache Software Foundation (http://www.apache.org/). Based on source code originally developed in the PDFBox and FontBox projects. Copyright (c) 2002-2007, www.pdfbox.org. Includes the Adobe Glyph List Copyright 1997, 1998, 2002, 2007, 2010 Adobe Systems Incorporated. Includes the Zapf Dingbats Glyph List Copyright 2002, 2010 Adobe Systems Incorporated. |
 | Pipelines.Sockets.Unofficial | 2.2.16 | MIT | Marc Gravell 2018 |
 | Polly.Core | 8.4.2 | BSD-3-Clause | Copyright (c) 2024, App vNext |
