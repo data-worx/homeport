@@ -134,15 +134,43 @@ EXTENDED, Peppol BIS Billing 3.0, creating e-invoices, clearance countries
 (FatturaPA, KSeF, CFDI) as a module of their own, asynchronous and batch
 processing, a Peppol access point.
 
+## M4 — v0.4 Operating tenants
+
+The operator limits and allocates usage per tenant, and suspends or deletes
+a tenant, without touching the database.
+
+Done when:
+
+1. A tenant has exactly one plan and a client none. The upgrade from v0.3.0
+   gives each tenant the most generous plan of its clients.
+2. A plan holds quotas per meter, per calendar day or month in UTC. Once a
+   tenant's quota is used up, the gateway answers `429` with `Retry-After`
+   and the problem type `quota-exceeded`, and the RateLimit headers show
+   what is left of the quota of the route's meter.
+3. When a day or a month closes, metering sends the operator's endpoint one
+   signed webhook with the period's usage per tenant, module and meter, as
+   an ADR on outgoing webhooks prescribes.
+4. An operator suspends and resumes a tenant. The gateway answers a
+   suspended tenant's requests with `403` and the problem type
+   `tenant-suspended`.
+5. An operator deletes a suspended tenant with its clients. Its usage and
+   audit entries are kept.
+6. Each of these is done through the admin API and the admin portal.
+
+Out of scope: API keys, tenant self-service, active invalidation of the
+gateway's cached client lookups, purging a deleted tenant's usage data,
+webhook endpoints managed in the portal or per tenant, a helper in the SDK
+for signing a module's webhooks.
+
 ## Later — not yet phased
 
 - API keys
 - Tenant self-service
-- Suspending or deleting a tenant
 - Active invalidation of the gateway's cached client lookups
+- Purging a deleted tenant's usage data
+- Webhook endpoints managed in the portal or per tenant
+- A helper in the SDK for signing a module's webhooks
 - Helm chart
-- Quotas
-- Period-close webhook
 - Usage reporting from asynchronous workers
 - Observability profile for the compose deployment: Grafana with a Homeport
   dashboard
