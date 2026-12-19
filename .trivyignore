@@ -54,3 +54,10 @@ CVE-2026-119374 exp:2026-12-31
 CVE-2026-119379 exp:2026-12-31
 CVE-2026-119586 exp:2026-12-31
 CVE-2026-102554 exp:2026-12-31
+CVE-2026-154739 exp:2027-01-15
+CVE-2026-154740 exp:2027-01-15
+
+# postgres, rabbitmq and valkey: busybox in the Alpine base. Fixed in
+# busybox 1.38.0-r12, but the current digest of each tag still carries
+# 1.38.0-r9 (checked 2026-12-19). Dependabot proposes the rebuilt digests.
+CVE-2026-124747 exp:2027-01-15

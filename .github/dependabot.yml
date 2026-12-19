@@ -49,6 +49,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "Microsoft.EntityFrameworkCore*"
         update-types: ["version-update:semver-major"]
+      # Microsoft.Bcl.Cryptography is released with .NET as well.
+      - dependency-name: Microsoft.Bcl.Cryptography
+        update-types: ["version-update:semver-major"]
       # Npgsql's major versions follow EF Core and .NET: Npgsql 11 belongs to
       # the .NET 11 line and moves with the target framework.
       - dependency-name: Npgsql
