@@ -22,9 +22,9 @@ More in [docs/architecture/vision.md](docs/architecture/vision.md).
 
 ## Status
 
-Pre-alpha. v0.3.0 is released: a call goes through the gateway to a module
-and is metered, the operator manages tenants, plans and clients in the
-admin portal and reads modules, usage and the audit log there, and the
+Alpha — see [the stages](ROADMAP.md#stages). v0.3.0 is released: a call
+goes through the gateway to a module and is metered, the operator manages
+tenants, plans and clients in the admin portal and reads modules, usage and the audit log there, and the
 first business module, e-invoicing, validates and reads incoming XRechnung,
 ZUGFeRD / Factur-X and EN 16931 invoices. Images and the compose file are on
 the [releases page](https://github.com/data-worx/homeport/releases). What

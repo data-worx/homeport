@@ -7,6 +7,24 @@ big picture, the tickets are the work.
 Phases are ordered by dependency: a later phase assumes the earlier ones are
 in place. Open questions live in GitHub Discussions.
 
+## Stages
+
+Homeport moves through three stages. Each is a set of criteria that can be
+checked; a stage is reached when all of them hold.
+
+- **Alpha**: the platform runs end to end, and every release documents and
+  tests the upgrade from the one before. Breaking changes may come in any
+  minor version, and the changelog names them.
+- **Beta**: the module contract, the public APIs under `/v1` and the compose
+  deployment are frozen in shape; a breaking change needs a deprecation in
+  an earlier release. Homeport is feature-complete for 1.0 as this roadmap
+  defines it.
+- **1.0**: semantic versioning holds as a promise: no breaking change before
+  2.0, security fixes as [SECURITY.md](SECURITY.md) states, and the upgrade
+  from every 1.x tested.
+
+Homeport is alpha since v0.3.0.
+
 ## M0 — Groundwork
 
 Done.
