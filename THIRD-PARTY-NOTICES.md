@@ -26,8 +26,8 @@ asset change; the `notices` gate fails while it is stale.
 | AspNetCore.HealthChecks.Redis | 9.0.0 | Apache-2.0 | — not declared by the package |
 | Cronos | 0.11.0 | MIT | Copyright © 2016–2025 Hangfire OÜ. |
 | FastExpressionCompiler | 6.0.0 | MIT | Copyright © 2016-2026 Maksim Volkau |
-| JasperFx | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
-| JasperFx.Events | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| JasperFx | 3.34.1 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| JasperFx.Events | 3.34.1 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
 | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.Authentication.OpenIdConnect | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
@@ -84,9 +84,9 @@ asset change; the `notices` gate fails while it is stale.
 | System.Diagnostics.DiagnosticSource | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IO.Hashing | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
-| WolverineFx | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.Newtonsoft | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RabbitMQ | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.Newtonsoft | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RabbitMQ | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
 | Yarp.ReverseProxy | 2.3.0 | MIT | © Microsoft Corporation. All rights reserved. |
 
 A copyright reading "— not declared by the package" is declared neither in that package's own
