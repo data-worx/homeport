@@ -26,8 +26,8 @@ asset change; the `notices` gate fails while it is stale.
 | AspNetCore.HealthChecks.Redis | 9.0.0 | Apache-2.0 | — not declared by the package |
 | Cronos | 0.11.0 | MIT | Copyright © 2016–2025 Hangfire OÜ. |
 | FastExpressionCompiler | 6.0.0 | MIT | Copyright © 2016-2026 Maksim Volkau |
-| JasperFx | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
-| JasperFx.Events | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| JasperFx | 3.34.1 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| JasperFx.Events | 3.34.1 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
 | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.Authentication.OpenIdConnect | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
@@ -77,16 +77,16 @@ asset change; the `notices` gate fails while it is stale.
 | Polly.Extensions | 8.4.2 | BSD-3-Clause | Copyright (c) 2024, App vNext |
 | Polly.RateLimiting | 8.4.2 | BSD-3-Clause | Copyright (c) 2024, App vNext |
 | RabbitMQ.Client | 7.2.2 | Apache-2.0 (chosen from Apache-2.0 OR MPL-2.0) | Copyright (c) 2007-2026 Broadcom. All Rights Reserved. The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries. |
-| Scalar.AspNetCore | 3.5.0 | MIT | Copyright (c) 2023-present Scalar |
+| Scalar.AspNetCore | 3.6.0 | MIT | Copyright (c) 2023-present Scalar |
 | Spectre.Console | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | Spectre.Console.Ansi | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | StackExchange.Redis | 2.13.17 | MIT | 2014 - 2026 Stack Exchange, Inc. |
 | System.Diagnostics.DiagnosticSource | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IO.Hashing | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
-| WolverineFx | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.Newtonsoft | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RabbitMQ | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.Newtonsoft | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RabbitMQ | 7.3.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
 | Yarp.ReverseProxy | 2.3.0 | MIT | © Microsoft Corporation. All rights reserved. |
 
 A copyright reading "— not declared by the package" is declared neither in that package's own
