@@ -18,8 +18,6 @@
     <!-- Its source generator takes the XML docs into the OpenAPI document. -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="WolverineFx.RabbitMQ" />
-    <!-- Compiles the handlers Wolverine generates at start-up. -->
-    <PackageReference Include="WolverineFx.RuntimeCompilation" />
   </ItemGroup>
 
   <ItemGroup>

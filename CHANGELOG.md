@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   criteria that can be checked, in [the roadmap](ROADMAP.md#stages).
   Homeport is alpha since v0.3.0: breaking changes may still come in any
   minor version, and the changelog names them.
+- The gateway and metering run on Wolverine 7. Metering's message handler
+  is generated ahead of time instead of compiled when the service starts,
+  so the images no longer carry the Roslyn compiler, and Wolverine's own
+  metrics now reach the OTLP endpoint under the meter `Wolverine`.
 
 ## [0.3.0] - 2026-12-17
 

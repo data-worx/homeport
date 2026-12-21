@@ -10,6 +10,7 @@ using Homeport.Platform.Metering.Infrastructure.Persistence;
 using Homeport.Shared.Authentication;
 using Homeport.Shared.Internal.Platform.Metering;
 using Homeport.Testing.Containers;
+using JasperFx.CodeGeneration;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -259,6 +260,8 @@ public sealed class RunningMetering : IAsyncLifetime
         var builder = Host.CreateApplicationBuilder();
         builder.UseWolverine(options =>
         {
+            // Like the gateway: it only publishes, so there is no code to generate.
+            options.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
             options.UseRabbitMq(new Uri(rabbitMq.GetConnectionString()))
                 .AutoProvision()
                 .DeclareExchange(UsageMessaging.Exchange, exchange => exchange.ExchangeType = ExchangeType.Fanout);

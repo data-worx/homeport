@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Homeport.Shared.Internal.Platform.Metering;
+using JasperFx.CodeGeneration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -35,6 +36,10 @@ public static class UsageServiceCollectionExtensions
         builder.UseWolverine(wolverine =>
         {
             wolverine.ApplicationAssembly = typeof(UsageServiceCollectionExtensions).Assembly;
+
+            // Pre-generated code only, in every environment: nothing compiles
+            // at start-up, and the tests run the code production runs.
+            wolverine.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
 
             // The gateway only publishes: no listener, no reply queue and no
             // dead-letter queue of its own, so its broker user needs nothing

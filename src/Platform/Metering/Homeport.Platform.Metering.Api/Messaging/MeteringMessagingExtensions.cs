@@ -2,6 +2,7 @@
 
 using Homeport.Platform.Metering.Application;
 using Homeport.Shared.Internal.Platform.Metering;
+using JasperFx.CodeGeneration;
 using Microsoft.EntityFrameworkCore;
 using Wolverine;
 using Wolverine.ErrorHandling;
@@ -34,6 +35,11 @@ internal static class MeteringMessagingExtensions
         builder.UseWolverine(options =>
         {
             options.ApplicationAssembly = typeof(MeteringMessagingExtensions).Assembly;
+
+            // The handler code is generated ahead of time and committed under
+            // Internal/Generated, in every environment, so nothing compiles
+            // at start-up and the tests run the code production runs.
+            options.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
 
             // The store's database context is registered through a factory,
             // which Wolverine's generated code cannot construct inline; the
