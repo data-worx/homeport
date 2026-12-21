@@ -23,8 +23,6 @@
   <ItemGroup>
     <PackageReference Include="Aspire.StackExchange.Redis" />
     <PackageReference Include="WolverineFx.RabbitMQ" />
-    <!-- Compiles the code Wolverine generates at start-up. -->
-    <PackageReference Include="WolverineFx.RuntimeCompilation" />
   </ItemGroup>
 
   <ItemGroup>

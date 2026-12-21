@@ -29,8 +29,8 @@ public sealed class Program
     }
 
     /// <summary>
-    /// Runs metering, or with <c>migrate</c> as the first argument the
-    /// <see cref="MigrateCommand"/>.
+    /// Runs metering, or with <c>migrate</c> or <c>codegen</c> as the first
+    /// argument the <see cref="MigrateCommand"/> or the <see cref="CodegenCommand"/>.
     /// </summary>
     /// <returns>The process exit code.</returns>
     public static async Task<int> Main(string[] args)
@@ -40,12 +40,19 @@ public sealed class Program
             return await MigrateCommand.RunAsync(rest);
         }
 
-        await RunAsync(args);
+        if (args is [CodegenCommand.Name, ..])
+        {
+            return await CodegenCommand.RunAsync(args);
+        }
+
+        var app = Build(args);
+        app.Lifetime.ApplicationStarted.Register(() => app.Logger.LogInformation("Metering started on {Urls}", app.Urls));
+        await app.RunAsync();
         return 0;
     }
 
-    /// <summary>Builds and runs the web host of metering.</summary>
-    private static async Task RunAsync(string[] args)
+    /// <summary>Builds the web host of metering, configured from <paramref name="args"/>.</summary>
+    internal static WebApplication Build(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
         builder.AddServiceDefaults();
@@ -88,7 +95,6 @@ public sealed class Program
         app.MapOpenApi(MeteringService.OpenApiPath)
             .RequireAuthorization();
 
-        app.Lifetime.ApplicationStarted.Register(() => app.Logger.LogInformation("Metering started on {Urls}", app.Urls));
-        await app.RunAsync();
+        return app;
     }
 }

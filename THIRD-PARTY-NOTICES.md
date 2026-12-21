@@ -25,27 +25,14 @@ asset change; the `notices` gate fails while it is stale.
 | Aspire.StackExchange.Redis | 17.0.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | AspNetCore.HealthChecks.Redis | 9.0.0 | Apache-2.0 | — not declared by the package |
 | Cronos | 0.11.0 | MIT | Copyright © 2016–2025 Hangfire OÜ. |
-| FastExpressionCompiler | 5.4.1 | MIT | Copyright © 2016-2026 Maksim Volkau |
-| Humanizer.Core | 2.14.1 | MIT | Copyright (c) .NET Foundation and Contributors |
-| JasperFx | 2.102.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
-| JasperFx.Events | 2.102.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
-| JasperFx.RuntimeCompiler | 5.1.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| FastExpressionCompiler | 6.0.0 | MIT | Copyright © 2016-2026 Maksim Volkau |
+| JasperFx | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
+| JasperFx.Events | 3.30.0 | MIT | Copyright (c) 2024 The "Critter Stack" and JasperFx Tools |
 | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.Authentication.OpenIdConnect | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.Bcl.AsyncInterfaces | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Bcl.Cryptography | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.Bcl.TimeProvider | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.Common | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.CSharp | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.CSharp.Scripting | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.CSharp.Workspaces | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.Scripting | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.Scripting.Common | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.VisualBasic | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.VisualBasic.Workspaces | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.CodeAnalysis.Workspaces.Common | 5.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.EntityFrameworkCore | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.EntityFrameworkCore.Abstractions | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.EntityFrameworkCore.Relational | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
@@ -94,20 +81,12 @@ asset change; the `notices` gate fails while it is stale.
 | Spectre.Console | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | Spectre.Console.Ansi | 0.55.0 | MIT | Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi |
 | StackExchange.Redis | 2.13.17 | MIT | 2014 - 2026 Stack Exchange, Inc. |
-| System.Composition | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Composition.AttributedModel | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Composition.Convention | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Composition.Hosting | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Composition.Runtime | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Composition.TypedParts | 9.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.Diagnostics.DiagnosticSource | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IO.Hashing | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
-| System.Linq.Dynamic.Core | 1.7.4 | Apache-2.0 | Copyright © ZZZ Projects |
-| WolverineFx | 6.68.2 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.Newtonsoft | 6.68.2 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RabbitMQ | 6.68.2 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
-| WolverineFx.RuntimeCompilation | 6.68.2 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.Newtonsoft | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
+| WolverineFx.RabbitMQ | 7.2.0 | MIT | Copyright (c) Jeremy D. Miller and Contributors. |
 | Yarp.ReverseProxy | 2.3.0 | MIT | © Microsoft Corporation. All rights reserved. |
 
 A copyright reading "— not declared by the package" is declared neither in that package's own

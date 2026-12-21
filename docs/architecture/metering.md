@@ -77,6 +77,29 @@ A bucket is exported when it starts in [`from`, `to`). That rule is the
 domain's, like the buckets themselves, so a period that starts or ends
 inside a day selects the days the same way whatever the database.
 
+## Generated handler code
+
+Wolverine runs a message handler through code it generates for it. The
+gateway only publishes and has no handler, so it has none. Metering's is
+generated ahead of time and committed in
+`src/Platform/Metering/Homeport.Platform.Metering.Api/Internal/Generated/`.
+Both services load only generated code that is compiled in
+(`TypeLoadMode.Static`), in every environment, so nothing is compiled when a
+service starts, the images carry no compiler, and the tests run the code
+production runs. A handler without its generated code stops metering at
+start-up.
+
+A change to a handler, its dependencies or Wolverine's configuration in
+metering changes that code. Regenerate it and commit the result:
+
+```bash
+dotnet run --project src/Platform/Metering/Homeport.Platform.Metering.Api -- codegen write
+```
+
+`codegen` connects to nothing. A test in
+`Homeport.Platform.Metering.Api.Tests.Integration` generates the code again
+and fails while it differs from the committed files.
+
 ## Why it is built this way
 
 - **No outbox at the gateway.** An outbox needs a database the gateway
@@ -88,6 +111,10 @@ inside a day selects the days the same way whatever the database.
 - **Wolverine on both sides.** Wolverine is the abstraction over the broker
   (ADR-0007). The gateway and metering speak to it, not to RabbitMQ, so a
   different broker changes their configuration rather than their code.
+- **Handler code generated ahead of time.** Compiling it at start-up needs
+  Roslyn in every image and costs start time, and a mistake in it shows
+  only when the service starts. Committed, it is reviewed like any other
+  change, and a test keeps it in step with the handlers.
 - **Idempotency in the database, not in the broker.** RabbitMQ delivers at
   least once. A unique key on `eventId` and one transaction per event make a
   duplicate harmless, wherever it came from.
