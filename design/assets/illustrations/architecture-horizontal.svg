@@ -13,7 +13,7 @@
 <rect class="box" x="10" y="150" width="110" height="60" rx="6"/><text class="bt" x="65" y="176" text-anchor="middle">Your apps</text><text class="bs" x="65" y="194" text-anchor="middle">API clients</text>
 <rect class="box key" x="180" y="140" width="150" height="80" rx="6"/><text class="bt" x="255" y="170" text-anchor="middle">Gateway</text><text class="bs" x="255" y="188" text-anchor="middle">auth · throttling</text><text class="bs" x="255" y="204" text-anchor="middle">metering</text>
 <rect class="box" x="180" y="260" width="150" height="54" rx="6"/><text class="bt" x="255" y="284" text-anchor="middle">Registry</text><text class="bs" x="255" y="300" text-anchor="middle">heartbeats · routes</text>
-<g><rect class="mod" x="446" y="80" width="250" height="48" rx="4"/><text class="bt" x="462" y="109">Module A</text><text class="tag" x="680" y="109" text-anchor="end">catalog</text>
+<g><rect class="mod" x="446" y="80" width="250" height="48" rx="4"/><text class="bt" x="462" y="109">E-invoicing</text><text class="tag" x="680" y="109" text-anchor="end">catalog</text>
 <rect class="mod" x="446" y="146" width="250" height="48" rx="4"/><text class="bt" x="462" y="175">Module B</text><text class="tag" x="680" y="175" text-anchor="end">catalog</text>
 <rect class="own" x="446" y="212" width="250" height="48" rx="4"/><text class="bt" x="462" y="241">Your internal API</text><text class="tag2" x="680" y="241" text-anchor="end">internal</text>
 <rect class="mod new" x="446" y="278" width="250" height="44" rx="4"/><text class="bs" x="462" y="305">+ dock more, ours or yours, no restart</text></g>
