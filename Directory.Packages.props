@@ -59,6 +59,10 @@
     <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.Redis" Version="4.17.0" />
     <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.3.0" />
+    <!-- Above the 18.1.0 that the Aspire hosting packages ask for, which carries
+         GHSA-r5w3-c3gf-w53h; the AppHost references it directly. Remove once
+         Aspire asks for 18.1.2 or later. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
