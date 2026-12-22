@@ -21,6 +21,8 @@
     <PackageReference Include="Aspire.Hosting.Valkey" />
     <!-- Lifts the portal's vulnerable 10.0.1 (Directory.Packages.props). -->
     <PackageReference Include="Microsoft.Extensions.Validation" />
+    <!-- Lifts Aspire's vulnerable 18.1.0 (Directory.Packages.props). -->
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
   <ItemGroup>

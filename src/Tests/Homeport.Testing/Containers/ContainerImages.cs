@@ -14,5 +14,5 @@ public static class ContainerImages
 
     public const string RabbitMq = "rabbitmq:4.4-alpine@sha256:b88d9adc356e6b754d0e22610752aec36b9f79f472ed3bdc6b99fc7e898dca1b";
 
-    public const string Valkey = "valkey/valkey:9.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a";
+    public const string Valkey = "valkey/valkey:9.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c";
 }

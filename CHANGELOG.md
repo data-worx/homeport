@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so the images no longer carry the Roslyn compiler, and Wolverine's own
   metrics now reach the OTLP endpoint under the meter `Wolverine`.
 
+### Security
+
+- The compose file pins a rebuilt Valkey 9.2 image, whose busybox no longer
+  carries CVE-2026-124747.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

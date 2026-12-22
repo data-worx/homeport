@@ -12,52 +12,45 @@
 # postgres: Go standard library in /usr/local/bin/gosu, which drops root once
 # at container start. gosu calls none of the affected packages and does not
 # rebuild for such CVEs (https://github.com/tianon/gosu/security).
-CVE-2025-61726 exp:2026-12-31
-CVE-2025-61729 exp:2026-12-31
-CVE-2025-68121 exp:2026-12-31
-CVE-2026-111943 exp:2026-12-31
-CVE-2026-25679 exp:2026-12-31
-CVE-2026-27145 exp:2026-12-31
-CVE-2026-32280 exp:2026-12-31
-CVE-2026-32281 exp:2026-12-31
-CVE-2026-32283 exp:2026-12-31
-CVE-2026-33811 exp:2026-12-31
-CVE-2026-33814 exp:2026-12-31
-CVE-2026-33818 exp:2026-12-31
-CVE-2026-39820 exp:2026-12-31
-CVE-2026-39821 exp:2026-12-31
-CVE-2026-39822 exp:2026-12-31
-CVE-2026-39836 exp:2026-12-31
-CVE-2026-42499 exp:2026-12-31
-CVE-2026-42504 exp:2026-12-31
-CVE-2026-56853 exp:2026-12-31
-CVE-2026-56858 exp:2026-12-31
-CVE-2026-56859 exp:2026-12-31
-CVE-2026-56860 exp:2026-12-31
-CVE-2026-56862 exp:2026-12-31
-CVE-2026-78667 exp:2026-12-31
-CVE-2026-78669 exp:2026-12-31
-CVE-2026-97031 exp:2026-12-31
-CVE-2026-97044 exp:2026-12-31
-CVE-2026-97047 exp:2026-12-31
-CVE-2026-97048 exp:2026-12-31
-CVE-2026-97049 exp:2026-12-31
-CVE-2026-97053 exp:2026-12-31
+CVE-2025-61726 exp:2027-01-31
+CVE-2025-61729 exp:2027-01-31
+CVE-2025-68121 exp:2027-01-31
+CVE-2026-111943 exp:2027-01-31
+CVE-2026-25679 exp:2027-01-31
+CVE-2026-27145 exp:2027-01-31
+CVE-2026-32280 exp:2027-01-31
+CVE-2026-32281 exp:2027-01-31
+CVE-2026-32283 exp:2027-01-31
+CVE-2026-33811 exp:2027-01-31
+CVE-2026-33814 exp:2027-01-31
+CVE-2026-33818 exp:2027-01-31
+CVE-2026-39820 exp:2027-01-31
+CVE-2026-39821 exp:2027-01-31
+CVE-2026-39822 exp:2027-01-31
+CVE-2026-39836 exp:2027-01-31
+CVE-2026-42499 exp:2027-01-31
+CVE-2026-42504 exp:2027-01-31
+CVE-2026-56853 exp:2027-01-31
+CVE-2026-56858 exp:2027-01-31
+CVE-2026-56859 exp:2027-01-31
+CVE-2026-56860 exp:2027-01-31
+CVE-2026-56862 exp:2027-01-31
+CVE-2026-78667 exp:2027-01-31
+CVE-2026-78669 exp:2027-01-31
+CVE-2026-97031 exp:2027-01-31
+CVE-2026-97044 exp:2027-01-31
+CVE-2026-97048 exp:2027-01-31
+CVE-2026-97049 exp:2027-01-31
+CVE-2026-97053 exp:2027-01-31
 
 # keycloak, development and tests only - an operator brings their own identity
-# provider (ADR-0006). No fixed package in Red Hat's base image yet for
-# java-21-openjdk-headless and sqlite-libs; guava is fixed in 33.7.2, which
-# needs a Keycloak release.
-CVE-2026-91403 exp:2026-12-31
-CVE-2026-119373 exp:2026-12-31
-CVE-2026-119374 exp:2026-12-31
-CVE-2026-119379 exp:2026-12-31
-CVE-2026-119586 exp:2026-12-31
-CVE-2026-102554 exp:2026-12-31
-CVE-2026-154739 exp:2027-01-15
-CVE-2026-154740 exp:2027-01-15
+# provider (ADR-0006). Red Hat's base image has no fixed package:
+# java-21-openjdk-headless is marked will_not_fix, nspr and nss are affected
+# without a fix (checked 2026-12-22).
+CVE-2026-91403 exp:2027-01-31
+CVE-2026-149235 exp:2027-01-15
 
-# postgres, rabbitmq and valkey: busybox in the Alpine base. Fixed in
-# busybox 1.38.0-r12, but the current digest of each tag still carries
-# 1.38.0-r9 (checked 2026-12-19). Dependabot proposes the rebuilt digests.
+# postgres and rabbitmq: busybox in the Alpine base. Fixed in busybox
+# 1.38.0-r12, but the current digest of each tag still carries 1.38.0-r9
+# (checked 2026-12-22). Dependabot proposes the rebuilt digests.
 CVE-2026-124747 exp:2027-01-15
