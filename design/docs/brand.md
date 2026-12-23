@@ -21,7 +21,7 @@ Rules:
 
 - Show where a module comes from with the ModuleOrigin chip (`components/ModuleOrigin/`) (`catalog` / `internal`). Origin is a fact, never a status color, and never a reason to style a module as second class.
 - Same states, same charts, same table rows for both. Filters offer All / Catalog / Internal.
-- Name modules as their owners do. In mockups, docs and screenshots use neutral placeholders only: catalog `Module A`, `Module B`, `Module C`; internal `Orders API`, `Pricing service`, `Reports API`. Real standards appear only once a module actually exists.
+- Name modules as their owners do. In mockups, docs and screenshots a catalog module may appear under its real name once it is released, such as `E-invoicing`. Everything else uses the neutral placeholders: catalog `Module A`, `Module B`, `Module C`; internal `Orders API`, `Pricing service`, `Reports API`.
 - On the landing page, every module section shows both: catalog cards and a "Your internal API" card.
 
 ## Voice and copy

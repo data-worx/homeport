@@ -12,7 +12,7 @@
 <rect class="box" x="90" y="10" width="140" height="48" rx="6"/><text class="bt" x="160" y="39" text-anchor="middle">Your apps</text>
 <rect class="zone" x="10" y="80" width="300" height="330" rx="10"/><text class="zl" x="24" y="102">Your environment</text>
 <rect class="box key" x="60" y="118" width="200" height="66" rx="6"/><text class="bt" x="160" y="146" text-anchor="middle">Gateway</text><text class="bs" x="160" y="166" text-anchor="middle">auth · throttling · metering</text>
-<rect class="mod" x="30" y="234" width="80" height="42" rx="4"/><text class="bs" x="70" y="260" text-anchor="middle">Module A</text>
+<rect class="mod" x="30" y="234" width="80" height="42" rx="4"/><text class="bs" x="70" y="260" text-anchor="middle">E-invoicing</text>
 <rect class="mod" x="120" y="234" width="80" height="42" rx="4"/><text class="bs" x="160" y="260" text-anchor="middle">Module B</text>
 <rect class="own" x="210" y="234" width="80" height="42" rx="4"/><text class="bs" x="250" y="260" text-anchor="middle">Your API</text>
 <rect class="box" x="60" y="314" width="200" height="54" rx="6"/><text class="bt" x="160" y="338" text-anchor="middle">Registry</text><text class="bs" x="160" y="356" text-anchor="middle">heartbeats · routes</text>
