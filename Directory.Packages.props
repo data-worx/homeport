@@ -58,7 +58,7 @@
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.Redis" Version="4.17.0" />
-    <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.4.3" />
     <!-- Above the 18.1.0 that the Aspire hosting packages ask for, which carries
          GHSA-r5w3-c3gf-w53h; the AppHost references it directly. Remove once
          Aspire asks for 18.1.2 or later. -->
