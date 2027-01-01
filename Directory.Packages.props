@@ -42,7 +42,7 @@
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="bunit" Version="2.16.3" />
     <!-- The version the design kit's theme is built against (design/dist/HomeportTheme.cs). -->
     <PackageVersion Include="MudBlazor" Version="9.16.0" />
     <PackageVersion Include="Npgsql" Version="10.0.4" />
